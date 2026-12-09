@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mission 4.3: Transportation (Pages 50-51) | PARALLEL DIMENSION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Orbitron:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ================= CSS VARIABLES & GLOBALS ================= */
+        :root {
+            --bg-space: #020617;
+            --bg-panel: #0f172a;
+            --bg-card: #1e293b;
+            --unit-theme: #0d9488;       /* ธีมสีเขียวน้ำทะเล (Teal) Unit 4: In the Future */
+            --unit-theme-light: #2dd4bf;
+            --neon-cyan: #06b6d4;
+            --neon-blue: #3b82f6;
+            --neon-orange: #f59e0b;
+            --neon-red: #ef4444;
+            --gold: #facc15;
+            --neon-green: #22c55e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--bg-space);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 15px;
+            background-image: radial-gradient(circle at 50% 10%, rgba(13, 148, 136, 0.16) 0%, transparent 60%);
+            line-height: 1.6;
+        }
+
+        .container {
+            background: var(--bg-panel);
+            border-top: 4px solid var(--unit-theme);
+            border-radius: var(--radius);
+            padding: 20px;
+            max-width: 820px;
+            width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.4s ease;
+            position: relative;
+        }
+
+        h1, h2, h3 { font-family: 'Poppins', 'Kanit', sans-serif; }
+        .section-title {
+            background: var(--unit-theme);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* ================= TOP ACTION & PROFILE BADGE ================= */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+        .btn-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--neon-cyan);
+            background: rgba(6, 182, 212, 0.08);
+            color: var(--neon-cyan);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-home-link:hover {
+            background: var(--neon-cyan);
+            color: #020617;
+            transform: translateY(-1px);
+        }
+
+        .profile-badge {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(13, 148, 136, 0.08);
+            border: 1px solid var(--unit-theme-light);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ================= FORM & INPUTS ================= */
+        select, input[type="text"], input[type="number"] {
+            font-size: 16px !important;
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #020617;
+            color: #fff;
+            font-family: 'Kanit', sans-serif;
+        }
+        select:focus, input:focus { border-color: var(--unit-theme-light); outline: none; }
+
+        select.blank-input {
+            border: none;
+            border-bottom: 2px solid var(--unit-theme);
+            background: rgba(2, 6, 23, 0.55) !important;
+            color: var(--gold) !important;
+            text-align: left;
+            padding: 4px 10px;
+            border-radius: 4px 4px 0 0;
+            display: inline-block;
+            font-weight: bold;
+            width: auto;
+            min-width: 165px;
+            font-size: 0.95rem !important;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 4px;
+        }
+        select.blank-input:focus {
+            border-bottom-color: var(--unit-theme-light);
+            outline: none;
+            background: #020617 !important;
+        }
+
+        .is-correct { color: var(--neon-green) !important; font-weight: bold; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+        button:hover:not(:disabled) { transform: translateY(-2px); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-check { background: var(--unit-theme); color: white; }
+        .btn-check:hover:not(:disabled) { background: var(--unit-theme-light); color: #020617; }
+        .btn-next { background: var(--neon-cyan); color: #000; animation: pulse 1.5s infinite; }
+        .btn-back { background: transparent; border: 1px solid #475569; color: #cbd5e1; margin-top: 12px; }
+        .btn-finish-link {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: var(--neon-cyan);
+            color: #020617;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.2s;
+        }
+        .btn-finish-link:hover { background: #22d3ee; transform: translateY(-2px); }
+
+        /* ================= MISSION UI ================= */
+        .header-mission {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px dashed #334155;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header-mission h2 {
+            font-family: 'Poppins', 'Kanit', sans-serif;
+            color: var(--unit-theme-light);
+            margin: 0;
+            font-size: 1.35rem;
+        }
+
+        .question {
+            margin-bottom: 15px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed #334155;
+        }
+        .question:last-of-type { border-bottom: none; padding-bottom: 0; }
+        .q-text { font-size: 0.96rem; margin-bottom: 6px; color: #f8fafc; line-height: 1.75; }
+
+        /* Vocab Number Grid */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 14px;
+            margin-bottom: 24px;
+        }
+        @media (min-width: 600px) { .vocab-grid { grid-template-columns: repeat(4, 1fr); } }
+        .vocab-item {
+            background: rgba(2, 6, 23, 0.55);
+            padding: 14px 10px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #475569;
+            font-weight: bold;
+            font-size: 0.92rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--unit-theme-light);
+            text-align: center;
+        }
+        .vocab-item input {
+            width: 100%;
+            margin-top: 10px;
+            text-align: center;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Word Bank Chips */
+        .word-bank {
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px dashed var(--unit-theme-light);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .word-chip {
+            background: rgba(13, 148, 136, 0.18);
+            color: var(--unit-theme-light);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border: 1px solid rgba(45, 212, 191, 0.4);
+        }
+
+        /* Reading Article Box */
+        .article-box {
+            background: rgba(2, 6, 23, 0.72);
+            border-radius: 12px;
+            border: 1px solid #334155;
+            overflow: hidden;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+        .article-banner {
+            background: linear-gradient(135deg, #0f766e 0%, #0e7490 100%);
+            padding: 18px 16px;
+            text-align: center;
+        }
+        .article-banner h3 {
+            font-family: 'Orbitron', 'Poppins', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+        .article-banner p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #ccfbf1;
+            font-style: italic;
+            margin-top: 4px;
+        }
+        .article-para {
+            padding: 16px 18px;
+            border-bottom: 1px dashed #334155;
+            font-size: 0.95rem;
+            line-height: 1.82;
+            color: #e2e8f0;
+        }
+        .article-para:last-child { border-bottom: none; }
+        .para-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron', 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .badge-a { background: rgba(244, 63, 94, 0.18); border: 1px solid rgba(251, 113, 133, 0.5); color: #fda4af; }
+        .badge-b { background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(96, 165, 250, 0.5); color: #93c5fd; }
+        .badge-c { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.5); color: #6ee7b7; }
+
+        .audio-container {
+            background: #020617;
+            border: 1px solid #475569;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        audio { width: 100%; height: 40px; outline: none; }
+
+        .sub-heading {
+            color: var(--unit-theme-light);
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+            padding-top: 14px;
+            border-top: 1px dashed #334155;
+        }
+        .sub-heading:first-child { border-top: none; padding-top: 0; }
+
+        /* ================= TABS ================= */
+        .tab-container {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tab-btn {
+            background: #1e293b;
+            color: var(--text-muted);
+            border: 1px solid #475569;
+            font-size: 0.85rem;
+            margin: 0;
+            padding: 9px 12px;
+            flex: 1;
+            min-width: 130px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--unit-theme);
+            color: #fff;
+            border-color: var(--unit-theme);
+            font-weight: bold;
+        }
+        .tab-btn.locked-tab { opacity: 0.6; cursor: not-allowed; }
+        .tab-btn:hover:not(.active):not(.locked-tab) { transform: none; background: #334155; }
+
+        .master-feedback {
+            display: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.65;
+        }
+        .correct { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--neon-green); color: var(--neon-green); }
+        .wrong { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--neon-red); color: var(--neon-red); }
+
+        .passcode-box {
+            background: #020617;
+            color: var(--gold);
+            padding: 14px;
+            border-radius: 8px;
+            margin: 14px 0;
+            border: 1px dashed var(--gold);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45); } 70% { box-shadow: 0 0 0 10px rgba(6, 182, 212, 0); } 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); } }
+    </style>
+</head>
+<body>
+
+    <!-- STUDENT VERIFICATION PANEL -->
+    <div id="student-verification-panel" class="container" style="max-width: 500px; text-align: center; background: rgba(15, 23, 42, 0.95);">
+        <div style="font-size: 42px; margin-bottom: 10px;">👤</div>
+        <h3 style="color: var(--neon-cyan); margin-bottom: 8px; font-size: 1.25rem;">ยืนยันตัวตนก่อนทำภารกิจ</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 18px;">Unit 4: In the Future — Mission 4.3 (Pages 50-51)</p>
+        <input type="text" id="verify-sid" placeholder="กรอกรหัสนักเรียน (Student ID)" style="text-align: center; margin-bottom: 12px; font-size: 1.15rem !important; padding: 14px; font-family: 'Orbitron', 'Kanit', sans-serif; letter-spacing: 2px;">
+        <button onclick="verifyStudent()" style="background: var(--neon-cyan); color: #000; padding: 14px;">ยืนยันรหัส & เริ่มภารกิจ 🚀</button>
+        <a href="index.html" class="btn-back" style="display: block; text-align: center; text-decoration: none; padding: 10px; border-radius: 8px; font-size: 0.9rem;">⬅️ กลับหน้าหลัก (Dashboard)</a>
+        <div id="verify-result" style="margin-top: 12px; font-size: 0.9rem; font-weight: bold;"></div>
+    </div>
+
+    <!-- MAIN MISSION VIEW -->
+    <div id="view-mission" class="container hidden">
+        
+        <div class="top-bar">
+            <a href="index.html" class="btn-home-link">🏠 กลับหน้าหลัก (Dashboard)</a>
+        </div>
+
+        <!-- STUDENT PROFILE BADGE -->
+        <div class="profile-badge">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="font-size: 1.8rem; background: rgba(0,0,0,0.5); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid #334155;">🎓</div>
+                <div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted); font-family: 'Orbitron', sans-serif; letter-spacing: 1px;">CURRENT EXPLORER</div>
+                    <div id="display-student-name" style="font-weight: bold; color: var(--neon-cyan); font-size: 1.05rem; line-height: 1.2;">นักเรียน ม.3</div>
+                </div>
+            </div>
+            <div id="display-student-id" style="font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--gold); background: rgba(250, 204, 21, 0.1); padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(250, 204, 21, 0.3);">ID: -----</div>
+        </div>
+
+        <!-- MISSION NAV (ล็อกข้ามด่าน) -->
+        <div id="missionNav" class="tab-container">
+            <button id="tab1" class="tab-btn active" onclick="goToPhase(1)">1. Vocab & Match (Page 50)</button>
+            <button id="tab2" class="tab-btn locked-tab" onclick="goToPhase(2)">🔒 2. Reading (Page 51)</button>
+        </div>
+
+        <div class="header-mission">
+            <h2>Mission 4.3: Transportation</h2>
+            <span id="pageBadge" style="background: #334155; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem;">Page 50</span>
+        </div>
+
+        <!-- ================= PHASE 1: VOCABULARY & MATCHING (Page 50) ================= -->
+        <div id="phase1">
+            <div class="section-title">C. Reading — Vocabulary</div>
+            
+            <div class="card">
+                <p class="sub-heading">1. Listen and number (1-8). (ฟังเสียงและใส่หมายเลข 1-8 ให้ตรงกับคำศัพท์)</p>
+
+                <div class="audio-container">
+                    <span style="font-size: 0.85rem; color: #cbd5e1; display: block; margin-bottom: 6px;">🎧 Track 4-09 (Transportation Vocabulary)</span>
+                    <audio controls><source src="audio_u4/NF2e_SB3_Track 04-09.mp3" type="audio/mpeg"></audio>
+                </div>
+
+                <div class="vocab-grid">
+                    <div class="vocab-item">transportation <input type="number" id="v50_1" min="1" max="8" placeholder="No."></div>
+                    <div class="vocab-item">essential <input type="number" id="v50_2" min="1" max="8" placeholder="No."></div>
+                    <div class="vocab-item">horsepower <input type="number" id="v50_3" min="1" max="8" placeholder="No."></div>
+                    <div class="vocab-item">self-propelled <input type="number" id="v50_4" min="1" max="8" placeholder="No."></div>
+                    <div class="vocab-item">internal combustion <input type="number" id="v50_5" min="1" max="8" placeholder="No."></div>
+                    <div class="vocab-item">propeller <input type="number" id="v50_6" min="1" max="8" placeholder="No."></div>
+                    <div class="vocab-item">external <input type="number" id="v50_7" min="1" max="8" placeholder="No."></div>
+                    <div class="vocab-item">emissions <input type="number" id="v50_8" min="1" max="8" placeholder="No."></div>
+                </div>
+
+                <p class="sub-heading">2. Match the vocabulary words with their definitions. (เลือกคำศัพท์ให้ตรงกับความหมายข้อ a–h)</p>
+
+                <div class="word-bank">
+                    <span class="word-chip">1. emissions</span>
+                    <span class="word-chip">2. essential</span>
+                    <span class="word-chip">3. external</span>
+                    <span class="word-chip">4. horsepower</span>
+                    <span class="word-chip">5. internal combustion</span>
+                    <span class="word-chip">6. propeller</span>
+                    <span class="word-chip">7. self-propelled</span>
+                    <span class="word-chip">8. transportation</span>
+                </div>
+
+                <div class="question">
+                    <div class="q-text"><b>a.</b> a unit for measuring the power of an engine</div>
+                    <select class="word-dropdown blank-input" id="m50_a"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+                <div class="question">
+                    <div class="q-text"><b>b.</b> blades that turn quickly and cause forward movement</div>
+                    <select class="word-dropdown blank-input" id="m50_b"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+                <div class="question">
+                    <div class="q-text"><b>c.</b> necessary</div>
+                    <select class="word-dropdown blank-input" id="m50_c"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+                <div class="question">
+                    <div class="q-text"><b>d.</b> a system for carrying people or goods from place to place</div>
+                    <select class="word-dropdown blank-input" id="m50_d"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+                <div class="question">
+                    <div class="q-text"><b>e.</b> gas, heat, etc., that is sent out into the air</div>
+                    <select class="word-dropdown blank-input" id="m50_e"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+                <div class="question">
+                    <div class="q-text"><b>f.</b> able to move by itself</div>
+                    <select class="word-dropdown blank-input" id="m50_f"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+                <div class="question">
+                    <div class="q-text"><b>g.</b> on the outside</div>
+                    <select class="word-dropdown blank-input" id="m50_g"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+                <div class="question" style="border-bottom: none;">
+                    <div class="q-text"><b>h.</b> a type of engine that burns gas inside</div>
+                    <select class="word-dropdown blank-input" id="m50_h"><option value="">-- เลือกคำศัพท์ --</option></select>
+                </div>
+
+                <div id="fb-p1" class="master-feedback"></div>
+                <button class="btn-check" id="btn-check-1" onclick="checkPhase1()">ตรวจคำตอบ Phase 1</button>
+                <button class="btn-next hidden" id="btn-next-1" onclick="goToPhase(2)">➔ ไปด่าน Reading: Transportation (Page 51)</button>
+            </div>
+        </div>
+
+        <!-- ================= PHASE 2: READING & COMPREHENSION (Page 51) ================= -->
+        <div id="phase2" class="hidden">
+            <div class="section-title">Reading & Comprehension (Page 51)</div>
+
+            <div class="card">
+                <p class="sub-heading">4. Read and listen to the article about transportation. (ฟังและอ่านบทความเรื่องวิวัฒนาการการคมนาคม)</p>
+
+                <div class="audio-container">
+                    <span style="font-size: 0.85rem; color: #cbd5e1; display: block; margin-bottom: 6px;">🎧 Track 4-10 (Transportation: Past, Present, and Future)</span>
+                    <audio controls><source src="audio_u4/NF2e_SB3_Track 04-10.mp3" type="audio/mpeg"></audio>
+                </div>
+
+                <div class="article-box">
+                    <div class="article-banner">
+                        <h3>🚀 TRANSPORTATION</h3>
+                        <p>Past, Present, and Future</p>
+                    </div>
+
+                    <div class="article-para">
+                        <span class="para-badge badge-a">Paragraph A — Past (Living Beings)</span>
+                        <p>From the earliest times, transportation was powered by living beings, either people or animals. On land, people used carts, wagons, and sleds. People traveled over water on rafts, canoes, and sailing ships. In cold, snowy regions, people wore skis or snowshoes. Animals could pull or carry heavier loads than humans could, and many animals could go faster or farther than a person on foot. From the camels of the desert to the yaks of the high Himalayas, and from the elephants in South Asia to the dog teams in the Arctic, animals were essential. And don't forget horses! They were so important that, even today, the power of engines and motors is measured in horsepower!</p>
+                    </div>
+
+                    <div class="article-para">
+                        <span class="para-badge badge-b">Paragraph B — Present (Engines &amp; Power)</span>
+                        <p>A few ways of riding still rely on human power—bicycles and skateboards come to mind. But for the most part, today's vehicles are self-propelled. Most cars and trucks have internal combustion engines. These engines make power by burning gasoline, oil, or other fuel. Another source of energy is a steady flow such as wind or water. Early airplanes had large propellers. Today's jet airplanes have jet engines. All of these engines use some external source of power.</p>
+                    </div>
+
+                    <div class="article-para">
+                        <span class="para-badge badge-c">Paragraph C — Future (Zero-Emission Vehicles)</span>
+                        <p>Zero-emission vehicles will be appearing as the future of transportation. Planet Earth has limited natural resources, and fossil fuels such as coal and oil are being used up. In addition, the emissions released by internal combustion engines are harming the environment. Electric vehicles that do not release harmful emissions already exist. However, it takes fuel to produce electricity and to build batteries for these cars. Scientists will work on developing new vehicles that do not use fossil fuels and do not produce emissions that pollute the atmosphere.</p>
+                    </div>
+                </div>
+
+                <!-- Exercise 5 -->
+                <p class="sub-heading">5. Comprehension: Match the statements to the paragraphs (A, B, or C) about the same idea. (จับคู่ประโยคให้ตรงกับย่อหน้า A, B หรือ C)</p>
+
+                <div class="question">
+                    <div class="q-text">1. It is faster to cross the ocean in an airplane than on a ship.
+                        <select id="r51_1" class="blank-input" style="min-width: 135px;">
+                            <option value="">-- เลือกย่อหน้า --</option>
+                            <option value="A">Paragraph A</option>
+                            <option value="B">Paragraph B</option>
+                            <option value="C">Paragraph C</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="question">
+                    <div class="q-text">2. Water buffaloes are used as pack animals in parts of Asia.
+                        <select id="r51_2" class="blank-input" style="min-width: 135px;">
+                            <option value="">-- เลือกย่อหน้า --</option>
+                            <option value="A">Paragraph A</option>
+                            <option value="B">Paragraph B</option>
+                            <option value="C">Paragraph C</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="question" style="border-bottom: none;">
+                    <div class="q-text">3. Some vehicles are powered by electric batteries.
+                        <select id="r51_3" class="blank-input" style="min-width: 135px;">
+                            <option value="">-- เลือกย่อหน้า --</option>
+                            <option value="A">Paragraph A</option>
+                            <option value="B">Paragraph B</option>
+                            <option value="C">Paragraph C</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="fb-p2" class="master-feedback"></div>
+                <button class="btn-check" id="btn-check-2" style="margin-top: 20px;" onclick="checkPhase2()">ตรวจคำตอบ & จบภารกิจ 🏆</button>
+                <button class="btn-back" onclick="goToPhase(1)">⬅️ ย้อนกลับ</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================= API & MISSION CONFIG (M.3) =================
+        const API_URL = "https://script.google.com/macros/s/AKfycbweNroAFDw4bgPOEp5KCDdtFIBZe5bzX0Xzw8H6tzXCQcZcXFu8qDGTjIdZVhR4xSUw5Q/exec";
+        const THIS_MISSION_ID = "M14"; // Unit 4.3 (Pages 50-51)
+
+        let verifiedStudentId = "";
+        let verifiedStudentName = "";
+        let isPhase1Passed = false;
+
+        // คำศัพท์ 8 คำสำหรับ Auto-Shuffle ใน Ex. 2 (หน้า 50)
+        const vocabList = [
+            "emissions", "essential", "external", "horsepower",
+            "internal combustion", "propeller", "self-propelled", "transportation"
+        ];
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function populateShuffledDropdowns() {
+            document.querySelectorAll('.word-dropdown').forEach(dropdown => {
+                shuffleArray(vocabList).forEach(word => {
+                    const opt = document.createElement('option');
+                    opt.value = word;
+                    opt.textContent = word;
+                    dropdown.appendChild(opt);
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            populateShuffledDropdowns();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            let sid = urlParams.get('sid');
+            let savedName = "";
+
+            const savedSession = localStorage.getItem("pd_m3_portal_session") || localStorage.getItem("pd_portal_session");
+            if (savedSession) {
+                try {
+                    const appState = JSON.parse(savedSession);
+                    if (appState.user && appState.user.studentId) {
+                        if (!sid || sid === "GUEST") sid = appState.user.studentId;
+                        if (String(appState.user.studentId).trim() === String(sid).trim()) {
+                            savedName = appState.user.name || "";
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            const sidInput = document.getElementById('verify-sid');
+            if (sid && sid !== "GUEST" && sid !== "GUEST (ไม่ได้ล็อกอิน)") {
+                sidInput.value = sid;
+                sidInput.setAttribute('readonly', true);
+                verifiedStudentId = sid;
+                verifiedStudentName = savedName || `Student #${sid}`;
+
+                if (savedName) {
+                    enterMissionScreen();
+                }
+            }
+
+            // รีเซ็ตสถานะอัตโนมัติเมื่อแก้ไขคำตอบใน Phase 1 หลังผ่านแล้ว
+            document.querySelectorAll('#phase1 input, #phase1 select').forEach(el => {
+                el.addEventListener('change', () => {
+                    if (isPhase1Passed) {
+                        isPhase1Passed = false;
+                        document.getElementById('tab1').innerHTML = "1. Vocab & Match (Page 50)";
+                        const tab2 = document.getElementById('tab2');
+                        tab2.innerHTML = "🔒 2. Reading (Page 51)";
+                        tab2.classList.add('locked-tab');
+                        document.getElementById('btn-next-1').classList.add('hidden');
+                        document.getElementById('btn-check-1').classList.remove('hidden');
+                    }
+                });
+            });
+        });
+
+        function verifyStudent() {
+            const sid = document.getElementById('verify-sid').value.trim();
+            const resDiv = document.getElementById('verify-result');
+            if (!sid) {
+                resDiv.innerHTML = '<span style="color: var(--neon-red);">❌ กรุณากรอกรหัสนักเรียนก่อนเริ่มภารกิจ</span>';
+                return;
+            }
+            verifiedStudentId = sid;
+            if (!verifiedStudentName) verifiedStudentName = `Explorer #${sid}`;
+            enterMissionScreen();
+        }
+
+        function enterMissionScreen() {
+            document.getElementById('display-student-name').innerText = verifiedStudentName;
+            document.getElementById('display-student-id').innerText = "ID: " + verifiedStudentId;
+            document.getElementById('student-verification-panel').style.display = 'none';
+            document.getElementById('view-mission').classList.remove('hidden');
+        }
+
+        function cleanNum(s) {
+            return String(s || "").replace(/[^0-9]/g, '').trim();
+        }
+
+        // ระบบสลับหน้า (ล็อกข้ามด่าน)
+        function goToPhase(phaseNum) {
+            if (phaseNum === 2 && !isPhase1Passed) {
+                const fb1 = document.getElementById('fb-p1');
+                fb1.style.display = 'block';
+                fb1.className = 'master-feedback wrong';
+                fb1.innerHTML = '⚠️ กรุณาทำด่าน 1. Vocab & Match (Page 50) และกด "ตรวจคำตอบ" ให้ผ่านครบทุกข้อก่อนไปหน้า 51 นะครับ!';
+                fb1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            document.querySelectorAll('#phase1, #phase2').forEach(el => el.classList.add('hidden'));
+            document.getElementById('phase' + phaseNum).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab' + phaseNum).classList.add('active');
+
+            document.getElementById('pageBadge').innerText = (phaseNum === 1) ? "Page 50" : "Page 51";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateInlineSelects(answerMap) {
+            let allCorrect = true;
+            for (const key in answerMap) {
+                const el = document.getElementById(key);
+                if (el.value !== answerMap[key]) {
+                    allCorrect = false;
+                    el.style.setProperty('border-bottom-color', 'var(--neon-red)', 'important');
+                    el.classList.remove('is-correct');
+                } else {
+                    el.style.setProperty('border-bottom-color', 'var(--neon-green)', 'important');
+                    el.classList.add('is-correct');
+                }
+            }
+            return allCorrect;
+        }
+
+        // ================= PHASE 1 CHECK (Page 50 - Ex. 1 & 2) =================
+        function checkPhase1() {
+            const ansNum = {
+                v50_1: '3', // transportation
+                v50_2: '4', // essential
+                v50_3: '1', // horsepower
+                v50_4: '8', // self-propelled
+                v50_5: '6', // internal combustion
+                v50_6: '2', // propeller
+                v50_7: '5', // external
+                v50_8: '7'  // emissions
+            };
+
+            const ansMatch = {
+                m50_a: 'horsepower',
+                m50_b: 'propeller',
+                m50_c: 'essential',
+                m50_d: 'transportation',
+                m50_e: 'emissions',
+                m50_f: 'self-propelled',
+                m50_g: 'external',
+                m50_h: 'internal combustion'
+            };
+
+            let allCorrect = true;
+            for (const key in ansNum) {
+                const el = document.getElementById(key);
+                if (cleanNum(el.value) !== ansNum[key]) {
+                    allCorrect = false;
+                    el.style.setProperty('border-color', 'var(--neon-red)', 'important');
+                    el.classList.remove('is-correct');
+                } else {
+                    el.style.setProperty('border-color', 'var(--neon-green)', 'important');
+                    el.classList.add('is-correct');
+                }
+            }
+            if (!validateInlineSelects(ansMatch)) allCorrect = false;
+
+            const fb = document.getElementById('fb-p1');
+            fb.style.display = 'block';
+
+            if (allCorrect) {
+                isPhase1Passed = true;
+                document.getElementById('tab1').innerHTML = "1. Vocab & Match (Page 50) ✔️";
+                const tab2 = document.getElementById('tab2');
+                tab2.innerHTML = "2. Reading (Page 51)";
+                tab2.classList.remove('locked-tab');
+
+                fb.className = 'master-feedback correct';
+                fb.innerHTML = '✔️ ยอดเยี่ยม! คำศัพท์และจับคู่ความหมายหน้า 50 ถูกต้องครบทุกข้อ ไปอ่านบทความหน้า 51 กันต่อเลย';
+                document.getElementById('btn-next-1').classList.remove('hidden');
+                document.getElementById('btn-check-1').classList.add('hidden');
+            } else {
+                isPhase1Passed = false;
+                fb.className = 'master-feedback wrong';
+                fb.innerHTML = '❌ ยังมีข้อที่ผิดหรือยังไม่กรอก เช็คกรอบ/เส้นสีแดงแล้วลองแก้ไขใหม่อีกครั้งครับ';
+            }
+        }
+
+        // ================= PHASE 2 CHECK (Page 51 - Ex. 5) & ดึงรหัสลับ =================
+        async function checkPhase2() {
+            const fb = document.getElementById('fb-p2');
+            if (!isPhase1Passed) {
+                fb.style.display = 'block';
+                fb.className = 'master-feedback wrong';
+                fb.innerHTML = '❌ กรุณาย้อนกลับไปทำด่าน 1. Vocab & Match (Page 50) ให้ผ่านก่อนนะครับ';
+                return;
+            }
+
+            const ans = {
+                r51_1: 'B',
+                r51_2: 'A',
+                r51_3: 'C'
+            };
+
+            const correct = validateInlineSelects(ans);
+            fb.style.display = 'block';
+
+            if (!correct) {
+                fb.className = 'master-feedback wrong';
+                fb.innerHTML = '❌ ยังมีข้อที่จับคู่ย่อหน้าผิด ลองทบทวนเนื้อหาในย่อหน้า A, B และ C ตรงข้อเส้นสีแดงนะครับ';
+                return;
+            }
+
+            document.getElementById('tab2').innerHTML = "2. Reading (Page 51) ✔️";
+            document.getElementById('btn-check-2').classList.add('hidden');
+            fb.className = 'master-feedback correct';
+            fb.innerHTML = '⏳ ตรวจสอบถูกต้องครบทุกข้อ! กำลังประมวลผลและดึงรหัสลับจากฐานข้อมูล...';
+
+            await fetchSecretPasscode();
+        }
+
+        async function fetchSecretPasscode() {
+            const fb = document.getElementById('fb-p2');
+            fb.className = 'master-feedback correct';
+            fb.innerHTML = '⏳ กำลังเชื่อมต่อฐานข้อมูลเพื่อดึงรหัสเฉพาะบุคคล...';
+
+            try {
+                // 1. ดึงรหัสลับเฉพาะบุคคลจาก Apps Script ม.3 (ไม่มีรหัสสำรอง)
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "getPasscode",
+                        missionId: THIS_MISSION_ID,
+                        studentId: verifiedStudentId
+                    })
+                });
+                const result = await response.json();
+
+                if (result.status === "success" && result.passcode && result.passcode !== "NO-CODE-FOUND") {
+                    // 2. บันทึกประวัติลง Logs
+                    fetch(API_URL, {
+                        method: "POST",
+                        body: JSON.stringify({
+                            action: "recordActivity",
+                            studentId: verifiedStudentId,
+                            activityType: "WORKSHEET_" + THIS_MISSION_ID,
+                            itemId: THIS_MISSION_ID,
+                            xp: 0,
+                            details: "Completed Unit 4.3: Transportation (Pages 50-51)"
+                        })
+                    }).catch(() => {});
+
+                    const warningNote = result.passcode.includes("{CIPHER}")
+                        ? `<p style="font-size: 0.82rem; color: var(--neon-orange); margin-top: 8px;">⚠️ แจ้งคุณครู: กรุณาอัปเดต Apps Script (เวอร์ชันรองรับ 8 บท) และเพิ่มแถว M14 (U43-{CIPHER}) ในชีท Missions</p>`
+                        : "";
+
+                    fb.innerHTML = `
+                        <div style="font-size: 1.2rem; margin-bottom: 6px;">🏆 MISSION 4.3 COMPLETED!</div>
+                        <p style="color: #f8fafc; font-weight: normal;">เยี่ยมมาก! ผู้ทำภารกิจ <strong style="color: var(--neon-cyan);">${verifiedStudentId}</strong> ผ่านภารกิจหน้า 50-51 เรียบร้อยแล้ว</p>
+                        <div class="passcode-box">🔑 ${result.passcode}</div>
+                        ${warningNote}
+                        <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: normal;">คัดลอกรหัสนี้กลับไปกรอกที่ <b>"หน้าหลัก (Dashboard)"</b> ตรงการ์ด <b>${THIS_MISSION_ID}</b> เพื่อรับ XP เข้าสู่ระบบ!</p>
+                        <a href="index.html" class="btn-finish-link">กลับหน้าหลักเพื่อรับ XP ➔</a>
+                    `;
+                } else {
+                    throw new Error("ไม่พบรหัสด่าน " + THIS_MISSION_ID + " ในชีท Missions");
+                }
+            } catch (error) {
+                fb.className = 'master-feedback wrong';
+                fb.innerHTML = `
+                    ❌ ระบบไม่สามารถดึงรหัสลับจากฐานข้อมูลได้<br>
+                    <span style="font-size: 0.85rem; font-weight: normal;">กรุณาตรวจสอบอินเทอร์เน็ต หรือแจ้งคุณครูว่าเพิ่มแถว <b>${THIS_MISSION_ID}</b> ในชีท Missions แล้วหรือยัง</span>
+                    <button class="btn-check" onclick="fetchSecretPasscode()" style="margin-top: 14px;">ลองดึงรหัสใหม่อีกครั้ง 🔄</button>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
