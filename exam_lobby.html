@@ -11,13 +11,8 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
-                        scifi: ['Orbitron', 'sans-serif'],
-                    },
-                    colors: {
-                        cosmic: { 950: '#070510', 900: '#0d091d', 800: '#150f2e', 700: '#211844' }
-                    }
+                    fontFamily: { sans: ['Prompt', 'sans-serif'], scifi: ['Orbitron', 'sans-serif'] },
+                    colors: { cosmic: { 950: '#070510', 900: '#0d091d', 800: '#150f2e', 700: '#211844' } }
                 }
             }
         }
@@ -28,9 +23,7 @@
             background-image: 
                 radial-gradient(circle at 15% 15%, rgba(244, 63, 94, 0.15) 0%, transparent 40%),
                 radial-gradient(circle at 85% 20%, rgba(244, 63, 94, 0.1) 0%, transparent 45%);
-            background-attachment: fixed;
-            color: #f1f5f9;
-            min-height: 100vh;
+            background-attachment: fixed; color: #f1f5f9; min-height: 100vh;
         }
         .glass-panel {
             background: linear-gradient(145deg, rgba(21, 15, 46, 0.88), rgba(13, 9, 29, 0.94));
@@ -42,34 +35,13 @@
             background: rgba(15, 23, 42, 0.7);
             border: 1px solid rgba(100, 116, 139, 0.4);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
         }
-        .exam-card:hover:not(.locked) {
-            border-color: #f43f5e;
-            box-shadow: 0 0 25px rgba(244, 63, 94, 0.3);
-            transform: translateY(-5px);
-        }
-        .exam-card.locked {
-            opacity: 0.6;
-            filter: grayscale(80%);
-            cursor: not-allowed;
-        }
-        .btn-enter {
-            background: linear-gradient(90deg, #be123c 0%, #f43f5e 100%);
-            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
-            transition: all 0.2s;
-        }
-        .btn-enter:hover:not(:disabled) {
-            filter: brightness(1.2);
-            transform: scale(1.02);
-        }
-        .btn-enter:disabled {
-            background: #334155;
-            box-shadow: none;
-            color: #94a3b8;
-            cursor: not-allowed;
-        }
+        .exam-card:hover:not(.locked) { border-color: #f43f5e; box-shadow: 0 0 25px rgba(244, 63, 94, 0.3); transform: translateY(-5px); }
+        .exam-card.locked { opacity: 0.6; filter: grayscale(80%); cursor: not-allowed; }
+        .btn-enter { background: linear-gradient(90deg, #be123c 0%, #f43f5e 100%); box-shadow: 0 0 15px rgba(244, 63, 94, 0.4); transition: all 0.2s; }
+        .btn-enter:hover:not(:disabled) { filter: brightness(1.2); transform: scale(1.02); }
+        .btn-enter:disabled { background: #334155; box-shadow: none; color: #94a3b8; cursor: not-allowed; }
     </style>
 </head>
 <body class="p-4 sm:p-6 lg:p-10 flex flex-col items-center justify-center">
@@ -89,7 +61,7 @@
         <div id="loading-msg" class="text-center text-rose-300 mb-6 font-scifi animate-pulse">กำลังตรวจสอบสิทธิ์การเข้าสอบ...</div>
 
         <!-- EXAM ROOMS -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto" id="rooms-container" style="display: none;">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto" id="rooms-container" style="display: none;">
             
             <!-- EXAM U1 -->
             <div id="card-u1" class="exam-card locked rounded-2xl p-6 flex flex-col justify-between">
@@ -104,9 +76,7 @@
                         <b>เงื่อนไขปลดล็อก:</b> ต้องผ่าน M01, M02, M03 และบอส V01 ก่อน
                     </div>
                 </div>
-                <button id="btn-u1" disabled onclick="enterExam('unit1_exam.html')" class="btn-enter w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">
-                    ENTER EXAM
-                </button>
+                <button id="btn-u1" disabled onclick="enterExam('unit1_exam.html')" class="btn-enter w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">ENTER EXAM</button>
             </div>
 
             <!-- EXAM U2 -->
@@ -122,9 +92,7 @@
                         <b>เงื่อนไขปลดล็อก:</b> ต้องผ่าน M04, M05, M06, M07 และบอส V02 ก่อน
                     </div>
                 </div>
-                <button id="btn-u2" disabled onclick="enterExam('unit2_exam.html')" class="btn-enter w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">
-                    ENTER EXAM
-                </button>
+                <button id="btn-u2" disabled onclick="enterExam('unit2_exam.html')" class="btn-enter w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">ENTER EXAM</button>
             </div>
 
             <!-- EXAM U3 -->
@@ -140,29 +108,41 @@
                         <b>เงื่อนไขปลดล็อก:</b> ต้องผ่าน M08, M09, M10, M11 และบอส V03 ก่อน
                     </div>
                 </div>
-                <button id="btn-u3" disabled onclick="enterExam('unit3_exam.html')" class="btn-enter w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">
-                    ENTER EXAM
-                </button>
+                <button id="btn-u3" disabled onclick="enterExam('unit3_exam.html')" class="btn-enter w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">ENTER EXAM</button>
+            </div>
+
+            <!-- EXAM U4 (NEW) -->
+            <div id="card-u4" class="exam-card locked rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded bg-rose-950 text-rose-400 border border-rose-500/30 font-scifi">UNIT 4</span>
+                        <span id="lock-icon-u4" class="text-lg">🔒</span>
+                    </div>
+                    <h3 class="font-scifi text-xl font-bold text-white mb-2">In the Future</h3>
+                    <p class="text-sm text-slate-300 mb-4">ข้อสอบประจำบทที่ 4 (20 ข้อ • 10 คะแนน)</p>
+                    <div id="req-u4" class="text-xs text-rose-400 bg-rose-950/50 p-2.5 rounded-lg border border-rose-900 mb-6">
+                        <b>เงื่อนไขปลดล็อก:</b> ต้องผ่าน M12, M13, M14, M15 และบอส V04 ก่อน
+                    </div>
+                </div>
+                <button id="btn-u4" disabled onclick="enterExam('unit4_exam.html')" class="btn-enter w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">ENTER EXAM</button>
             </div>
 
         </div>
 
-        <!-- UPCOMING EXAMS BANNER (UNITS 4-8) -->
-        <div class="mt-8 p-4 rounded-2xl bg-slate-900/60 border border-dashed border-rose-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <!-- UPCOMING EXAMS BANNER (UNITS 5-8) -->
+        <div class="mt-8 p-4 rounded-2xl bg-slate-900/60 border border-dashed border-rose-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left max-w-4xl mx-auto">
             <div class="flex items-center gap-3">
                 <span class="text-2xl">📝</span>
                 <div>
-                    <p class="font-scifi text-xs font-bold text-rose-300 tracking-wider">UPCOMING EXAMS: UNIT 4 – UNIT 8</p>
-                    <p class="text-xs text-slate-400">ห้องสอบประจำบทที่ 4 ถึงบทที่ 8 จะเปิดเพิ่มตามบทเรียนที่อัปเดตครับ</p>
+                    <p class="font-scifi text-xs font-bold text-rose-300 tracking-wider">UPCOMING EXAMS: UNIT 5 – UNIT 8</p>
+                    <p class="text-xs text-slate-400">ห้องสอบประจำบทที่ 5 ถึงบทที่ 8 จะเปิดเพิ่มตามบทเรียนที่อัปเดตครับ</p>
                 </div>
             </div>
             <span class="px-3 py-1 rounded-full bg-rose-950 border border-rose-500/30 text-[10px] font-scifi text-rose-300 whitespace-nowrap">COMING SOON</span>
         </div>
         
         <div class="text-center mt-8 border-t border-rose-500/20 pt-6">
-            <a href="index.html" class="text-sm text-slate-400 hover:text-white underline transition">
-                ⬅️ กลับสู่หน้า Dashboard
-            </a>
+            <a href="index.html" class="text-sm text-slate-400 hover:text-white underline transition">⬅️ กลับสู่หน้า Dashboard</a>
         </div>
     </div>
 
@@ -170,7 +150,6 @@
         let currentSid = "GUEST";
         let completedMissions = [];
         
-        // Google Apps Script API ของ ม.3
         const API_URL = "https://script.google.com/macros/s/AKfycbweNroAFDw4bgPOEp5KCDdtFIBZe5bzX0Xzw8H6tzXCQcZcXFu8qDGTjIdZVhR4xSUw5Q/exec";
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -222,20 +201,25 @@
             document.getElementById('loading-msg').style.display = "none";
             document.getElementById('rooms-container').style.display = "grid";
 
-            // 1. เช็คสิทธิ์ Unit 1
+            // Unit 1
             const hasU1Core = ["M01", "M02", "M03"].every(m => completedMissions.includes(m));
             const hasU1Boss = completedMissions.includes("V01") || completedMissions.includes("V_U1");
             updateExamCard("u1", hasU1Core && hasU1Boss, completedMissions.includes("EXAM_U1"));
 
-            // 2. เช็คสิทธิ์ Unit 2
+            // Unit 2
             const hasU2Core = ["M04", "M05", "M06", "M07"].every(m => completedMissions.includes(m));
             const hasU2Boss = completedMissions.includes("V02") || completedMissions.includes("V_U2");
             updateExamCard("u2", hasU2Core && hasU2Boss, completedMissions.includes("EXAM_U2"));
 
-            // 3. เช็คสิทธิ์ Unit 3
+            // Unit 3
             const hasU3Core = ["M08", "M09", "M10", "M11"].every(m => completedMissions.includes(m));
             const hasU3Boss = completedMissions.includes("V03") || completedMissions.includes("V_U3");
             updateExamCard("u3", hasU3Core && hasU3Boss, completedMissions.includes("EXAM_U3"));
+
+            // Unit 4
+            const hasU4Core = ["M12", "M13", "M14", "M15"].every(m => completedMissions.includes(m));
+            const hasU4Boss = completedMissions.includes("V04") || completedMissions.includes("V_U4");
+            updateExamCard("u4", hasU4Core && hasU4Boss, completedMissions.includes("EXAM_U4"));
         }
 
         function updateExamCard(unitKey, isReady, isCompleted) {
