@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Boss Rush M.3 U5: The Inferno Chef | PARALLEL DIMENSION</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Orbitron -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        scifi: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cosmic: { 950: '#070510', 900: '#0d091d', 800: '#150f2e', 700: '#211844', 600: '#2f2260' },
+                        neon: { cyan: '#38bdf8', orange: '#fb923c', amber: '#f59e0b', pink: '#ec4899', green: '#34d399', red: '#f43f5e', gold: '#facc15' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070510;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(234, 179, 8, 0.10) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(12, 26, 46, 0.90), rgba(15, 10, 24, 0.95));
+            border: 1px solid rgba(56, 189, 248, 0.42);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(56, 189, 248, 0.12);
+            backdrop-filter: blur(12px);
+        }
+        .btn-action {
+            background: linear-gradient(90deg, #0284c7 0%, #38bdf8 50%, #fb923c 100%);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+            transition: all 0.2s;
+        }
+        .btn-action:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 25px rgba(251, 146, 60, 0.7); }
+        .btn-action:active:not(:disabled) { transform: translateY(1px); }
+        .btn-action:disabled { background: #1e293b; color: #64748b; box-shadow: none; cursor: not-allowed; }
+        
+        .spell-btn {
+            background: rgba(15, 23, 42, 0.82);
+            border: 2px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            padding: 12px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-family: 'Orbitron', 'Prompt', sans-serif;
+            transition: all 0.2s;
+            text-align: center;
+            font-size: 0.92rem;
+        }
+        @media (min-width: 640px) { .spell-btn { font-size: 1rem; padding: 14px 16px; } }
+        .spell-btn:hover:not(:disabled) { background: rgba(56, 189, 248, 0.2); border-color: #fb923c; color: #facc15; transform: scale(1.02); }
+        .spell-btn:active:not(:disabled) { transform: scale(0.95); }
+        .spell-btn:disabled { cursor: not-allowed; opacity: 0.8; }
+        .spell-btn.correct { background: rgba(16, 185, 129, 0.35) !important; border-color: #10b981 !important; color: #fff !important; box-shadow: 0 0 15px rgba(16,185,129,0.5); }
+        .spell-btn.wrong { background: rgba(244, 63, 94, 0.35) !important; border-color: #f43f5e !important; color: #fff !important; box-shadow: 0 0 15px rgba(244,63,94,0.5); }
+        
+        .boss-img { filter: drop-shadow(0 0 25px rgba(251, 146, 60, 0.55)); animation: floatSlow 4s ease-in-out infinite; }
+        .boss-hit { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; filter: drop-shadow(0 0 35px rgba(244, 63, 94, 0.85)) hue-rotate(280deg); }
+        .boss-attack { animation: lunge 0.8s ease-in-out; filter: drop-shadow(0 0 35px rgba(251, 146, 60, 0.95)) brightness(1.25); }
+        
+        .hp-bar-bg { background: rgba(0,0,0,0.5); border: 2px solid rgba(251, 146, 60, 0.5); border-radius: 999px; overflow: hidden; }
+        .hp-fill { background: linear-gradient(90deg, #ea580c, #fb923c, #facc15); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: inset 0 0 10px rgba(255,255,255,0.4); }
+        
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(4px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0); } 40%, 60% { transform: translate3d(6px, 0, 0); } }
+        @keyframes lunge { 0% { transform: scale(1); } 50% { transform: scale(1.1) translateY(10px); } 100% { transform: scale(1); } }
+        @keyframes popScore { 0% { opacity: 0; transform: translateY(0) scale(1); } 50% { opacity: 1; transform: translateY(-30px) scale(1.5); } 100% { opacity: 0; transform: translateY(-50px) scale(1); } }
+
+        .dmg-text { position: absolute; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 2rem; color: #facc15; text-shadow: 0 0 10px #fb923c, 2px 2px 0 #000; pointer-events: none; animation: popScore 1.2s forwards; z-index: 50; }
+        .miss-text { color: #f43f5e; text-shadow: 0 0 10px #e11d48, 2px 2px 0 #000; }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-10 flex flex-col items-center">
+
+    <!-- SCREEN 1: PRE-COMBAT LOBBY -->
+    <div id="screen-lobby" class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative overflow-hidden">
+        <div class="text-center mb-6">
+            <h1 class="font-scifi text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-amber-300 to-orange-400 mb-2">BOSS RUSH: U5</h1>
+            <p class="text-slate-300 text-sm sm:text-base">Target: The Inferno Chef (เชฟเพลิงโลกันตร์ • What's Cooking?)</p>
+        </div>
+        
+        <div class="bg-black/40 p-5 rounded-2xl border border-sky-500/30 text-center mb-6 shadow-inner relative">
+            <img src="BossChefU5.png" alt="The Inferno Chef" class="w-32 h-32 object-contain mx-auto mb-4 rounded-xl boss-img" onerror="this.src='https://via.placeholder.com/150/1e1b2e/fb923c?text=INFERNO+CHEF'">
+            <div class="text-xs text-slate-300 space-y-1.5 font-medium mb-4 text-left px-2 sm:px-4">
+                <p class="text-sky-300 font-bold mb-2">📜 COMBAT BRIEFING (โหมดปรับสมดุล เล่นง่ายขึ้น!):</p>
+                <p>1. สุ่ม 3 โหมดโจมตี: <span class="text-amber-300">แปลคำศัพท์ (เน้นบ่อยสุด), เรียงอักษรคำสั้น (มีคำใบ้), เรียงประโยคสั้น</span></p>
+                <p>2. เวลาคิดเหลือเฟือ (12–22 วินาที) กดเลือกหรือเรียงคำให้ถูกต้อง (คลิกคำด้านบนเพื่อเอาออกได้)</p>
+                <p>3. ตอบถูกโจมตี The Inferno Chef (บอสเหลือเพียง <strong class="text-amber-300">12 HP</strong>)</p>
+                <p>4. คุณมีเลือดเพิ่มเป็น <strong class="text-cyan-300">6 HP</strong> หากตอบผิดหรือหมดเวลาจะเสียเลือด 1 หน่วย</p>
+                <p>5. ปราบบอสครบ <strong class="text-amber-300">12 ข้อ</strong> เพื่อรับรหัส <strong class="text-amber-300">V05-{CIPHER}</strong> และปลดล็อกกรอบบอส!</p>
+            </div>
+            <div class="mb-4 text-left px-2 sm:px-4">
+                <label class="block text-xs font-medium text-sky-200 mb-2">กรุณายืนยันรหัสนักเรียน (Student ID)</label>
+                <input type="text" id="sid-input" placeholder="******" class="w-full px-4 py-2.5 rounded-xl bg-cosmic-900 border border-sky-500/40 text-white focus:border-sky-400 focus:outline-none text-center font-scifi">
+            </div>
+        </div>
+
+        <button onclick="startCombat()" class="btn-action w-full py-3.5 rounded-xl font-bold text-sm text-slate-950 font-scifi tracking-widest flex items-center justify-center gap-2">
+            <span>ENGAGE COMBAT</span> <span>🔥</span>
+        </button>
+        <button onclick="goBackLobby()" class="w-full mt-3 py-3 rounded-xl font-bold text-xs text-slate-400 hover:text-white transition">
+            ⬅️ กลับหน้า Boss Lobby
+        </button>
+    </div>
+
+    <!-- SCREEN 2: BATTLE ARENA -->
+    <div id="screen-battle" class="glass-panel rounded-3xl max-w-4xl w-full p-4 sm:p-6 lg:p-8 hidden relative flex flex-col min-h-[85vh] max-h-[880px]">
+        
+        <!-- Top Bar: Player vs Boss HP -->
+        <div class="flex justify-between items-end mb-4 sm:mb-8 gap-4 flex-shrink-0">
+            <!-- Player Status -->
+            <div class="flex-1">
+                <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full bg-cyan-900 border border-cyan-400 flex items-center justify-center text-xs">🦊</div>
+                        <span class="font-scifi font-bold text-xs sm:text-sm text-cyan-300">PLAYER</span>
+                    </div>
+                    <span id="player-hp-text" class="font-scifi text-[11px] text-cyan-200 font-bold">6 / 6</span>
+                </div>
+                <div class="h-3 hp-bar-bg border-cyan-500/50">
+                    <div id="player-hp-fill" class="h-full hp-fill bg-gradient-to-r from-cyan-600 to-cyan-400 shadow-[0_0_10px_#22d3ee]" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <div class="text-2xl sm:text-4xl font-scifi font-black text-orange-400/50 italic px-2 pb-1">VS</div>
+
+            <!-- Boss Status -->
+            <div class="flex-1 text-right">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span id="boss-hp-text" class="font-scifi text-[11px] text-orange-200 font-bold">12 / 12</span>
+                    <div class="flex items-center justify-end gap-2">
+                        <span class="font-scifi font-bold text-xs sm:text-sm text-orange-300 line-clamp-1">THE INFERNO CHEF</span>
+                        <div class="w-8 h-8 rounded-full bg-orange-950 border border-orange-400 flex items-center justify-center text-xs flex-shrink-0">👨‍🍳</div>
+                    </div>
+                </div>
+                <div class="h-3 hp-bar-bg flex justify-end">
+                    <div id="boss-hp-fill" class="h-full hp-fill" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle: Boss Visual & Word Prompt -->
+        <div class="flex-grow flex flex-col items-center justify-center relative my-2 sm:my-0">
+            <div id="boss-sprite-container" class="relative mb-5">
+                <img src="BossChefU5.png" id="boss-sprite" class="w-36 h-36 sm:w-52 sm:h-52 object-contain rounded-2xl boss-img" onerror="this.src='https://via.placeholder.com/200/1e1b2e/fb923c?text=INFERNO+CHEF'">
+            </div>
+
+            <div class="w-full max-w-lg bg-black/60 border-2 border-sky-500/40 rounded-2xl p-5 sm:p-6 text-center shadow-[0_0_30px_rgba(56,189,248,0.16)] relative overflow-hidden flex-shrink-0 min-h-[230px]">
+                <div id="timer-bar" class="absolute top-0 left-0 h-1.5 bg-sky-400 shadow-[0_0_10px_#38bdf8] transition-all duration-[50ms]" style="width: 100%"></div>
+                
+                <p id="mode-prompt" class="text-[10px] sm:text-xs text-amber-300 font-bold mb-3 font-scifi tracking-widest">PREPARE FOR ATTACK</p>
+                
+                <div id="target-word" class="text-xl sm:text-3xl font-bold text-white mb-5 tracking-wide font-sans leading-relaxed min-h-[40px]">READY...</div>
+                
+                <div id="choices-grid" class="grid grid-cols-2 gap-3 w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: RESULT -->
+    <div id="screen-result" class="glass-panel rounded-3xl max-w-xl w-full p-8 hidden text-center relative">
+        <div class="text-6xl mb-4" id="result-icon">🏆</div>
+        <h2 class="font-scifi text-2xl sm:text-3xl font-bold text-white mb-2" id="result-title">BOSS DEFEATED!</h2>
+        <p class="text-slate-300 text-sm mb-6" id="result-subtitle">คุณปราบ The Inferno Chef สำเร็จแล้ว</p>
+        
+        <div class="bg-black/60 rounded-2xl p-6 border border-sky-500/30 mb-6 inline-block w-full max-w-sm mx-auto shadow-lg">
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-slate-700/50">
+                <span class="text-sm text-slate-400">Attacks Cleared</span>
+                <span class="font-bold text-xl text-white" id="result-cleared">0 / 12</span>
+            </div>
+            <div class="flex justify-between items-center pt-1">
+                <span class="text-sm font-bold text-amber-300">XP REWARD</span>
+                <span class="font-scifi font-black text-2xl text-amber-300" id="result-xp">+200 XP</span>
+            </div>
+        </div>
+        
+        <div id="saving-status" class="text-xs text-cyan-300 mb-4 min-h-[20px] font-sans"></div>
+        <div id="passcode-box" class="hidden mb-6 p-4 rounded-xl bg-sky-950/50 border-2 border-dashed border-sky-400/60">
+            <p class="text-xs text-sky-200 mb-1">รหัสลับสำหรับรับ XP (นำไปกรอกหน้าหลักตรงการ์ด V05)</p>
+            <p class="font-scifi font-bold text-2xl text-amber-300 tracking-widest" id="passcode-display">...</p>
+        </div>
+        
+        <div class="space-y-3" id="result-actions">
+            <button onclick="window.location.href='index.html'" class="btn-action w-full py-3.5 rounded-xl font-bold text-sm text-slate-950 shadow-lg transition">⬅️ กลับสู่หน้า Dashboard</button>
+        </div>
+    </div>
+
+    <!-- GAME & API SCRIPT (M.3 UNIT 5 — BALANCED EASY-FRIENDLY MODE) -->
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbweNroAFDw4bgPOEp5KCDdtFIBZe5bzX0Xzw8H6tzXCQcZcXFu8qDGTjIdZVhR4xSUw5Q/exec";
+        const THIS_MISSION_ID = "V05";
+        
+        // --- WORD DATABASE (M.3 UNIT 5: WHAT'S COOKING?) ---
+        const WORD_DB = [
+            // Unit 5.1: Meals & Dishes (P.60)
+            { en: "breakfast", th: "อาหารเช้า" },
+            { en: "lunch", th: "อาหารกลางวัน" },
+            { en: "dinner", th: "อาหารเย็น" },
+            { en: "junk food", th: "อาหารขยะ / ขนมขบเคี้ยว" },
+            { en: "fast food", th: "อาหารจานด่วน" },
+            { en: "main course", th: "อาหารจานหลัก" },
+            { en: "side dish", th: "เครื่องเคียง / อาหารจานรอง" },
+            { en: "dessert", th: "ของหวาน" },
+            { en: "scone", th: "ขนมสโคน (เค้กอบชิ้นเล็ก)" },
+            // Unit 5.2: Describing Dishes (P.62)
+            { en: "sweet", th: "รสหวาน" },
+            { en: "sour", th: "รสเปรี้ยว" },
+            { en: "spicy", th: "รสเผ็ด" },
+            { en: "salty", th: "รสเค็ม" },
+            { en: "greasy", th: "มัน / เยิ้มน้ำมัน" },
+            { en: "crunchy", th: "กรุบกรอบ" },
+            { en: "dry", th: "แห้ง" },
+            { en: "taste", th: "ชิม / รสชาติ" },
+            // Unit 5.3: Cooking & Spices (P.64-65)
+            { en: "roast", th: "อบเนื้อสัตว์หรือผักในเตาอบ" },
+            { en: "bake", th: "อบขนมปังหรือคุกกี้ในเตาอบ" },
+            { en: "stew", th: "สตูว์ / อาหารเคี่ยวตุ๋น" },
+            { en: "casserole", th: "อาหารอบในหม้อ/ถาดรวมซอส" },
+            { en: "raisins", th: "ลูกเกด (องุ่นแห้ง)" },
+            { en: "cinnamon", th: "อบเชย" },
+            { en: "mince", th: "สับให้ละเอียด" },
+            // Unit 5.4: Writing & Ingredients (P.66)
+            { en: "grilled", th: "ย่างบนตะแกรงไฟ" },
+            { en: "fresh", th: "สดใหม่" },
+            { en: "sauce", th: "ซอส / น้ำราด" },
+            { en: "ingredients", th: "ส่วนผสม / วัตถุดิบ" },
+            { en: "fried", th: "ทอดในน้ำมันร้อน" },
+            { en: "chili", th: "พริก" },
+            { en: "smell", th: "กลิ่น / ดมกลิ่น" }
+        ];
+
+        // โหมดเรียงตัวอักษร: คัดเฉพาะคำเดี่ยวสั้นๆ ไม่เกิน 6 ตัวอักษรเท่านั้น (เล่นง่ายขึ้นมาก!)
+        const SCRAMBLE_WORD_POOL = WORD_DB.filter(w => !w.en.includes(' ') && w.en.length <= 6);
+
+        // โหมดเรียงประโยค: ปรับเหลือประโยคสั้นกระชับ 4-5 คำเท่านั้น
+        const SENTENCE_DB = [
+            "I would rather eat out",
+            "It is way too hot",
+            "Add a little sugar",
+            "It is already salty enough",
+            "There is not enough cheese",
+            "Bake the cookies now",
+            "Roast the chicken well",
+            "Stir gently and serve",
+            "It looks and tastes spicy",
+            "I skipped breakfast today",
+            "He ordered cold water",
+            "I prefer tteokbokki without meat"
+        ];
+
+        let currentSid = "";
+        let playerMaxHp = 6; let playerHp = 6;   // เพิ่มเลือดผู้เล่นเป็น 6 HP
+        let bossMaxHp = 12; let bossHp = 12;     // ลดเลือดบอสเหลือ 12 HP
+        let isTurnActive = false;
+        
+        let currentMode = ""; // "TRANSLATE", "SCRAMBLE_WORD", "SCRAMBLE_SENTENCE"
+        let currentTarget = null;
+        let currentChoices = [];
+        let scrambledArray = [];
+        let userAnswerArray = [];
+        
+        let timerInterval;
+        let timeLeft = 0; 
+        const TIME_LIMITS = {
+            "TRANSLATE": 12000,         // 12 วินาที
+            "SCRAMBLE_WORD": 18000,     // 18 วินาที
+            "SCRAMBLE_SENTENCE": 22000  // 22 วินาที
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            let sidFromUrl = urlParams.get('sid');
+
+            if (!sidFromUrl || sidFromUrl === "GUEST") {
+                try {
+                    const savedSession = JSON.parse(localStorage.getItem("pd_m3_portal_session") || localStorage.getItem("pd_portal_session"));
+                    if (savedSession && savedSession.user && savedSession.user.studentId) {
+                        sidFromUrl = savedSession.user.studentId;
+                    }
+                } catch (e) {}
+            }
+
+            if (sidFromUrl && sidFromUrl !== "GUEST") {
+                const sidInput = document.getElementById('sid-input');
+                sidInput.value = sidFromUrl;
+                sidInput.setAttribute('readonly', true);
+            }
+        });
+
+        function goBackLobby() {
+            const sid = currentSid || document.getElementById('sid-input').value.trim() || "GUEST";
+            window.location.href = `voice_lobby.html?sid=${encodeURIComponent(sid)}`;
+        }
+
+        function scrambleSafely(arr) {
+            if (arr.length <= 1) return [...arr];
+            const original = arr.join("|");
+            let copy = [...arr];
+            for (let attempt = 0; attempt < 10; attempt++) {
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                if (copy.join("|") !== original) break;
+            }
+            return copy;
+        }
+
+        function startCombat() {
+            const sidInput = document.getElementById("sid-input").value.trim();
+            if (!sidInput) return alert("กรุณากรอกรหัสนักเรียนก่อนครับ!");
+            
+            currentSid = sidInput;
+            document.getElementById("screen-lobby").classList.add("hidden");
+            document.getElementById("screen-result").classList.add("hidden");
+            
+            const battleScreen = document.getElementById("screen-battle");
+            battleScreen.style.display = "";
+            battleScreen.classList.remove("hidden");
+            
+            playerHp = playerMaxHp;
+            bossHp = bossMaxHp;
+            isTurnActive = false;
+            updateHpBars();
+
+            document.getElementById("mode-prompt").textContent = "PREPARE FOR ATTACK";
+            document.getElementById("target-word").textContent = "READY...";
+            document.getElementById("choices-grid").innerHTML = "";
+            
+            setTimeout(nextTurn, 850);
+        }
+
+        function updateHpBars() {
+            const playerPct = Math.max(0, (playerHp / playerMaxHp) * 100);
+            const bossPct = Math.max(0, (bossHp / bossMaxHp) * 100);
+            document.getElementById("player-hp-fill").style.width = `${playerPct}%`;
+            document.getElementById("boss-hp-fill").style.width = `${bossPct}%`;
+            document.getElementById("player-hp-text").textContent = `${playerHp} / ${playerMaxHp}`;
+            document.getElementById("boss-hp-text").textContent = `${bossHp} / ${bossMaxHp}`;
+            
+            const pFill = document.getElementById("player-hp-fill");
+            if (playerPct <= 35) pFill.className = "h-full hp-fill bg-gradient-to-r from-red-600 to-red-400 shadow-[0_0_10px_#ef4444]";
+            else pFill.className = "h-full hp-fill bg-gradient-to-r from-cyan-600 to-cyan-400 shadow-[0_0_10px_#22d3ee]";
+        }
+
+        function nextTurn() {
+            if (playerHp <= 0) return gameOver(false);
+            if (bossHp <= 0) return gameOver(true);
+            
+            // ปรับสัดส่วนให้ง่ายและสนุกขึ้น: แปลคำ 55% | เรียงอักษรคำสั้น 25% | เรียงประโยคสั้น 20%
+            const rMode = Math.random();
+            if (rMode < 0.55) currentMode = "TRANSLATE";
+            else if (rMode < 0.80) currentMode = "SCRAMBLE_WORD";
+            else currentMode = "SCRAMBLE_SENTENCE";
+
+            setupModeUI();
+        }
+
+        function setupModeUI() {
+            isTurnActive = true;
+            const grid = document.getElementById("choices-grid");
+            const targetWordEl = document.getElementById("target-word");
+            const modePromptEl = document.getElementById("mode-prompt");
+            
+            if (currentMode === "TRANSLATE") {
+                modePromptEl.textContent = "TRANSLATE TO ATTACK";
+                const r = Math.floor(Math.random() * WORD_DB.length);
+                currentTarget = WORD_DB[r];
+                targetWordEl.innerHTML = `<span class="text-2xl sm:text-3xl">${currentTarget.th}</span>`;
+                
+                let distractors = [];
+                while (distractors.length < 3) {
+                    let d = Math.floor(Math.random() * WORD_DB.length);
+                    if (d !== r && !distractors.includes(WORD_DB[d])) {
+                        distractors.push(WORD_DB[d]);
+                    }
+                }
+                currentChoices = scrambleSafely([currentTarget, ...distractors]);
+                
+                grid.innerHTML = currentChoices.map((choice, index) => 
+                    `<button id="choice-btn-${index}" onclick="checkTranslateAnswer(${index})" class="spell-btn truncate">${choice.en}</button>`
+                ).join("");
+                
+            } else if (currentMode === "SCRAMBLE_WORD") {
+                modePromptEl.textContent = "SPELL THE SHORT WORD";
+                const r = Math.floor(Math.random() * SCRAMBLE_WORD_POOL.length);
+                currentTarget = SCRAMBLE_WORD_POOL[r];
+                const firstLetter = currentTarget.en[0].toUpperCase();
+                targetWordEl.innerHTML = `
+                    <span class="text-sm text-sky-300 block mb-0.5">ความหมาย: ${currentTarget.th}</span>
+                    <span class="text-xs text-amber-300/90 block mb-2">💡 คำใบ้: ขึ้นต้นด้วยตัว "${firstLetter}" (${currentTarget.en.length} ตัวอักษร)</span>
+                    <div id="scramble-answer" class="text-2xl sm:text-3xl min-h-[40px] border-b-2 border-dashed border-slate-500 min-w-[180px] inline-block tracking-wider"></div>
+                `;
+                
+                scrambledArray = scrambleSafely(currentTarget.en.split(''));
+                userAnswerArray = [];
+                
+                grid.innerHTML = `<div class="col-span-2 flex flex-wrap justify-center gap-2" id="scramble-pieces">
+                    ${scrambledArray.map((letter, index) => 
+                        `<button id="piece-${index}" onclick="selectScramblePiece(${index})" class="spell-btn w-12 h-12 flex items-center justify-center text-xl shadow-[0_0_10px_rgba(56,189,248,0.2)]">${letter.toUpperCase()}</button>`
+                    ).join("")}
+                </div>`;
+                
+            } else if (currentMode === "SCRAMBLE_SENTENCE") {
+                modePromptEl.textContent = "ARRANGE THE SHORT SENTENCE";
+                const r = Math.floor(Math.random() * SENTENCE_DB.length);
+                currentTarget = SENTENCE_DB[r];
+                const firstWord = currentTarget.split(' ')[0];
+                targetWordEl.innerHTML = `
+                    <span class="text-xs text-amber-300/90 block mb-2">💡 คำใบ้: เริ่มประโยคด้วยคำว่า "${firstWord}"</span>
+                    <div id="scramble-answer" class="text-base sm:text-lg min-h-[76px] flex flex-wrap justify-center items-center gap-2 w-full p-2.5 bg-black/40 rounded-xl border border-slate-700/50"><span class="text-slate-500 text-xs font-normal">กดเรียงคำด้านล่างให้เป็นประโยคที่ถูกต้อง...</span></div>
+                `;
+                
+                scrambledArray = scrambleSafely(currentTarget.replace(/[.,!?]/g, '').split(' '));
+                userAnswerArray = [];
+                
+                grid.innerHTML = `<div class="col-span-2 flex flex-wrap justify-center gap-2" id="scramble-pieces">
+                    ${scrambledArray.map((word, index) => 
+                        `<button id="piece-${index}" onclick="selectScramblePiece(${index})" class="spell-btn px-4 py-2 font-sans">${word}</button>`
+                    ).join("")}
+                </div>`;
+            }
+
+            startStageTimer(TIME_LIMITS[currentMode]);
+        }
+
+        function startStageTimer(maxTime) {
+            timeLeft = maxTime;
+            clearInterval(timerInterval);
+            
+            const timerBar = document.getElementById("timer-bar");
+            timerBar.style.transition = "none";
+            timerBar.style.width = "100%";
+            timerBar.className = "absolute top-0 left-0 h-1.5 bg-sky-400 shadow-[0_0_10px_#38bdf8]";
+            
+            setTimeout(() => {
+                if (!isTurnActive) return;
+                timerBar.style.transition = "width 50ms linear";
+                timerInterval = setInterval(() => {
+                    timeLeft -= 50;
+                    const timePct = Math.max(0, (timeLeft / maxTime) * 100);
+                    timerBar.style.width = `${timePct}%`;
+                    
+                    if (timePct < 25) timerBar.className = "absolute top-0 left-0 h-1.5 bg-red-500 shadow-[0_0_10px_#ef4444]";
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        if (isTurnActive) {
+                            isTurnActive = false;
+                            processMiss();
+                        }
+                    }
+                }, 50);
+            }, 50);
+        }
+
+        function checkTranslateAnswer(selectedIndex) {
+            if (!isTurnActive) return;
+            isTurnActive = false;
+            clearInterval(timerInterval);
+            
+            const btns = document.querySelectorAll('.spell-btn');
+            btns.forEach(b => b.disabled = true);
+            
+            const selectedBtn = document.getElementById(`choice-btn-${selectedIndex}`);
+            if (currentChoices[selectedIndex].en === currentTarget.en) {
+                selectedBtn.classList.add('correct');
+                processHit();
+            } else {
+                selectedBtn.classList.add('wrong');
+                currentChoices.forEach((c, idx) => {
+                    if (c.en === currentTarget.en) document.getElementById(`choice-btn-${idx}`).classList.add('correct');
+                });
+                processMiss();
+            }
+        }
+
+        function selectScramblePiece(index) {
+            if (!isTurnActive) return;
+            const btn = document.getElementById(`piece-${index}`);
+            if (!btn || btn.classList.contains('hidden')) return;
+            btn.classList.add('hidden');
+            
+            const value = scrambledArray[index];
+            userAnswerArray.push({ index, value });
+            updateScrambleAnswerDisplay();
+            
+            if (userAnswerArray.length === scrambledArray.length) {
+                checkScrambleAnswer();
+            }
+        }
+
+        function removeScramblePiece(answerIndex) {
+            if (!isTurnActive) return;
+            const item = userAnswerArray[answerIndex];
+            if (!item) return;
+            document.getElementById(`piece-${item.index}`).classList.remove('hidden');
+            userAnswerArray.splice(answerIndex, 1);
+            updateScrambleAnswerDisplay();
+        }
+
+        function updateScrambleAnswerDisplay() {
+            const ansContainer = document.getElementById("scramble-answer");
+            if (currentMode === "SCRAMBLE_WORD") {
+                ansContainer.innerHTML = userAnswerArray.map((item, idx) => 
+                    `<span onclick="removeScramblePiece(${idx})" class="cursor-pointer text-amber-300 mx-0.5 hover:text-red-400 transition">${item.value.toUpperCase()}</span>`
+                ).join("");
+            } else {
+                if (userAnswerArray.length === 0) {
+                    ansContainer.innerHTML = `<span class="text-slate-500 text-xs font-normal">กดเรียงคำด้านล่างให้เป็นประโยคที่ถูกต้อง...</span>`;
+                } else {
+                    ansContainer.innerHTML = userAnswerArray.map((item, idx) => 
+                        `<span onclick="removeScramblePiece(${idx})" class="cursor-pointer bg-cosmic-900 border border-sky-400/50 px-2.5 py-1 rounded-md text-sm text-amber-300 hover:bg-red-900 transition">${item.value}</span>`
+                    ).join("");
+                }
+            }
+        }
+
+        function checkScrambleAnswer() {
+            isTurnActive = false;
+            clearInterval(timerInterval);
+            
+            const userStr = userAnswerArray.map(i => i.value).join(currentMode === "SCRAMBLE_WORD" ? "" : " ").toLowerCase();
+            const targetStr = (currentMode === "SCRAMBLE_WORD" ? currentTarget.en : currentTarget.replace(/[.,!?]/g, '')).toLowerCase();
+            const ansBox = document.getElementById("scramble-answer");
+            
+            if (userStr === targetStr) {
+                ansBox.classList.add("text-emerald-400", "font-bold");
+                processHit();
+            } else {
+                ansBox.classList.add("text-red-500", "line-through");
+                processMiss();
+            }
+        }
+
+        function showDamage(amount, type) {
+            const spriteContainer = document.getElementById("boss-sprite-container");
+            const dmgEl = document.createElement("div");
+            dmgEl.className = type === 'hit' ? "dmg-text text-amber-300" : "dmg-text miss-text";
+            dmgEl.textContent = type === 'hit' ? `-${amount} DMG!` : "MISS!";
+            
+            const offsetX = (Math.random() - 0.5) * 40;
+            dmgEl.style.left = `calc(50% + ${offsetX}px)`;
+            dmgEl.style.top = "20%";
+            
+            spriteContainer.appendChild(dmgEl);
+            setTimeout(() => dmgEl.remove(), 1200);
+        }
+
+        function processHit() {
+            const sprite = document.getElementById("boss-sprite");
+            sprite.classList.add("boss-hit");
+            setTimeout(() => sprite.classList.remove("boss-hit"), 500);
+            
+            showDamage(1, 'hit');
+            bossHp = Math.max(0, bossHp - 1);
+            updateHpBars();
+            
+            setTimeout(nextTurn, 1050);
+        }
+
+        function processMiss() {
+            const btns = document.querySelectorAll('.spell-btn');
+            btns.forEach(b => b.disabled = true);
+            
+            const sprite = document.getElementById("boss-sprite");
+            sprite.classList.add("boss-attack");
+            
+            setTimeout(() => {
+                sprite.classList.remove("boss-attack");
+                const battleEl = document.getElementById("screen-battle");
+                battleEl.style.boxShadow = "inset 0 0 50px rgba(244,63,94,0.8)";
+                setTimeout(() => battleEl.style.boxShadow = "", 300);
+                
+                showDamage(1, 'miss');
+                playerHp = Math.max(0, playerHp - 1);
+                updateHpBars();
+                
+                setTimeout(nextTurn, 1300);
+            }, 400);
+        }
+
+        async function gameOver(isWin) {
+            isTurnActive = false;
+            clearInterval(timerInterval);
+
+            const screenBattle = document.getElementById("screen-battle");
+            screenBattle.style.display = "none";
+            screenBattle.classList.add("hidden");
+            
+            const resultScreen = document.getElementById("screen-result");
+            resultScreen.classList.remove("hidden");
+            
+            const attacksCleared = bossMaxHp - bossHp;
+            document.getElementById("result-cleared").textContent = `${attacksCleared} / ${bossMaxHp}`;
+            
+            if (isWin) {
+                document.getElementById("result-icon").textContent = "🏆";
+                document.getElementById("result-title").textContent = "BOSS DEFEATED!";
+                document.getElementById("result-title").className = "font-scifi text-2xl sm:text-3xl font-bold text-amber-300 mb-2";
+                document.getElementById("result-subtitle").textContent = "คุณปราบ The Inferno Chef สำเร็จแล้ว!";
+                document.getElementById("result-xp").textContent = "+200 XP";
+                document.getElementById("result-actions").innerHTML = `
+                    <button onclick="window.location.href='index.html'" class="btn-action w-full py-3.5 rounded-xl font-bold text-sm text-slate-950 shadow-lg transition">⬅️ กลับสู่หน้า Dashboard</button>
+                    <button onclick="goBackLobby()" class="w-full py-2.5 rounded-xl font-bold text-xs text-sky-300 hover:text-white bg-cosmic-900 border border-sky-500/30 transition">🎙️ กลับโถงบอส (Boss Lobby)</button>
+                `;
+                
+                await fetchVictoryPasscode();
+            } else {
+                document.getElementById("result-icon").textContent = "☠️";
+                document.getElementById("result-title").textContent = "DEFEATED...";
+                document.getElementById("result-title").className = "font-scifi text-2xl sm:text-3xl font-bold text-rose-500 mb-2";
+                document.getElementById("result-subtitle").textContent = "คุณถูก The Inferno Chef จัดการแล้ว ลองสู้อีกครั้ง!";
+                document.getElementById("result-xp").textContent = "+0 XP";
+                document.getElementById("passcode-box").classList.add("hidden");
+                document.getElementById("saving-status").textContent = "";
+                document.getElementById("result-actions").innerHTML = `
+                    <button onclick="startCombat()" class="btn-action w-full py-3.5 rounded-xl font-bold text-sm text-slate-950 shadow-lg transition mb-2">🔄 ลองสู้อีกครั้ง (RETRY)</button>
+                    <button onclick="goBackLobby()" class="w-full py-3 rounded-xl font-bold text-xs text-slate-400 hover:text-white bg-cosmic-900 border border-slate-700 transition">⬅️ กลับหน้า Boss Lobby</button>
+                `;
+            }
+        }
+
+        async function fetchVictoryPasscode() {
+            const statusEl = document.getElementById("saving-status");
+            const passBox = document.getElementById("passcode-box");
+            const passDisplay = document.getElementById("passcode-display");
+            
+            statusEl.textContent = "⏳ กำลังดึงรหัสลับและบันทึกชัยชนะลงฐานข้อมูล...";
+            statusEl.className = "text-xs text-cyan-300 mb-4 min-h-[20px]";
+            
+            try {
+                const passRes = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "getPasscode",
+                        missionId: THIS_MISSION_ID,
+                        studentId: currentSid
+                    })
+                });
+                const passResult = await passRes.json();
+
+                if (passResult.status === "success" && passResult.passcode && passResult.passcode !== "NO-CODE-FOUND") {
+                    passDisplay.textContent = passResult.passcode;
+                    passBox.classList.remove("hidden");
+
+                    await fetch(API_URL, {
+                        method: "POST",
+                        body: JSON.stringify({
+                            action: "recordActivity",
+                            studentId: currentSid,
+                            activityType: "VOICE_LAB_U5",
+                            itemId: THIS_MISSION_ID,
+                            xp: 0,
+                            details: "ปราบ The Inferno Chef สำเร็จ (Boss Rush M.3 U5 - 12 ด่าน)"
+                        })
+                    });
+
+                    if (passResult.passcode.includes("{CIPHER}")) {
+                        statusEl.textContent = "⚠️ แจ้งคุณครู: กรุณาตรวจสอบ Apps Script (เวอร์ชัน 10 บท) และ Deploy เวอร์ชันใหม่";
+                        statusEl.className = "text-xs text-amber-400 mb-4 min-h-[20px]";
+                    } else {
+                        statusEl.textContent = "✔️ บันทึกชัยชนะและดึงรหัสลับลงระบบสำเร็จ!";
+                        statusEl.className = "text-xs text-emerald-400 mb-4 min-h-[20px]";
+                    }
+                } else {
+                    throw new Error("ไม่พบแถว V05 ในชีท Missions");
+                }
+            } catch (error) {
+                statusEl.innerHTML = `⚠️ ไม่สามารถเชื่อมต่อฐานข้อมูลได้ (ตรวจสอบแถว V05 ในชีท Missions)<br><button onclick="fetchVictoryPasscode()" class="mt-2 px-3 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs">ลองดึงรหัสใหม่ 🔄</button>`;
+                statusEl.className = "text-xs text-rose-400 mb-4 min-h-[36px]";
+            }
+        }
+    </script>
+</body>
+</html>
