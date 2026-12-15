@@ -23,9 +23,9 @@
     <style>
         body {
             background-color: #070510;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 85% 20%, rgba(13, 148, 136, 0.18) 0%, transparent 45%);
+                radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.16) 0%, transparent 45%);
             background-attachment: fixed; color: #f1f5f9; min-height: 100vh; overflow-x: hidden;
         }
         .glass-panel {
@@ -44,14 +44,16 @@
         .boss-card.u2:hover { transform: translateY(-5px); border-color: #ec4899; box-shadow: 0 0 25px rgba(236, 72, 153, 0.4); }
         .boss-card.u3:hover { transform: translateY(-5px); border-color: #34d399; box-shadow: 0 0 25px rgba(52, 211, 153, 0.4); }
         .boss-card.u4:hover { transform: translateY(-5px); border-color: #2dd4bf; box-shadow: 0 0 25px rgba(45, 212, 191, 0.45); }
+        .boss-card.u5:hover { transform: translateY(-5px); border-color: #fb923c; box-shadow: 0 0 25px rgba(251, 146, 60, 0.45); }
         .btn-enter { transition: all 0.3s ease; }
         .btn-enter.u1 { background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%); box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
         .btn-enter.u2 { background: linear-gradient(90deg, #e11d48 0%, #ec4899 100%); box-shadow: 0 0 15px rgba(236, 72, 153, 0.45); }
         .btn-enter.u3 { background: linear-gradient(90deg, #059669 0%, #34d399 100%); box-shadow: 0 0 15px rgba(52, 211, 153, 0.45); }
         .btn-enter.u4 { background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 100%); box-shadow: 0 0 15px rgba(45, 212, 191, 0.45); }
+        .btn-enter.u5 { background: linear-gradient(90deg, #0284c7 0%, #fb923c 100%); box-shadow: 0 0 15px rgba(251, 146, 60, 0.45); }
         .btn-enter:hover { filter: brightness(1.15); transform: scale(1.02); }
         .boss-img-container {
-            width: 100%; height: 195px; background-color: #020617;
+            width: 100%; height: 185px; background-color: #020617;
             display: flex; align-items: center; justify-content: center; position: relative;
         }
         .boss-img-container::after {
@@ -64,36 +66,34 @@
 </head>
 <body class="p-4 sm:p-6 lg:p-10 flex flex-col items-center justify-center">
 
-    <div class="glass-panel rounded-3xl max-w-5xl w-full p-6 sm:p-10 relative overflow-hidden">
-        
+    <div class="glass-panel rounded-3xl max-w-6xl w-full p-6 sm:p-10 relative overflow-hidden">
         <div class="text-center mb-10">
             <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-red-950/80 border border-red-500/50 shadow-[0_0_20px_rgba(244,63,94,0.4)] mb-4 animate-pulse">
                 <span class="text-3xl">🎙️</span>
             </div>
-            <h1 class="font-scifi text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-pink-400 mb-2 tracking-wider">
+            <h1 class="font-scifi text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-orange-300 to-pink-400 mb-2 tracking-wider">
                 VOICE LAB: BOSS RUSH (M.3)
             </h1>
             <p class="text-slate-300 text-sm sm:text-base">โถงทางเชื่อมมิติ ม.3 เลือกห้องบอสเพื่อทดสอบคำศัพท์และเรียงประโยค</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- BOSS U1 -->
             <div class="boss-card u1 rounded-2xl flex flex-col">
                 <div class="boss-img-container border-b border-cyan-500/30">
                     <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-40 z-0">💤</div>
                     <img src="BossLazyU1.png" alt="The Lazy Phantom" class="boss-img relative z-10" onerror="this.style.display='none'">
                 </div>
-                <div class="p-6 flex-grow flex flex-col justify-between">
+                <div class="p-5 flex-grow flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-2">
                             <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-950 text-cyan-400 border border-cyan-500/30 font-scifi">UNIT 1</span>
                             <span class="text-xs text-amber-300 font-bold font-scifi">⭐ 200 XP</span>
                         </div>
-                        <h3 class="font-scifi text-xl font-bold text-white mb-2">The Lazy Phantom</h3>
-                        <p class="text-sm text-slate-300 mb-6">ปีศาจแห่งความเกียจคร้าน ทดสอบคำศัพท์และประโยคหมวด All About Me & Lifestyles</p>
+                        <h3 class="font-scifi text-lg font-bold text-white mb-1.5">The Lazy Phantom</h3>
+                        <p class="text-xs text-slate-300 mb-5">ปีศาจแห่งความเกียจคร้าน หมวด All About Me &amp; Lifestyles</p>
                     </div>
-                    <button onclick="enterBossRoom('voice_lab_m3_u1.html')" class="btn-enter u1 w-full py-3 rounded-xl font-bold text-slate-950 font-scifi tracking-wider">ENTER COMBAT</button>
+                    <button onclick="enterBossRoom('voice_lab_m3_u1.html')" class="btn-enter u1 w-full py-2.5 rounded-xl font-bold text-slate-950 font-scifi tracking-wider text-sm">ENTER COMBAT</button>
                 </div>
             </div>
 
@@ -103,16 +103,16 @@
                     <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-40 z-0">🪞</div>
                     <img src="BossFashionU2.png" alt="The Vanity Glitch" class="boss-img relative z-10" onerror="this.style.display='none'">
                 </div>
-                <div class="p-6 flex-grow flex flex-col justify-between">
+                <div class="p-5 flex-grow flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-2">
                             <span class="text-xs font-bold px-2.5 py-1 rounded bg-pink-950 text-pink-400 border border-pink-500/30 font-scifi">UNIT 2</span>
                             <span class="text-xs text-amber-300 font-bold font-scifi">⭐ 200 XP</span>
                         </div>
-                        <h3 class="font-scifi text-xl font-bold text-white mb-2">The Vanity Glitch</h3>
-                        <p class="text-sm text-slate-300 mb-6">ปีศาจแฟชั่นลวงตา ทดสอบคำศัพท์และประโยคหมวด Fashion Forward</p>
+                        <h3 class="font-scifi text-lg font-bold text-white mb-1.5">The Vanity Glitch</h3>
+                        <p class="text-xs text-slate-300 mb-5">ปีศาจแฟชั่นลวงตา หมวด Fashion Forward</p>
                     </div>
-                    <button onclick="enterBossRoom('voice_lab_m3_u2.html')" class="btn-enter u2 w-full py-3 rounded-xl font-bold text-white font-scifi tracking-wider">ENTER COMBAT</button>
+                    <button onclick="enterBossRoom('voice_lab_m3_u2.html')" class="btn-enter u2 w-full py-2.5 rounded-xl font-bold text-white font-scifi tracking-wider text-sm">ENTER COMBAT</button>
                 </div>
             </div>
 
@@ -122,52 +122,70 @@
                     <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-40 z-0">👾</div>
                     <img src="BossPixelU3.png" alt="The Pixel Overlord" class="boss-img relative z-10" onerror="this.style.display='none'">
                 </div>
-                <div class="p-6 flex-grow flex flex-col justify-between">
+                <div class="p-5 flex-grow flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-2">
                             <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-scifi">UNIT 3 • RUSH</span>
                             <span class="text-xs text-amber-300 font-bold font-scifi">⭐ 200 XP</span>
                         </div>
-                        <h3 class="font-scifi text-xl font-bold text-white mb-2">The Pixel Overlord</h3>
-                        <p class="text-sm text-slate-300 mb-6">จอมราชันย์พิกเซล โหมด Boss Rush 3 รูปแบบ หมวด That's Entertainment!</p>
+                        <h3 class="font-scifi text-lg font-bold text-white mb-1.5">The Pixel Overlord</h3>
+                        <p class="text-xs text-slate-300 mb-5">จอมราชันย์พิกเซล หมวด That's Entertainment! (15 ด่าน)</p>
                     </div>
-                    <button onclick="enterBossRoom('voice_lab_m3_u3.html')" class="btn-enter u3 w-full py-3 rounded-xl font-bold text-slate-950 font-scifi tracking-wider">ENTER COMBAT</button>
+                    <button onclick="enterBossRoom('voice_lab_m3_u3.html')" class="btn-enter u3 w-full py-2.5 rounded-xl font-bold text-slate-950 font-scifi tracking-wider text-sm">ENTER COMBAT</button>
                 </div>
             </div>
 
-            <!-- BOSS U4 (NEW) -->
+            <!-- BOSS U4 -->
             <div class="boss-card u4 rounded-2xl flex flex-col">
                 <div class="boss-img-container border-b border-teal-500/30">
                     <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-40 z-0">🤖</div>
                     <img src="BossFutureU4.png" alt="The Chrono AI" class="boss-img relative z-10" onerror="this.style.display='none'">
                 </div>
-                <div class="p-6 flex-grow flex flex-col justify-between">
+                <div class="p-5 flex-grow flex flex-col justify-between">
                     <div>
                         <div class="flex justify-between items-center mb-2">
                             <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-950 text-teal-300 border border-teal-500/30 font-scifi">UNIT 4 • RUSH</span>
                             <span class="text-xs text-amber-300 font-bold font-scifi">⭐ 200 XP</span>
                         </div>
-                        <h3 class="font-scifi text-xl font-bold text-white mb-2">The Chrono AI</h3>
-                        <p class="text-sm text-slate-300 mb-6">ปัญญาประดิษฐ์ผู้คุมอนาคต โหมด Boss Rush 3 รูปแบบ หมวด In the Future</p>
+                        <h3 class="font-scifi text-lg font-bold text-white mb-1.5">The Chrono AI</h3>
+                        <p class="text-xs text-slate-300 mb-5">ปัญญาประดิษฐ์ผู้คุมอนาคต หมวด In the Future (15 ด่าน)</p>
                     </div>
-                    <button onclick="enterBossRoom('voice_lab_m3_u4.html')" class="btn-enter u4 w-full py-3 rounded-xl font-bold text-slate-950 font-scifi tracking-wider">ENTER COMBAT</button>
+                    <button onclick="enterBossRoom('voice_lab_m3_u4.html')" class="btn-enter u4 w-full py-2.5 rounded-xl font-bold text-slate-950 font-scifi tracking-wider text-sm">ENTER COMBAT</button>
                 </div>
             </div>
 
+            <!-- BOSS U5 (NEW) -->
+            <div class="boss-card u5 rounded-2xl flex flex-col">
+                <div class="boss-img-container border-b border-orange-500/30">
+                    <div class="absolute inset-0 flex items-center justify-center text-6xl opacity-40 z-0">👨‍🍳</div>
+                    <img src="BossChefU5.png" alt="The Inferno Chef" class="boss-img relative z-10" onerror="this.style.display='none'">
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-950 text-orange-300 border border-orange-500/30 font-scifi">UNIT 5 • BALANCED</span>
+                            <span class="text-xs text-amber-300 font-bold font-scifi">⭐ 200 XP</span>
+                        </div>
+                        <h3 class="font-scifi text-lg font-bold text-white mb-1.5">The Inferno Chef</h3>
+                        <p class="text-xs text-slate-300 mb-5">เชฟเพลิงโลกันตร์ โหมดปรับสมดุล หมวด What's Cooking? (12 ด่าน)</p>
+                    </div>
+                    <button onclick="enterBossRoom('voice_lab_m3_u5.html')" class="btn-enter u5 w-full py-2.5 rounded-xl font-bold text-slate-950 font-scifi tracking-wider text-sm">ENTER COMBAT</button>
+                </div>
+            </div>
         </div>
 
-        <!-- UPCOMING BOSSES BANNER (UNITS 5-8) -->
-        <div class="mt-8 p-4 rounded-2xl bg-slate-900/60 border border-dashed border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left max-w-4xl mx-auto">
+        <!-- UPCOMING BOSSES BANNER (UNITS 6-10) -->
+        <div class="mt-8 p-4 rounded-2xl bg-slate-900/60 border border-dashed border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div class="flex items-center gap-3">
                 <span class="text-2xl">🔒</span>
                 <div>
-                    <p class="font-scifi text-xs font-bold text-purple-300 tracking-wider">UPCOMING BOSSES: UNIT 5 – UNIT 8</p>
-                    <p class="text-xs text-slate-400">บอสประจำบทที่ 5 ถึงบทที่ 8 กำลังรวบรวมพลังงานมิติ เตรียมเปิดให้ท้าดวลเร็วๆ นี้!</p>
+                    <p class="font-scifi text-xs font-bold text-purple-300 tracking-wider">UPCOMING BOSSES: UNIT 6 – UNIT 10</p>
+                    <p class="text-xs text-slate-400">บอสประจำบทที่ 6 ถึงบทที่ 10 กำลังรวบรวมพลังงานมิติ เตรียมเปิดให้ท้าดวลเร็วๆ นี้!</p>
                 </div>
             </div>
             <span class="px-3 py-1 rounded-full bg-purple-950 border border-purple-500/30 text-[10px] font-scifi text-purple-300 whitespace-nowrap">COMING SOON</span>
         </div>
-        
+
         <div class="text-center mt-8">
             <a href="index.html" class="text-sm text-slate-400 hover:text-white underline transition">⬅️ กลับสู่หน้า Dashboard</a>
         </div>
@@ -178,24 +196,15 @@
         document.addEventListener("DOMContentLoaded", () => {
             const urlParams = new URLSearchParams(window.location.search);
             let sidFromUrl = urlParams.get('sid');
-
             if (!sidFromUrl || sidFromUrl === "GUEST") {
                 try {
                     const savedSession = JSON.parse(localStorage.getItem("pd_m3_portal_session") || localStorage.getItem("pd_portal_session"));
-                    if (savedSession && savedSession.user && savedSession.user.studentId) {
-                        sidFromUrl = savedSession.user.studentId;
-                    }
+                    if (savedSession && savedSession.user && savedSession.user.studentId) sidFromUrl = savedSession.user.studentId;
                 } catch (e) {}
             }
-
-            if (sidFromUrl && sidFromUrl !== "GUEST") {
-                currentSid = sidFromUrl;
-            }
+            if (sidFromUrl && sidFromUrl !== "GUEST") currentSid = sidFromUrl;
         });
-
-        function enterBossRoom(targetPage) {
-            window.location.href = `${targetPage}?sid=${encodeURIComponent(currentSid)}`;
-        }
+        function enterBossRoom(targetPage) { window.location.href = `${targetPage}?sid=${encodeURIComponent(currentSid)}`; }
     </script>
 </body>
 </html>
