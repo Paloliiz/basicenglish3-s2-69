@@ -14,7 +14,7 @@
                     fontFamily: { sans: ['Prompt', 'sans-serif'], scifi: ['Orbitron', 'sans-serif'] },
                     colors: {
                         cosmic: { 950: '#070510', 900: '#0d091d', 800: '#150f2e', 700: '#211844', 600: '#2f2260' },
-                        neon: { purple: '#a855f7', light: '#d8b4fe', pink: '#ec4899', cyan: '#38bdf8', green: '#34d399', teal: '#2dd4bf' }
+                        neon: { purple: '#a855f7', light: '#d8b4fe', pink: '#ec4899', cyan: '#38bdf8', green: '#34d399', teal: '#2dd4bf', orange: '#fb923c' }
                     }
                 }
             }
@@ -23,7 +23,7 @@
     <style>
         body {
             background-color: #070510;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.16) 0%, transparent 40%),
                 radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.14) 0%, transparent 45%),
                 radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
@@ -51,6 +51,7 @@
         .frame-vanity-aura { border: 4px double #ec4899; outline: 2px dashed #facc15; outline-offset: 2px; box-shadow: 0 0 20px #ec4899, 0 0 36px rgba(250, 204, 21, 0.65), inset 0 0 16px #fb7185; animation: spinSlow 10s linear reverse infinite; }
         .frame-pixel-aura { border: 4px dashed #34d399; outline: 2px solid rgba(56, 189, 248, 0.8); outline-offset: 2px; box-shadow: 0 0 20px #10b981, 0 0 38px rgba(56, 189, 248, 0.7), inset 0 0 16px #34d399; animation: spinSlow 9s linear infinite; }
         .frame-chrono-aura { border: 4px double #2dd4bf; outline: 2px dashed #a855f7; outline-offset: 2px; box-shadow: 0 0 22px #2dd4bf, 0 0 40px rgba(168, 85, 247, 0.75), inset 0 0 18px #38bdf8; animation: spinSlow 8s linear reverse infinite; }
+        .frame-inferno-aura { border: 4px dashed #fb923c; outline: 2px solid rgba(56, 189, 248, 0.85); outline-offset: 2px; box-shadow: 0 0 22px #f97316, 0 0 40px rgba(56, 189, 248, 0.75), inset 0 0 18px #facc15; animation: spinSlow 8.5s linear infinite; }
         .frame-level5 { border: 3px solid #fbbf24; box-shadow: 0 0 10px #fbbf24, 0 0 20px #fbbf24; }
         .frame-level10 { border: 3px solid #38bdf8; box-shadow: 0 0 15px #38bdf8, 0 0 30px #38bdf8, inset 0 0 15px #38bdf8; }
         .frame-u1-clear { border: 3px solid #10b981; box-shadow: 0 0 15px #10b981, inset 0 0 10px #10b981; animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
@@ -61,6 +62,8 @@
         .frame-ex3 { border: 4px double #e879f9; outline: 3px dashed #facc15; outline-offset: 3px; box-shadow: 0 0 25px #38bdf8, 0 0 45px #c026d3, 0 0 60px rgba(250, 204, 21, 0.6), inset 0 0 22px #38bdf8; animation: spinSlow 7s linear infinite; }
         .frame-u4-clear { border: 3px dashed #2dd4bf; outline: 2px solid rgba(56, 189, 248, 0.8); outline-offset: 2px; box-shadow: 0 0 20px #0d9488, 0 0 38px rgba(45, 212, 191, 0.75), inset 0 0 16px #2dd4bf; animation: spinSlow 11s linear infinite; }
         .frame-ex4 { border: 4px double #2dd4bf; outline: 3px dashed #e879f9; outline-offset: 3px; box-shadow: 0 0 26px #2dd4bf, 0 0 48px #38bdf8, 0 0 62px rgba(232, 121, 249, 0.65), inset 0 0 22px #2dd4bf; animation: spinSlow 6.5s linear reverse infinite; }
+        .frame-u5-clear { border: 3px dashed #38bdf8; outline: 2px solid rgba(251, 146, 60, 0.85); outline-offset: 2px; box-shadow: 0 0 20px #0284c7, 0 0 38px rgba(251, 146, 60, 0.7), inset 0 0 16px #38bdf8; animation: spinSlow 11s linear reverse infinite; }
+        .frame-ex5 { border: 4px double #fb923c; outline: 3px dashed #38bdf8; outline-offset: 3px; box-shadow: 0 0 26px #f97316, 0 0 48px #facc15, 0 0 62px rgba(56, 189, 248, 0.65), inset 0 0 22px #fb923c; animation: spinSlow 6.5s linear infinite; }
         @keyframes spinSlow { 100% { transform: rotate(360deg); } }
     </style>
 </head>
@@ -131,11 +134,11 @@
                 <nav class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
                     <button onclick="switchModule('missions')" id="nav-missions" class="module-nav-btn nav-btn-active flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition whitespace-nowrap">
                         <span class="flex items-center gap-2.5"><span class="text-base">🏠</span><span>แบบฝึกหัด (Missions)</span></span>
-                        <span id="badge-nav-missions" class="hidden lg:inline-block px-2 py-0.5 rounded-full bg-purple-950/90 border border-purple-400/40 text-[10px] font-scifi text-purple-200">19</span>
+                        <span id="badge-nav-missions" class="hidden lg:inline-block px-2 py-0.5 rounded-full bg-purple-950/90 border border-purple-400/40 text-[10px] font-scifi text-purple-200">24</span>
                     </button>
                     <button onclick="switchModule('grammar')" id="nav-grammar" class="module-nav-btn flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition whitespace-nowrap">
                         <span class="flex items-center gap-2.5"><span class="text-base">📘</span><span>คลังความรู้ (Grammar)</span></span>
-                        <span class="hidden lg:inline-block px-2 py-0.5 rounded-full bg-blue-900/60 border border-blue-400/40 text-[10px] font-scifi text-blue-200">4 บท</span>
+                        <span class="hidden lg:inline-block px-2 py-0.5 rounded-full bg-blue-900/60 border border-blue-400/40 text-[10px] font-scifi text-blue-200">5 บท</span>
                     </button>
                     <button onclick="openVoiceLab()" class="module-nav-btn flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition whitespace-nowrap shadow-[0_0_15px_rgba(168,85,247,0.2)]">
                         <span class="flex items-center gap-2.5"><span class="text-base">🎙️</span><span>มินิเกมคำศัพท์</span></span>
@@ -198,11 +201,11 @@
                 </div>
             </section>
 
-            <!-- MODULE: MISSIONS -->
+            <!-- MODULE: MISSIONS (10 UNITS) -->
             <section id="module-missions" class="module-section cosmic-card rounded-3xl p-5 sm:p-7 space-y-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <div class="flex items-center gap-2.5"><span class="text-2xl">🏠</span><h3 class="font-scifi text-xl sm:text-2xl font-bold text-white tracking-wide">M.3 Missions (8 Units)</h3></div>
+                        <div class="flex items-center gap-2.5"><span class="text-2xl">🏠</span><h3 class="font-scifi text-xl sm:text-2xl font-bold text-white tracking-wide">M.3 Missions (10 Units)</h3></div>
                         <p class="text-xs sm:text-sm text-purple-200/75 mt-1">ผจญภัยภาษาอังกฤษ ม.3 นำรหัสลับจากการทำใบงาน/เว็บแอพมาปลดล็อกด่านถัดไป</p>
                     </div>
                     <div class="flex flex-col md:flex-row items-end md:items-center gap-2">
@@ -224,6 +227,8 @@
                     <button onclick="setMissionUnitFilter('Unit 6')" id="unit-filter-Unit 6" class="unit-pill px-3 py-1 rounded-lg text-xs font-medium bg-cosmic-950 text-purple-200 border border-purple-500/30 whitespace-nowrap">Unit 6</button>
                     <button onclick="setMissionUnitFilter('Unit 7')" id="unit-filter-Unit 7" class="unit-pill px-3 py-1 rounded-lg text-xs font-medium bg-cosmic-950 text-purple-200 border border-purple-500/30 whitespace-nowrap">Unit 7</button>
                     <button onclick="setMissionUnitFilter('Unit 8')" id="unit-filter-Unit 8" class="unit-pill px-3 py-1 rounded-lg text-xs font-medium bg-cosmic-950 text-purple-200 border border-purple-500/30 whitespace-nowrap">Unit 8</button>
+                    <button onclick="setMissionUnitFilter('Unit 9')" id="unit-filter-Unit 9" class="unit-pill px-3 py-1 rounded-lg text-xs font-medium bg-cosmic-950 text-purple-200 border border-purple-500/30 whitespace-nowrap">Unit 9</button>
+                    <button onclick="setMissionUnitFilter('Unit 10')" id="unit-filter-Unit 10" class="unit-pill px-3 py-1 rounded-lg text-xs font-medium bg-cosmic-950 text-purple-200 border border-purple-500/30 whitespace-nowrap">Unit 10</button>
                 </div>
                 <div id="missions-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
             </section>
@@ -249,6 +254,8 @@
                                 <option value="u3_relative_pronouns">Unit 3: Relative Pronouns</option>
                                 <option value="u4_future_tenses">Unit 4: Future Simple vs Future Continuous</option>
                                 <option value="u4_future_predictions">Unit 4: Future Continuous for Predictions</option>
+                                <option value="u5_relative_clauses">Unit 5: Defining & Non-defining Relative Clauses</option>
+                                <option value="u5_quantifiers">Unit 5: Quantifiers (Countable / Uncountable)</option>
                             </select>
                             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-cyan-400">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
@@ -296,11 +303,11 @@
         <aside class="w-full lg:w-80 xl:w-84 p-4 sm:p-6 lg:py-7 lg:pr-7 lg:pl-0 space-y-6 flex-shrink-0">
             <div class="cosmic-card rounded-3xl p-5 space-y-3">
                 <h4 class="font-scifi font-bold text-sm tracking-wider text-white flex items-center gap-2"><span>📢</span> SYSTEM ANNOUNCEMENT</h4>
-                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-teal-950/90 to-indigo-950/80 border border-teal-400/35 flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-lg flex-shrink-0">🤖</div>
+                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-sky-950/90 to-orange-950/70 border border-sky-400/35 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-lg flex-shrink-0">👨‍🍳</div>
                     <div class="text-xs space-y-1">
-                        <p class="font-semibold text-teal-200">เปิดมิติ Unit 4: In the Future แล้ว!</p>
-                        <p class="text-slate-300 leading-relaxed">ลุยภารกิจ <b>M12–M15</b> และปราบบอส <b>The Chrono AI (V04)</b> เพื่อปลดล็อกกรอบใหม่และห้องสอบ <b>EXAM_U4</b> ได้เลย! (บท 5–8 กำลังทยอยเปิด)</p>
+                        <p class="font-semibold text-sky-200">เปิดมิติ Unit 5: What's Cooking? แล้ว!</p>
+                        <p class="text-slate-300 leading-relaxed">ลุยภารกิจ <b>M16–M19</b> และปราบบอส <b>The Inferno Chef (V05)</b> โหมดปรับสมดุลใหม่เพื่อปลดล็อกกรอบและห้องสอบ <b>EXAM_U5</b> ได้เลย! (บท 6–10 กำลังทยอยเปิด)</p>
                     </div>
                 </div>
             </div>
@@ -397,12 +404,15 @@
             "Skin05": { id: "Skin05", name: "Skin 05: Galactic Scholar", subtitle: "นักปราชญ์จักรวาลคู่ขนาน", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M04", svg: `<img src="skin05.png" alt="Galactic Scholar" class="w-full h-full object-cover">` },
             "Skin06": { id: "Skin06", name: "Skin 06: Time Warden", subtitle: "ผู้พิทักษ์กาลเวลา", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M05", svg: `<img src="skin06.png" alt="Time Warden" class="w-full h-full object-cover">` },
             "Skin07": { id: "Skin07", name: "Skin 07: Void Walker", subtitle: "ผู้ท่องความว่างเปล่า", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M06", svg: `<img src="skin07.png" alt="Void Walker" class="w-full h-full object-cover">` },
-            "Skin08": { id: "Skin08", name: "Skin 08: Beat Striker", subtitle: "นักรบแห่งจังหวะดนตรี", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M08", svg: `<img src="skin08.png" alt="Beat Striker" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin08": { id: "Skin08", name: "Skin 08: Beat Striker", subtitle: "จิ้งจอกดีเจแห่งจังหวะดนตรี", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M08", svg: `<img src="skin08.png" alt="Beat Striker" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
             "Skin09": { id: "Skin09", name: "Skin 09: Star Director", subtitle: "ผู้กำกับแห่งมิติภาพยนตร์", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M09", svg: `<img src="skin09.png" alt="Star Director" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
-            "Skin10": { id: "Skin10", name: "Skin 10: Arcade Hero", subtitle: "ฮีโร่แห่งโลกพิกเซล", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M10", svg: `<img src="skin10.png" alt="Arcade Hero" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
-            "Skin11": { id: "Skin11", name: "Skin 11: Tech Futurist", subtitle: "นักอนาคตศาสตร์ไซเบอร์", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M12", svg: `<img src="skin11.png" alt="Tech Futurist" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
-            "Skin12": { id: "Skin12", name: "Skin 12: Holo Architect", subtitle: "สถาปนิกโลกเสมือนจริง", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M13", svg: `<img src="skin12.png" alt="Holo Architect" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
-            "Skin13": { id: "Skin13", name: "Skin 13: Hyper Pilot", subtitle: "นักขับยานพาหนะแห่งอนาคต", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M14", svg: `<img src="skin13.png" alt="Hyper Pilot" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin10": { id: "Skin10", name: "Skin 10: Arcade Hero", subtitle: "แมวหุ่นยนต์แห่งโลกพิกเซล", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M10", svg: `<img src="skin10.png" alt="Arcade Hero" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin11": { id: "Skin11", name: "Skin 11: Tech Futurist", subtitle: "แอนดรอยด์พยากรณ์อนาคต", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M12", svg: `<img src="skin11.png" alt="Tech Futurist" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin12": { id: "Skin12", name: "Skin 12: Holo Architect", subtitle: "นกฮูกวิศวกรโฮโลแกรม", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M13", svg: `<img src="skin12.png" alt="Holo Architect" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin13": { id: "Skin13", name: "Skin 13: Hyper Pilot", subtitle: "นักขับยานความเร็วแสง", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M14", svg: `<img src="skin13.png" alt="Hyper Pilot" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin14": { id: "Skin14", name: "Skin 14: Astral Red Panda", subtitle: "แพนด้าแดงนักสำรวจดวงดาว", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M16", svg: `<img src="skin14.png" alt="Astral Red Panda" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin15": { id: "Skin15", name: "Skin 15: Prism Alchemist", subtitle: "นักเล่นแร่แปรธาตุคริสตัล", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M17", svg: `<img src="skin15.png" alt="Prism Alchemist" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
+            "Skin16": { id: "Skin16", name: "Skin 16: Nebula Spirit", subtitle: "ภูตแมงกะพรุนเนบิวลา", unlockHint: "ปลดล็อกเมื่อผ่านด่าน M18", svg: `<img src="skin16.png" alt="Nebula Spirit" class="w-full h-full object-cover" onerror="this.src='skin01.png'">` },
             "Skin99": { id: "Skin99", name: "Custom Avatar", subtitle: "ตัวละครที่คุณสร้างเอง", unlockHint: "ปลดล็อกเมื่อใส่ลิงก์รูปภาพ", svg: `<svg viewBox="0 0 200 200" class="w-full h-full"><rect width="200" height="200" fill="#070510"/><rect x="40" y="40" width="120" height="120" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 8"/><circle cx="100" cy="100" r="20" fill="#38bdf8" opacity="0.5" class="animate-ping"/></svg>` }
         };
 
@@ -420,6 +430,9 @@
             "frame_chrono": { id: "frame_chrono", name: "Chrono AI Aura", subtitle: "ปราบบอส U4 (V04)", cssClass: "frame-chrono-aura", reqMission: ["V04", "V_U4"] },
             "FrameU4": { id: "FrameU4", name: "Cyber Pioneer", subtitle: "จบภารกิจ Unit 4 (M15)", cssClass: "frame-u4-clear", reqMission: "M15" },
             "FrameEx4": { id: "FrameEx4", name: "Future Visionary", subtitle: "สอบผ่าน Unit 4 (EXAM_U4)", cssClass: "frame-ex4", reqMission: "EXAM_U4" },
+            "frame_inferno": { id: "frame_inferno", name: "Inferno Chef Aura", subtitle: "ปราบบอส U5 (V05)", cssClass: "frame-inferno-aura", reqMission: ["V05", "V_U5"] },
+            "FrameU5": { id: "FrameU5", name: "Culinary Master", subtitle: "จบภารกิจ Unit 5 (M19)", cssClass: "frame-u5-clear", reqMission: "M19" },
+            "FrameEx5": { id: "FrameEx5", name: "Master Chef Sovereign", subtitle: "สอบผ่าน Unit 5 (EXAM_U5)", cssClass: "frame-ex5", reqMission: "EXAM_U5" },
             "FrameLv5": { id: "FrameLv5", name: "Gold Standard", subtitle: "กรอบสำหรับเลเวล 5 ขึ้นไป", cssClass: "frame-level5", reqLevel: 5 },
             "FrameLv10": { id: "FrameLv10", name: "Diamond Master", subtitle: "กรอบสำหรับเลเวล 10 ขึ้นไป", cssClass: "frame-level10", reqLevel: 10 }
         };
@@ -456,11 +469,20 @@
             "V04": { unit: "Unit 4", subtitle: "Boss Rush 3 โหมด: ปราบ The Chrono AI (15 ด่าน)", category: "Vocab", difficulty: "Boss", xp: 200, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/voice_lab_m3_u4.html" },
             "V_U4": { unit: "Unit 4", subtitle: "Boss Rush 3 โหมด: ปราบ The Chrono AI (15 ด่าน)", category: "Vocab", difficulty: "Boss", xp: 200, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/voice_lab_m3_u4.html" },
 
+            // Unit 5: What's Cooking?
+            "M16": { unit: "Unit 5", subtitle: "มื้ออาหาร, Preferences, Listen Up & Challenge (หน้า 60-61)", category: "Listening & Vocab", difficulty: "Medium", xp: 100, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/m3_mission_5_1.html" },
+            "M17": { unit: "Unit 5", subtitle: "คำศัพท์บรรยายรสชาติอาหาร & Quantifiers (too / enough / little) (หน้า 62)", category: "Speaking & Grammar", difficulty: "Medium", xp: 100, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/m3_mission_5_2.html" },
+            "M18": { unit: "Unit 5", subtitle: "คำศัพท์การทำอาหารและอ่านสูตร Stifado & Cream Scones (หน้า 64-65)", category: "Reading & Vocab", difficulty: "Hard", xp: 150, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/m3_mission_5_3.html" },
+            "M19": { unit: "Unit 5", subtitle: "Relative Clauses, Quantifiers & เขียนบรรยายเมนูโปรด (หน้า 66-67)", category: "Writing & Grammar", difficulty: "Hard", xp: 150, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/m3_mission_5_4.html" },
+            "V05": { unit: "Unit 5", subtitle: "Boss Rush โหมดสมดุล: ปราบ The Inferno Chef (12 ด่าน)", category: "Vocab", difficulty: "Boss", xp: 200, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/voice_lab_m3_u5.html" },
+            "V_U5": { unit: "Unit 5", subtitle: "Boss Rush โหมดสมดุล: ปราบ The Inferno Chef (12 ด่าน)", category: "Vocab", difficulty: "Boss", xp: 200, isWebLink: true, linkUrl: "https://paloliiz.github.io/basicenglish3-s2-69/voice_lab_m3_u5.html" },
+
             // Final Challenges (Exams M.3)
             "EXAM_U1": { unit: "Unit 1", subtitle: "สอบเก็บคะแนน Unit 1: All About Me (10 คะแนน)", category: "Exam", difficulty: "Boss", xp: 100, isWebLink: false },
             "EXAM_U2": { unit: "Unit 2", subtitle: "สอบเก็บคะแนน Unit 2: Fashion Forward (10 คะแนน)", category: "Exam", difficulty: "Boss", xp: 100, isWebLink: false },
             "EXAM_U3": { unit: "Unit 3", subtitle: "สอบเก็บคะแนน Unit 3: That's Entertainment! (10 คะแนน)", category: "Exam", difficulty: "Boss", xp: 100, isWebLink: false },
-            "EXAM_U4": { unit: "Unit 4", subtitle: "สอบเก็บคะแนน Unit 4: In the Future (10 คะแนน)", category: "Exam", difficulty: "Boss", xp: 100, isWebLink: false }
+            "EXAM_U4": { unit: "Unit 4", subtitle: "สอบเก็บคะแนน Unit 4: In the Future (10 คะแนน)", category: "Exam", difficulty: "Boss", xp: 100, isWebLink: false },
+            "EXAM_U5": { unit: "Unit 5", subtitle: "สอบเก็บคะแนน Unit 5: What's Cooking? (10 คะแนน)", category: "Exam", difficulty: "Boss", xp: 100, isWebLink: false }
         };
 
         let appState = {
@@ -484,7 +506,9 @@
             "u3_time_clauses": { folder: "U3_Time_Clauses/", prefix: "U3_Time_Clauses_", ext: ".jpg", total: 10 },
             "u3_relative_pronouns": { folder: "U3_Relative_Pronouns/", prefix: "U3_Relative_Pronouns_", ext: ".jpg", total: 10 },
             "u4_future_tenses": { folder: "U4_Future_Tenses/", prefix: "U4_Future_Tenses_", ext: ".jpg", total: 10 },
-            "u4_future_predictions": { folder: "U4_Future_Predictions/", prefix: "U4_Future_Predictions_", ext: ".jpg", total: 10 }
+            "u4_future_predictions": { folder: "U4_Future_Predictions/", prefix: "U4_Future_Predictions_", ext: ".jpg", total: 10 },
+            "u5_relative_clauses": { folder: "U5_Relative_Clauses/", prefix: "U5_Relative_Clauses_", ext: ".jpg", total: 10 },
+            "u5_quantifiers": { folder: "U5_Quantifiers/", prefix: "U5_Quantifiers_", ext: ".jpg", total: 10 }
         };
         let currentGrammarTopic = "u1_comparatives";
         let currentSlide = 1;
@@ -507,9 +531,7 @@
             if (currentSlide < topic.total) { currentSlide++; updateSlide(); }
             else { showToast('คุณอ่านสไลด์หน้าสุดท้ายจบแล้วครับ! 🎉', 'success'); }
         }
-
         function prevSlide() { if (currentSlide > 1) { currentSlide--; updateSlide(); } }
-
         function changeGrammarTopic(topicKey) { currentGrammarTopic = topicKey; currentSlide = 1; updateSlide(); }
 
         function switchModule(modId) {
@@ -668,7 +690,12 @@
                 { ids: ["M13"], name: "U4 — M13: Predict the Future (P.48-49)" },
                 { ids: ["M14"], name: "U4 — M14: Transportation (P.50-51)" },
                 { ids: ["M15"], name: "U4 — M15: Writing & Future Tenses (P.52-53)" },
-                { ids: ["V04", "V_U4"], name: "U4 — Boss Rush: The Chrono AI" }
+                { ids: ["V04", "V_U4"], name: "U4 — Boss Rush: The Chrono AI" },
+                { ids: ["M16"], name: "U5 — M16: What Do You Want to Eat? (P.60-61)" },
+                { ids: ["M17"], name: "U5 — M17: Describe Dishes (P.62)" },
+                { ids: ["M18"], name: "U5 — M18: Understand a Recipe (P.64-65)" },
+                { ids: ["M19"], name: "U5 — M19: Writing & Grammar (P.66-67)" },
+                { ids: ["V05", "V_U5"], name: "U5 — Boss Rush: The Inferno Chef" }
             ];
             webList.innerHTML = webQuests.map(q => {
                 const isCompleted = missions.some(x => q.ids.includes(x.missionId) && x.state === "COMPLETED");
@@ -690,7 +717,11 @@
                 { id: "M12_Book", name: "ส่งแบบฝึกหัดหน้า 46-47 (Unit 4.1)" },
                 { id: "M13_Book", name: "ส่งแบบฝึกหัดหน้า 48-49 (Unit 4.2)" },
                 { id: "M14_Book", name: "ส่งแบบฝึกหัดหน้า 50-51 (Unit 4.3)" },
-                { id: "M15_Book", name: "ส่งแบบฝึกหัดหน้า 52-53 (Unit 4.4)" }
+                { id: "M15_Book", name: "ส่งแบบฝึกหัดหน้า 52-53 (Unit 4.4)" },
+                { id: "M16_Book", name: "ส่งแบบฝึกหัดหน้า 60-61 (Unit 5.1)" },
+                { id: "M17_Book", name: "ส่งแบบฝึกหัดหน้า 62 (Unit 5.2)" },
+                { id: "M18_Book", name: "ส่งแบบฝึกหัดหน้า 64-65 (Unit 5.3)" },
+                { id: "M19_Book", name: "ส่งแบบฝึกหัดหน้า 66-67 (Unit 5.4)" }
             ];
             bookList.innerHTML = bookQuests.map(q => {
                 const isCompleted = offline[q.id] === true || offline[q.id] === "TRUE";
@@ -762,7 +793,7 @@
                 return preset && preset.category === "Exam" && (appState.currentUnitFilter === "ALL" || preset.unit === appState.currentUnitFilter);
             });
             if (filtered.length === 0 && examMissions.length === 0) {
-                grid.innerHTML = `<div class="col-span-1 sm:col-span-2 xl:col-span-3 text-center py-12 px-4 rounded-2xl bg-cosmic-950/60 border border-dashed border-purple-500/30"><div class="text-4xl mb-3">🚀</div><p class="font-bold text-purple-200 text-sm mb-1">ยังไม่มีภารกิจที่เปิดในหมวดนี้</p><p class="text-xs text-slate-400">บทเรียน Unit 5–8 กำลังทยอยเปิดประตูมิติเร็วๆ นี้ครับ!</p></div>`;
+                grid.innerHTML = `<div class="col-span-1 sm:col-span-2 xl:col-span-3 text-center py-12 px-4 rounded-2xl bg-cosmic-950/60 border border-dashed border-purple-500/30"><div class="text-4xl mb-3">🚀</div><p class="font-bold text-purple-200 text-sm mb-1">ยังไม่มีภารกิจที่เปิดในหมวดนี้</p><p class="text-xs text-slate-400">บทเรียน Unit 6–10 กำลังทยอยเปิดประตูมิติเร็วๆ นี้ครับ!</p></div>`;
                 return;
             }
             grid.innerHTML = filtered.map((m) => {
@@ -795,6 +826,7 @@
                     else if (m.missionId === "EXAM_U2") isLocked = !(["M04", "M05", "M06", "M07"].every(r => completedMissions.includes(r)) && (completedMissions.includes("V02") || completedMissions.includes("V_U2")));
                     else if (m.missionId === "EXAM_U3") isLocked = !(["M08", "M09", "M10", "M11"].every(r => completedMissions.includes(r)) && (completedMissions.includes("V03") || completedMissions.includes("V_U3")));
                     else if (m.missionId === "EXAM_U4") isLocked = !(["M12", "M13", "M14", "M15"].every(r => completedMissions.includes(r)) && (completedMissions.includes("V04") || completedMissions.includes("V_U4")));
+                    else if (m.missionId === "EXAM_U5") isLocked = !(["M16", "M17", "M18", "M19"].every(r => completedMissions.includes(r)) && (completedMissions.includes("V05") || completedMissions.includes("V_U5")));
                     else isLocked = m.state === "LOCKED";
 
                     let btnHtml = isCompleted ? `<span class="text-emerald-400 text-xs font-bold">สอบผ่านแล้ว ✓</span>`
@@ -948,7 +980,7 @@
                     if(res.unlockedSkins) appState.user.unlockedSkins = res.unlockedSkins;
                     appState.missions = res.missions;
                     saveSession(); renderAllModules(); closeMissionModal();
-                    const frameUnlockMissions = ["V01", "V_U1", "V02", "V_U2", "V03", "V_U3", "V04", "V_U4", "M03", "M07", "M11", "M15"];
+                    const frameUnlockMissions = ["V01", "V_U1", "V02", "V_U2", "V03", "V_U3", "V04", "V_U4", "V05", "V_U5", "M03", "M07", "M11", "M15", "M19"];
                     if (frameUnlockMissions.includes(mId) || mId.includes("EXAM")) showToast("🎉 ยินดีด้วย! คุณได้รับกรอบโปรไฟล์ใหม่ ไปดูที่ตู้เสื้อผ้าได้เลย!", "success");
                     else showToast(res.message, "success");
                 } else throw new Error(res.message);
