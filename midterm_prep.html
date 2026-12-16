@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Midterm Prep Arena (M.3 Units 1-5) | PARALLEL DIMENSION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Prompt', 'sans-serif'], scifi: ['Orbitron', 'sans-serif'] },
+                    colors: { cosmic: { 950: '#070510', 900: '#0d091d', 800: '#150f2e', 700: '#211844' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070510;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 45%);
+            background-attachment: fixed; color: #f1f5f9; min-height: 100vh;
+        }
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(21, 15, 46, 0.92), rgba(13, 9, 29, 0.96));
+            border: 1px solid rgba(168, 85, 247, 0.38);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 16px rgba(168, 85, 247, 0.1);
+            backdrop-filter: blur(12px);
+        }
+        .btn-portal {
+            background: linear-gradient(90deg, #9333ea 0%, #c026d3 50%, #38bdf8 100%);
+            background-size: 200% auto; color: #ffffff;
+            box-shadow: 0 0 16px rgba(192, 38, 211, 0.45); transition: all 0.25s ease;
+        }
+        .btn-portal:hover:not(:disabled) { background-position: right center; transform: translateY(-2px); box-shadow: 0 0 24px rgba(56, 189, 248, 0.65); }
+        .choice-btn {
+            background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(100, 116, 139, 0.38);
+            transition: all 0.18s ease; text-align: left;
+        }
+        .choice-btn:hover { border-color: #c084fc; background: rgba(168, 85, 247, 0.14); }
+        .choice-btn.selected { background: rgba(168, 85, 247, 0.25); border-color: #e879f9; box-shadow: 0 0 14px rgba(232, 121, 249, 0.35); color: #fff; font-weight: 600; }
+        .q-dot { width: 32px; height: 32px; border-radius: 8px; font-size: 11px; font-family: 'Orbitron', sans-serif; display: flex; align-items: center; justify-content: center; border: 1px solid #334155; background: #0f172a; color: #94a3b8; transition: all 0.15s; }
+        .q-dot.answered { background: rgba(168, 85, 247, 0.28); border-color: #c084fc; color: #f3e8ff; font-weight: bold; }
+        .q-dot.current { outline: 2px solid #38bdf8; outline-offset: 1px; color: #fff; }
+    </style>
+</head>
+<body class="p-3 sm:p-6 lg:p-8 flex flex-col items-center">
+
+    <!-- SCREEN 1: LOBBY -->
+    <div id="lobby-screen" class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 text-center my-auto">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-purple-950/90 border border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.4)] mb-4">
+            <span class="text-3xl">🧠</span>
+        </div>
+        <h1 class="font-scifi text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-300 to-cyan-300 mb-2">
+            MIDTERM PREP ARENA (M.3)
+        </h1>
+        <p class="text-purple-200 text-sm sm:text-base mb-6">ระบบข้อสอบคู่ขนาน ติวเข้มเตรียมสอบกลางภาค (Unit 1 – Unit 5)</p>
+
+        <div class="bg-black/50 p-5 rounded-2xl border border-purple-500/30 text-left text-xs sm:text-sm text-slate-300 space-y-2 mb-6">
+            <p class="font-bold text-cyan-300">📌 โครงสร้างข้อสอบคู่ขนาน (แนวเดียวกับข้อสอบจริงในกระดาษ):</p>
+            <p>• <b>จำนวนข้อสอบ:</b> 40 ข้อ (ตัวเลือก A, B, C, D) — จับเวลาฝึกทำ 60 นาที</p>
+            <p>• <b>Part I (ข้อ 1–10):</b> Vocabulary &amp; Word Usage (คำศัพท์และการใช้คำในบริบท)</p>
+            <p>• <b>Part II (ข้อ 11–18):</b> Everyday Conversation (บทสนทนาและสถานการณ์จริง)</p>
+            <p>• <b>Part III (ข้อ 19–30):</b> Grammar &amp; Structure (ไวยากรณ์หลักทั้ง 8 เรื่องใน Codex)</p>
+            <p>• <b>Part IV (ข้อ 31–40):</b> Reading Comprehension (บทอ่านวิเคราะห์แนว O-NET)</p>
+            <p class="text-emerald-300 pt-2 border-t border-slate-700/70">✨ <b>พิเศษ:</b> กดส่งข้อสอบแล้วดูคะแนนแยกพาร์ต พร้อมเฉลยอธิบายเหตุผลครบทั้ง 40 ข้อทันที และฝึกทำซ้ำกี่รอบก็ได้!</p>
+        </div>
+
+        <input type="text" id="sid-input" placeholder="กรอกรหัสนักเรียน (Student ID)" class="w-full max-w-sm mx-auto block px-4 py-3 rounded-xl bg-cosmic-950 border border-purple-500/50 text-center text-white font-scifi tracking-wider focus:outline-none focus:border-cyan-400 mb-4">
+
+        <button onclick="startPrepExam()" class="btn-portal w-full max-w-sm mx-auto py-3.5 rounded-xl font-bold text-sm tracking-wide">
+            🚀 เริ่มทำข้อสอบคู่ขนาน (40 ข้อ)
+        </button>
+        <div class="mt-4">
+            <a href="index.html" class="text-xs text-slate-400 hover:text-white underline">⬅️ กลับสู่หน้า Dashboard</a>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: EXAM INTERFACE -->
+    <div id="exam-screen" class="max-w-5xl w-full hidden grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 glass-panel rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
+            <div>
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-purple-500/30 pb-4 mb-5">
+                    <div>
+                        <span id="part-badge" class="px-2.5 py-1 rounded-lg bg-purple-900/80 border border-purple-400/40 text-xs font-bold text-purple-200">Part I: Vocabulary</span>
+                        <span id="unit-badge" class="ml-1.5 px-2.5 py-1 rounded-lg bg-cyan-950 border border-cyan-500/40 text-xs font-scifi text-cyan-300">Unit 1</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="progress-text" class="text-xs text-slate-400">ตอบแล้ว 0/40</span>
+                        <span id="timer-display" class="font-scifi text-lg font-bold text-amber-300 bg-black/50 px-3 py-1 rounded-lg border border-amber-400/30">60:00</span>
+                    </div>
+                </div>
+
+                <div id="passage-box" class="hidden bg-slate-950/90 border border-cyan-500/35 rounded-2xl p-4 sm:p-5 mb-5 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
+                    <div id="passage-title" class="font-bold text-cyan-300 text-sm sm:text-base"></div>
+                    <div id="passage-text" class="whitespace-pre-line"></div>
+                </div>
+
+                <div class="bg-black/40 rounded-2xl p-5 border border-slate-700/60 mb-5">
+                    <p id="question-text" class="text-base sm:text-lg text-white leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <div id="choices-container" class="space-y-3 mb-6"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-4 border-t border-purple-500/20">
+                <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold disabled:opacity-40">⬅️ ข้อก่อนหน้า</button>
+                <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs sm:text-sm font-bold">ข้อถัดไป ➡️</button>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between h-fit">
+            <div>
+                <h3 class="font-scifi text-sm font-bold text-white mb-1">QUESTION NAVIGATOR</h3>
+                <p class="text-[11px] text-slate-400 mb-4">คลิกหมายเลขข้อเพื่อกระโดดข้ามหรือทบทวน</p>
+                <div id="navigator-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-6"></div>
+            </div>
+            <div class="space-y-2.5 pt-4 border-t border-purple-500/20">
+                <button onclick="confirmSubmitExam()" class="btn-portal w-full py-3 rounded-xl font-bold text-sm">🏁 ส่งกระดาษคำตอบ &amp; ดูเฉลย</button>
+                <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white py-1">ยกเลิกและกลับหน้าหลัก</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: RESULT & DETAILED REVIEW -->
+    <div id="result-screen" class="glass-panel rounded-3xl max-w-4xl w-full p-6 sm:p-8 hidden">
+        <div class="text-center mb-6">
+            <div class="text-5xl mb-3" id="res-icon">🎯</div>
+            <h2 class="font-scifi text-2xl sm:text-3xl font-black text-white mb-1">MIDTERM PREP RESULT</h2>
+            <p class="text-slate-300 text-sm" id="res-subtitle">สรุปคะแนนติวเตรียมสอบกลางภาค (Unit 1 – Unit 5)</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="bg-black/50 border border-purple-500/30 rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-400 mb-1">คะแนนรวม (40 ข้อ)</div>
+                <div id="res-raw-score" class="font-scifi text-2xl font-black text-amber-300">0 / 40</div>
+            </div>
+            <div class="bg-black/50 border border-cyan-500/30 rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-400 mb-1">เทียบสัดส่วน 20 คะแนน</div>
+                <div id="res-scaled-score" class="font-scifi text-2xl font-black text-cyan-300">0.0 / 20</div>
+            </div>
+            <div class="bg-black/50 border border-emerald-500/30 rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-400 mb-1">คิดเป็นร้อยละ</div>
+                <div id="res-percent" class="font-scifi text-2xl font-black text-emerald-400">0%</div>
+            </div>
+            <div class="bg-black/50 border border-pink-500/30 rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-400 mb-1">เกณฑ์ประเมิน</div>
+                <div id="res-grade" class="font-bold text-lg text-pink-300 mt-1">-</div>
+            </div>
+        </div>
+
+        <div id="part-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+        <div id="save-status" class="text-center text-xs text-cyan-300 mb-6"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+            <button onclick="location.reload()" class="btn-portal px-6 py-3 rounded-xl font-bold text-sm">🔄 ฝึกทำใหม่อีกรอบ (Retake Prep)</button>
+            <a href="index.html" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold text-center">⬅️ กลับสู่หน้า Dashboard</a>
+        </div>
+
+        <div class="border-t border-purple-500/30 pt-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="font-bold text-lg text-white">📖 เฉลยละเอียดรายข้อ (ทบทวนจุดที่ผิด)</h3>
+                <div class="flex gap-2">
+                    <button onclick="filterReview('ALL')" class="px-3 py-1 rounded-lg bg-purple-700 text-xs font-bold text-white">ทั้งหมด (40)</button>
+                    <button onclick="filterReview('WRONG')" class="px-3 py-1 rounded-lg bg-rose-900/70 border border-rose-500/40 text-xs font-bold text-rose-200">เฉพาะข้อที่ตอบผิด</button>
+                </div>
+            </div>
+            <div id="review-list" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbweNroAFDw4bgPOEp5KCDdtFIBZe5bzX0Xzw8H6tzXCQcZcXFu8qDGTjIdZVhR4xSUw5Q/exec";
+        const QUESTIONS = [{"num": 1, "part": "Part I: Vocabulary", "unit": "Unit 1", "q": "1. Karn wakes up at 5:30 AM every morning to go running and swims three times a week. Everyone admires his ________ lifestyle.", "c": ["A. shy", "B. lazy", "C. active", "D. careless"], "ans": "C", "exp": "ตื่นเช้าวิ่งและว่ายน้ำสม่ำเสมอ แสดงถึงการใช้ชีวิตที่กระฉับกระเฉง/รักการออกกำลังกาย (active lifestyle) — คู่ขนานข้อ 1"}, {"num": 2, "part": "Part I: Vocabulary", "unit": "Unit 1", "q": "2. Which activity is MOST likely to be done indoors?", "c": ["A. rock climbing on a cliff", "B. kayaking down a stream", "C. surfing at the beach", "D. building model kits"], "ans": "D", "exp": "แนววิเคราะห์ O-NET: กิจกรรมใดทำในร่มมากที่สุด -> building model kits (ต่อโมเดล) มักทำในบ้าน — คู่ขนานข้อ 2"}, {"num": 3, "part": "Part I: Vocabulary", "unit": "Unit 2", "q": "3. On weekends, I prefer wearing ________ clothes like a simple T-shirt and sneakers because they are comfortable.", "c": ["A. casual", "B. formal", "C. tight", "D. traditional"], "ans": "A", "exp": "เสื้อยืดกับรองเท้าผ้าใบใส่สบายในวันหยุด จัดเป็นชุดลำลอง (casual clothes) — คู่ขนานข้อ 3"}, {"num": 4, "part": "Part I: Vocabulary", "unit": "Unit 2", "q": "4. 'Nobody wears those neon leg warmers anymore; they are completely out of date.'\nThe underlined phrase 'out of date' is closest in meaning to ________.", "c": ["A. comfortable", "B. old-fashioned", "C. brand-new", "D. trendy"], "ans": "B", "exp": "แนว O-NET หาคำเหมือน: out of date (ล้าสมัย/ตกยุค) มีความหมายใกล้เคียงกับ old-fashioned — คู่ขนานข้อ 4"}, {"num": 5, "part": "Part I: Vocabulary", "unit": "Unit 3", "q": "5. Even though the video game has simple graphics, its background ________ is so beautiful that I listen to it while studying.", "c": ["A. controller", "B. bug", "C. screen", "D. soundtrack"], "ans": "D", "exp": "สิ่งที่ฟังขณะอ่านหนังสือได้คือเพลงประกอบเกม (soundtrack) — คู่ขนานข้อ 5"}, {"num": 6, "part": "Part I: Vocabulary", "unit": "Unit 3", "q": "6. A movie set in the year 3050 featuring space travel, robots, and alien planets belongs to the ________ genre.", "c": ["A. sci-fi", "B. documentary", "C. romance", "D. historical drama"], "ans": "A", "exp": "หนังเกี่ยวกับอวกาศ หุ่นยนต์ และโลกอนาคต คือแนววิทยาศาสตร์ (sci-fi) — คู่ขนานข้อ 6"}, {"num": 7, "part": "Part I: Vocabulary", "unit": "Unit 4", "q": "7. Before entering the school's digital library portal, students must type their password to get ________.", "c": ["A. horsepower", "B. access", "C. emissions", "D. errands"], "ans": "B", "exp": "ใส่รหัสผ่านเพื่อเข้าถึง/ใช้งานระบบออนไลน์ เรียกว่า get access (Unit 4.4) — คู่ขนานข้อ 7"}, {"num": 8, "part": "Part I: Vocabulary", "unit": "Unit 4", "q": "8. A ________ focuses on making mobile apps and websites easy, clear, and enjoyable for people to use.", "c": ["A. mechanic", "B. futurist", "C. UX designer", "D. civil engineer"], "ans": "C", "exp": "ผู้ออกแบบประสบการณ์การใช้งานแอปให้ใช้ง่ายคือ UX designer (Unit 4.1) — คู่ขนานข้อ 8"}, {"num": 9, "part": "Part I: Vocabulary", "unit": "Unit 5", "q": "9. Roasted almonds and potato chips make a loud sound when you chew them because they are very ________.", "c": ["A. crunchy", "B. sour", "C. greasy", "D. salty"], "ans": "A", "exp": "เคี้ยวแล้วมีเสียงกรุบกรอบ เรียกว่า crunchy (Unit 5.2) — คู่ขนานข้อ 9"}, {"num": 10, "part": "Part I: Vocabulary", "unit": "Unit 5", "q": "10. In a recipe, when the instructions tell you to 'mince' the garlic cloves, you should ________.", "c": ["A. boil them in water for an hour", "B. roast them whole in the oven", "C. mix them with sweet cream", "D. cut them into very small pieces"], "ans": "D", "exp": "ตาม NOTE หน้า 65: to mince หมายถึง การสับหรือหั่นเป็นชิ้นเล็กมากๆ — คู่ขนานข้อ 10"}, {"num": 11, "part": "Part II: Conversation", "unit": "Unit 1", "q": "11. Situation: Earth invites his friend, Mild, to join a badminton match after school, and Mild is free.\nEarth: Would you like to play badminton with us at the gym after class?\nMild: ________________________ Let me grab my racket first.", "c": ["A. No, badminton is too tiring.", "B. Sure, I'd love to!", "C. Maybe next month.", "D. I'm afraid I'm busy."], "ans": "B", "exp": "ตอบรับคำเชิญอย่างยินดีและบอกว่าจะไปหยิบไม้แบด -> Sure, I'd love to! — คู่ขนานข้อ 11"}, {"num": 12, "part": "Part II: Conversation", "unit": "Unit 1", "q": "12. Situation: Two classmates are talking about how they spend their free time.\nA: What do you usually do to relax on Saturday evenings?\nB: ________________________ It helps me forget about school stress.", "c": ["A. I visited Chiang Mai last year.", "B. I'm doing my math homework right now.", "C. I usually listen to jazz music in my room.", "D. My room is bigger than my sister's."], "ans": "C", "exp": "ถามกิจวัตรยามว่างวันเสาร์ ใช้ Present Simple บอกสิ่งที่ทำเป็นประจำ -> I usually listen to jazz music... — คู่ขนานข้อ 12"}, {"num": 13, "part": "Part II: Conversation", "unit": "Unit 2", "q": "13. Situation: Nam is helping her brother choose a jacket for a winter trip.\nBrother: Which jacket do you like better, the blue denim one or the black leather one?\nNam: ________________________ It looks much warmer and more stylish.", "c": ["A. Both jackets were made in 2020.", "B. I used to have a red bicycle.", "C. It's way too salty.", "D. I prefer the black leather one."], "ans": "D", "exp": "ถามเปรียบเทียบให้เลือก 1 ตัว พร้อมเหตุผลว่าอุ่นและเท่กว่า -> I prefer the black leather one. — คู่ขนานข้อ 13"}, {"num": 14, "part": "Part II: Conversation", "unit": "Unit 3", "q": "14. Situation: Bow asks Ton about a thriller movie he watched last night.\nBow: How was the new thriller movie you watched last night?\nTon: ________________________ I couldn't stop watching until the very end!", "c": ["A. It was so thrilling and entertaining!", "B. It was really disappointing.", "C. I fell asleep after five minutes.", "D. It's a documentary about penguins."], "ans": "A", "exp": "ดูจนหยุดไม่ได้จนจบ แสดงว่าหนังสนุกและน่าตื่นเต้นมาก -> It was so thrilling and entertaining! — คู่ขนานข้อ 14"}, {"num": 15, "part": "Part II: Conversation", "unit": "Unit 4", "q": "15. Situation: Two friends are talking about their weekend errands.\nWin: Are you free tomorrow morning? Let's go to the game store.\nOak: Sorry, I can't. ________________________ My mom gave me a long list.", "c": ["A. I'd rather eat pizza than burgers.", "B. I will be sleeping until tomorrow night.", "C. I'm going to do some errands for my mom.", "D. The game store was built in 1995."], "ans": "C", "exp": "แม่ให้รายการธุระมาทำ จึงตอบแผนที่จะทำพรุ่งนี้ว่า I'm going to do some errands... (Unit 4.2) — คู่ขนานข้อ 15"}, {"num": 16, "part": "Part II: Conversation", "unit": "Unit 4", "q": "16. Situation: Students are discussing how schools might change in the future.\nPim: How do you think students will learn science in 2050?\nTao: ________________________ Students will be able to explore inside a volcano from their classroom!", "c": ["A. Nobody studied science in the past.", "B. I'm browsing the web right now.", "C. The dam was completed two years ago.", "D. Teachers probably won't use books anymore; they might use VR headsets."], "ans": "D", "exp": "สอดคล้องกับการสำรวจภูเขาไฟในห้องเรียน -> คาดการณ์การใช้แว่น VR ด้วย probably / might — คู่ขนานข้อ 16"}, {"num": 17, "part": "Part II: Conversation", "unit": "Unit 5", "q": "17. Situation: Two friends are deciding where to eat lunch.\nFern: Shall we cook instant noodles at home or eat out at the new café?\nGift: ________________________ I'm too tired to wash the dishes today.", "c": ["A. I'd rather eat out than cook.", "B. I'd rather cooking than eat out.", "C. Let's cook at home because I love washing dishes.", "D. The café isn't greasy enough."], "ans": "A", "exp": "เหนื่อยไม่อยากล้างจาน จึงเลือกออกไปกินข้างนอก ใช้โครงสร้าง I'd rather + V.inf + than + V.inf (หน้า 60) — คู่ขนานข้อ 17"}, {"num": 18, "part": "Part II: Conversation", "unit": "Unit 5", "q": "18. Situation: At a café, a student tastes his iced lemonade and makes a sour face.\nFriend: What's wrong with your lemonade?\nStudent: ________________________ Could you pass me the sugar syrup?", "c": ["A. It's way too spicy and greasy.", "B. You didn't put enough sugar in it. It's way too sour!", "C. It's not crunchy enough for me.", "D. There is too much sugar in it already."], "ans": "B", "exp": "ทำหน้าเปรี้ยวและขอน้ำเชื่อม แสดงว่าใส่น้ำตาลไม่พอและเปรี้ยวเกินไป (ตรงกับแบบฝึกหัดหน้า 62 ข้อ 4) — คู่ขนานข้อ 18"}, {"num": 19, "part": "Part III: Grammar", "unit": "Unit 1", "q": "19. This new smartphone is ________ as expensive as the flagship model, even though it has similar features.", "c": ["A. much more", "B. very", "C. far", "D. not nearly"], "ans": "D", "exp": "โครงสร้างเปรียบเทียบเท่ากัน/ไม่เท่ากัน (as ... as) ใช้ intensifier เช่น not nearly / almost / just นำหน้า (ส่วน much/far ใช้กับขั้นกว่า) — คู่ขนานข้อ 19"}, {"num": 20, "part": "Part III: Grammar", "unit": "Unit 1", "q": "20. Right now, the chef ________ a special sauce in the kitchen, while the waiters ________ the tables for dinner.", "c": ["A. is preparing / are setting", "B. prepares / set", "C. is preparing / set", "D. prepares / are setting"], "ans": "A", "exp": "Right now บอกเหตุการณ์สองอย่างที่กำลังดำเนินอยู่พร้อมกันในขณะพูด ใช้ Present Continuous ทั้งคู่ — คู่ขนานข้อ 20"}, {"num": 21, "part": "Part III: Grammar", "unit": "Unit 2", "q": "21. Which sentence uses 'would' CORRECTLY for a past habit?", "c": ["A. She would know all the lyrics to that song.", "B. My dad would be a famous rock musician in the 1990s.", "C. Every summer, our family would visit our aunt by the sea.", "D. We would live in a small apartment near the station."], "ans": "C", "exp": "'would' ใช้ได้เฉพาะการกระทำที่ทำซ้ำๆ ในอดีต (visit) เท่านั้น ห้ามใช้กับคำบอกสภาพ (be, live, know) — คู่ขนานข้อ 21"}, {"num": 22, "part": "Part III: Grammar", "unit": "Unit 2", "q": "22. The first self-propelled steam vehicle ________ by Nicolas-Joseph Cugnot in 1769.", "c": ["A. is invented", "B. was invented", "C. has invented", "D. invented"], "ans": "B", "exp": "ประธานคือยานพาหนะ (ถูกประดิษฐ์ขึ้น) และมีปี 1769 ในอดีต ใช้ Past Simple Passive: was + V.3 (was invented) — คู่ขนานข้อ 22"}, {"num": 23, "part": "Part III: Grammar", "unit": "Unit 3", "q": "23. I won't leave the classroom until the teacher ________ checking our group project.", "c": ["A. will finish", "B. finished", "C. is going to finish", "D. finishes"], "ans": "D", "exp": "หลังคำเชื่อมเวลา until / when / before ในเหตุการณ์อนาคต ต้องใช้ Present Simple (finishes) — คู่ขนานข้อ 23"}, {"num": 24, "part": "Part III: Grammar", "unit": "Unit 3", "q": "24. Before you ________ the chicken in the oven, make sure you season it with salt and black pepper.", "c": ["A. are roasting", "B. will roast", "C. roast", "D. roasted"], "ans": "C", "exp": "ประโยคคำสั่ง/แนะนำขั้นตอน ใช้ Before + Present Simple (roast) คู่กับประโยคคำสั่ง (make sure...) — คู่ขนานข้อ 24"}, {"num": 25, "part": "Part III: Grammar", "unit": "Unit 4", "q": "25. When the new bridge opens next month, drivers ________ a much faster route to the airport.", "c": ["A. will have", "B. will be having", "C. will having", "D. have had"], "ans": "A", "exp": "กริยา 'have' ในความหมายว่า 'มี' เป็น stative verb ไม่ใช้รูป Continuous (will be having) จึงใช้ Future Simple (will have) — คู่ขนานข้อ 25"}, {"num": 26, "part": "Part III: Grammar", "unit": "Unit 4", "q": "26. Don't call me at 8:00 PM tonight because I ________ for my English midterm exam.", "c": ["A. study", "B. will be studying", "C. was studying", "D. will studied"], "ans": "B", "exp": "ระบุเวลาเจาะจงคืนนี้ (at 8:00 PM tonight) ว่ากำลังทำอะไรอยู่ ใช้ Future Continuous: will be studying — คู่ขนานข้อ 26"}, {"num": 27, "part": "Part III: Grammar", "unit": "Unit 5", "q": "27. Which sentence contains a DEFINING relative clause?", "c": ["A. My sister, who works for a computer company, loves flowers.", "B. My two brothers, who are twins, have very different personalities.", "C. The store where I bought my bicycle went out of business.", "D. The park, which has a lake in the center, is a great place to relax."], "ans": "C", "exp": "Defining relative clause ไม่มีคอมมาคั่น เพราะเป็นข้อมูลจำเป็นที่ช่วยระบุว่าหมายถึงร้านไหน (ตรงกับหน้า 66 ข้อ 4) — คู่ขนานข้อ 27"}, {"num": 28, "part": "Part III: Grammar", "unit": "Unit 5", "q": "28. Tteokbokki, ________ is made from stir-fried rice cakes and chili paste, is a popular Korean dish.", "c": ["A. who", "B. where", "C. that", "D. which"], "ans": "D", "exp": "ขยายชื่ออาหาร (สิ่งของ) ใน Non-defining relative clause (มีคอมมาคั่น) ต้องใช้ which เท่านั้น (ห้ามใช้ that) — คู่ขนานข้อ 28"}, {"num": 29, "part": "Part III: Grammar", "unit": "Unit 5", "q": "29. The new gaming laptop costs ________ money than I can afford right now.", "c": ["A. much more", "B. many more", "C. a few", "D. several"], "ans": "A", "exp": "money เป็นนามนับไม่ได้ ใช้ much more (ห้ามใช้ many more) — ตรงกับหลักการหน้า 67 ข้อ 6 — คู่ขนานข้อ 29"}, {"num": 30, "part": "Part III: Grammar", "unit": "Unit 5", "q": "30. It won't be a huge party; I only invited ________ close friends, and we already have ________ chairs for everyone.", "c": ["A. much / many", "B. a few / enough", "C. a bit of / enough", "D. a little / too"], "ans": "B", "exp": "friends เป็นนามนับได้พหูพจน์ ใช้ a few (สองสามคน) และ chairs มีเพียงพอสำหรับทุกคน ใช้ enough — คู่ขนานข้อ 30"}, {"num": 31, "part": "Part IV: Reading", "unit": "Unit 2", "passageTitle": "Passage 1 (Items 31 – 33): The Return of 90s Streetwear", "passageText": "Fashion trends often move in circles. Styles that were popular thirty years ago are suddenly back in stores today. In the 1990s, teenagers used to wear oversized denim jackets, baggy cargo pants, and bright neon sneakers. Today, many young designers are bringing back these retro looks using eco-friendly recycled fabrics.\nUnlike the heavy cotton used in the past, modern vintage-style clothes are much lighter and more breathable. For many Gen Z shoppers, wearing 90s streetwear is not just about looking cool—it is also a way to support sustainable fashion.", "q": "31. What is the main idea of this passage?", "c": ["A. Why teenagers in the 1990s disliked denim jackets", "B. How to wash heavy cotton clothes properly", "C. Why neon sneakers are too expensive for students", "D. How 1990s fashion styles have returned with modern, eco-friendly materials"], "ans": "D", "exp": "ใจความสำคัญคือแฟชั่นยุค 90 กลับมาฮิตอีกครั้งโดยใช้วัสดุที่เป็นมิตรต่อสิ่งแวดล้อมและเบาสบายกว่าเดิม — คู่ขนานข้อ 31"}, {"num": 32, "part": "Part IV: Reading", "unit": "Unit 2", "q": "32. How are modern vintage-style clothes different from those in the 1990s?", "c": ["A. They are made only from animal leather.", "B. They are lighter, more breathable, and made from recycled fabrics.", "C. They never include cargo pants or sneakers.", "D. They are much heavier and warmer."], "ans": "B", "exp": "ย่อหน้าสองระบุว่าเสื้อผ้าสไตล์วินเทจยุคใหม่ทำจากผ้ารีไซเคิลที่เบากว่า (lighter) และระบายอากาศดีกว่า (more breathable) — คู่ขนานข้อ 32"}, {"num": 33, "part": "Part IV: Reading", "unit": "Unit 2", "q": "33. What does the word 'sustainable' in the last sentence most likely mean?", "c": ["A. made for formal ceremonies", "B. harmful to nature", "C. environmentally friendly and long-lasting", "D. impossible to wear"], "ans": "C", "exp": "เชื่อมโยงกับ eco-friendly recycled fabrics ในย่อหน้าแรก -> sustainable fashion หมายถึงแฟชั่นที่ยั่งยืนและเป็นมิตรต่อสิ่งแวดล้อม — คู่ขนานข้อ 33"}, {"num": 34, "part": "Part IV: Reading", "unit": "Unit 4", "passageTitle": "Passage 2 (Items 34 – 37): Jobs of Tomorrow — Working Alongside AI", "passageText": "As automatic machines and artificial intelligence (AI) continue to improve, many routine office tasks are now handled by software. However, futurists explain that technology will create exciting new careers rather than replace all human workers.\nFor example, hospitals will need medical VR specialists who design virtual simulations to train young doctors. Meanwhile, smart farms will hire drone engineers to monitor crops and reduce water waste. Although AI can process huge amounts of data quickly, human creativity and empathy will always remain essential.", "q": "34. According to the passage, what is the role of a medical VR specialist?", "c": ["A. To create virtual simulations for training new doctors", "B. To repair broken hospital beds", "C. To drive ambulances across the city", "D. To replace all human nurses with robots"], "ans": "A", "exp": "ย่อหน้าสองระบุว่า medical VR specialists ออกแบบภาพจำลองเสมือนจริงเพื่อฝึกอบรมแพทย์รุ่นใหม่ — คู่ขนานข้อ 34"}, {"num": 35, "part": "Part IV: Reading", "unit": "Unit 4", "q": "35. What do futurists believe about the future of work?", "c": ["A. Software cannot process any data at all.", "B. New technology will create new types of jobs instead of replacing everyone.", "C. Farms will stop using drones completely.", "D. All human workers will lose their jobs by next year."], "ans": "B", "exp": "นักอนาคตศาสตร์อธิบายว่าเทคโนโลยีจะสร้างอาชีพใหม่ๆ ขึ้นมาแทนที่จะมาแทนที่มนุษย์ทั้งหมด — คู่ขนานข้อ 35"}, {"num": 36, "part": "Part IV: Reading", "unit": "Unit 4", "q": "36. What does the word 'essential' in the last line mean?", "c": ["A. automatic and boring", "B. cheap and easy", "C. external and dangerous", "D. extremely important and necessary"], "ans": "D", "exp": "essential (คำศัพท์ Unit 4.3) แปลว่า จำเป็นอย่างยิ่ง / สำคัญมาก — คู่ขนานข้อ 36"}, {"num": 37, "part": "Part IV: Reading", "unit": "Unit 4", "q": "37. Which statement can be inferred from the passage?", "c": ["A. Virtual reality is only useful for playing video games.", "B. Machines are better than humans at understanding feelings.", "C. Combining human creativity with smart technology will be key to future careers.", "D. Students should only learn how to do repetitive routine tasks."], "ans": "C", "exp": "สรุปเชิงวิเคราะห์: ความคิดสร้างสรรค์และความเข้าใจผู้อื่นของมนุษย์เมื่อผสานกับเทคโนโลยีจะเป็นหัวใจสำคัญของอาชีพในอนาคต — คู่ขนานข้อ 37"}, {"num": 38, "part": "Part IV: Reading", "unit": "Unit 5", "passageTitle": "Passage 3 (Items 38 – 40): Recipe — Spicy Honey-Garlic Grilled Chicken", "passageText": "Ingredients: 4 chicken breasts | 3 garlic cloves, minced | 2 tbsp. honey | 1 tbsp. soy sauce | 1 tsp. chili flakes | 1/2 tsp. black pepper | 1 tbsp. olive oil\nDirections:\n1. In a small bowl, mix the minced garlic, honey, soy sauce, chili flakes, black pepper, and olive oil.\n2. Rub the sauce all over the chicken breasts and let them marinate in the fridge for 30 minutes.\n3. Preheat the grill over medium heat.\n4. Place the chicken on the metal bars and grill for 6–7 minutes on each side until fully cooked.\n5. Serve hot with a side dish of steamed broccoli and fresh tomatoes.", "q": "38. How long should you cook the chicken on the grill in total?", "c": ["A. About 12–14 minutes", "B. About 6–7 minutes", "C. About 30 minutes", "D. About 45 minutes"], "ans": "A", "exp": "วิเคราะห์ตัวเลข O-NET: ย่างด้านละ 6–7 นาที (6–7 minutes on each side) รวม 2 ด้านจึงเป็น 12–14 นาที — คู่ขนานข้อ 38"}, {"num": 39, "part": "Part IV: Reading", "unit": "Unit 5", "q": "39. Which cooking method is used in this recipe?", "c": ["A. Baking inside a closed oven", "B. Cooking on metal bars over heat", "C. Boiling in a heavy stew pot for three hours", "D. Cooking in deep hot oil"], "ans": "B", "exp": "ขั้นที่ 4 ระบุว่า Place the chicken on the metal bars and grill (ย่างบนตะแกรงเหล็กเหนือไฟ ตรงกับนิยาม grilled หน้า 66) — คู่ขนานข้อ 39"}, {"num": 40, "part": "Part IV: Reading", "unit": "Unit 5", "q": "40. If someone does NOT like spicy food, what change should they make to this recipe?", "c": ["A. Replace the olive oil with vinegar.", "B. Add three tablespoons of chili flakes.", "C. Leave out the chili flakes and reduce the black pepper.", "D. Grill the chicken for thirty minutes on each side."], "ans": "C", "exp": "แนววิเคราะห์ประยุกต์ใช้: หากไม่ชอบเผ็ดควรตัดพริกป่น (chili flakes) ออกและลดพริกไทยดำลง — คู่ขนานข้อ 40"}];
+
+        let currentSid = "";
+        let currentIdx = 0;
+        let userAnswers = new Array(QUESTIONS.length).fill(null);
+        let timerInterval = null;
+        let timeLeft = 3600;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            let sid = urlParams.get('sid');
+            if (!sid || sid === "GUEST") {
+                try {
+                    const savedSession = JSON.parse(localStorage.getItem("pd_m3_portal_session") || localStorage.getItem("pd_portal_session"));
+                    if (savedSession && savedSession.user && savedSession.user.studentId) {
+                        sid = savedSession.user.studentId;
+                    }
+                } catch (e) {}
+            }
+            if (sid && sid !== "GUEST") {
+                const input = document.getElementById("sid-input");
+                input.value = sid;
+                input.setAttribute("readonly", true);
+            }
+        });
+
+        function startPrepExam() {
+            const sid = document.getElementById("sid-input").value.trim();
+            if (!sid) return alert("กรุณากรอกรหัสนักเรียนก่อนเริ่มติวครับ!");
+            currentSid = sid;
+
+            document.getElementById("lobby-screen").classList.add("hidden");
+            const examEl = document.getElementById("exam-screen");
+            examEl.classList.remove("hidden");
+            examEl.classList.add("grid");
+
+            buildNavigator();
+            renderQuestion(0);
+            startTimer();
+        }
+
+        function buildNavigator() {
+            const nav = document.getElementById("navigator-grid");
+            nav.innerHTML = QUESTIONS.map((q, i) =>
+                `<button id="nav-dot-${i}" onclick="renderQuestion(${i})" class="q-dot">${q.num}</button>`
+            ).join("");
+        }
+
+        function updateNavigator() {
+            let answeredCount = 0;
+            QUESTIONS.forEach((_, i) => {
+                const dot = document.getElementById(`nav-dot-${i}`);
+                if (!dot) return;
+                dot.classList.remove("answered", "current");
+                if (userAnswers[i] !== null) {
+                    dot.classList.add("answered");
+                    answeredCount++;
+                }
+                if (i === currentIdx) dot.classList.add("current");
+            });
+            document.getElementById("progress-text").textContent = `ตอบแล้ว ${answeredCount}/40`;
+        }
+
+        function getActivePassage(idx) {
+            for (let i = idx; i >= 0; i--) {
+                if (QUESTIONS[i].part !== QUESTIONS[idx].part) break;
+                if (QUESTIONS[i].passageText) {
+                    return { title: QUESTIONS[i].passageTitle, text: QUESTIONS[i].passageText };
+                }
+            }
+            return null;
+        }
+
+        function renderQuestion(idx) {
+            currentIdx = idx;
+            const q = QUESTIONS[idx];
+
+            document.getElementById("part-badge").textContent = q.part;
+            document.getElementById("unit-badge").textContent = q.unit;
+            document.getElementById("question-text").textContent = q.q;
+
+            const passageBox = document.getElementById("passage-box");
+            const passage = getActivePassage(idx);
+            if (passage) {
+                passageBox.classList.remove("hidden");
+                document.getElementById("passage-title").textContent = passage.title;
+                document.getElementById("passage-text").textContent = passage.text;
+            } else {
+                passageBox.classList.add("hidden");
+            }
+
+            const letters = ["A", "B", "C", "D"];
+            const container = document.getElementById("choices-container");
+            container.innerHTML = q.c.map((choiceText, cIdx) => {
+                const letter = letters[cIdx];
+                const isSel = userAnswers[idx] === letter;
+                return `<button onclick="selectOption('${letter}')" class="choice-btn w-full p-4 rounded-xl text-sm sm:text-base text-slate-200 block ${isSel ? 'selected' : ''}">${choiceText}</button>`;
+            }).join("");
+
+            document.getElementById("btn-prev").disabled = (idx === 0);
+            document.getElementById("btn-next").textContent = (idx === QUESTIONS.length - 1) ? "🏁 ส่งข้อสอบ" : "ข้อถัดไป ➡️";
+
+            updateNavigator();
+        }
+
+        function selectOption(letter) {
+            userAnswers[currentIdx] = letter;
+            renderQuestion(currentIdx);
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) renderQuestion(currentIdx - 1);
+        }
+
+        function nextQuestion() {
+            if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1);
+            else confirmSubmitExam();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                const s = (timeLeft % 60).toString().padStart(2, '0');
+                document.getElementById("timer-display").textContent = `${m}:${s}`;
+                if (timeLeft <= 0) submitPrepExam();
+            }, 1000);
+        }
+
+        function confirmSubmitExam() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (!confirm(`คุณยังไม่ได้ตอบอีก ${unanswered} ข้อ ต้องการส่งกระดาษคำตอบเลยหรือไม่?`)) return;
+            }
+            submitPrepExam();
+        }
+
+        async function submitPrepExam() {
+            clearInterval(timerInterval);
+            document.getElementById("exam-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.remove("grid");
+            document.getElementById("result-screen").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            let totalCorrect = 0;
+            const partStats = {
+                "Part I: Vocabulary": { correct: 0, total: 10 },
+                "Part II: Conversation": { correct: 0, total: 8 },
+                "Part III: Grammar": { correct: 0, total: 12 },
+                "Part IV: Reading": { correct: 0, total: 10 }
+            };
+
+            QUESTIONS.forEach((q, i) => {
+                if (userAnswers[i] === q.ans) {
+                    totalCorrect++;
+                    partStats[q.part].correct++;
+                }
+            });
+
+            const scaled = (totalCorrect / 2).toFixed(1);
+            const pct = Math.round((totalCorrect / 40) * 100);
+            let gradeText = "ควรทบทวนเพิ่ม 📚";
+            if (pct >= 80) gradeText = "ยอดเยี่ยมมาก! 🌟";
+            else if (pct >= 70) gradeText = "พร้อมสอบจริง! 👍";
+            else if (pct >= 50) gradeText = "ผ่านเกณฑ์พื้นฐาน ✅";
+
+            document.getElementById("res-raw-score").textContent = `${totalCorrect} / 40`;
+            document.getElementById("res-scaled-score").textContent = `${scaled} / 20`;
+            document.getElementById("res-percent").textContent = `${pct}%`;
+            document.getElementById("res-grade").textContent = gradeText;
+
+            const breakdownEl = document.getElementById("part-breakdown");
+            breakdownEl.innerHTML = Object.entries(partStats).map(([pName, st]) => {
+                const pPct = Math.round((st.correct / st.total) * 100);
+                return `<div class="bg-cosmic-950/80 border border-slate-700/70 rounded-xl p-3.5 flex items-center justify-between">
+                    <span class="text-xs sm:text-sm text-slate-200 font-medium">${pName}</span>
+                    <span class="font-scifi text-xs sm:text-sm font-bold ${pPct >= 70 ? 'text-emerald-400' : 'text-amber-300'}">${st.correct}/${st.total} (${pPct}%)</span>
+                </div>`;
+            }).join("");
+
+            filterReview("ALL");
+
+            const statusEl = document.getElementById("save-status");
+            statusEl.textContent = "⏳ กำลังบันทึกสถิติการติวลงระบบ...";
+            try {
+                await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "recordActivity",
+                        studentId: currentSid,
+                        activityType: "MIDTERM_PREP",
+                        itemId: "MIDTERM_U1_U5",
+                        xp: 0,
+                        details: `ติวข้อสอบคู่ขนานกลางภาค ม.3 (U1-U5) | ได้ ${totalCorrect}/40 (${scaled}/20 คะแนน)`
+                    })
+                });
+                statusEl.textContent = "✔️ บันทึกประวัติการฝึกทำข้อสอบลงระบบเรียบร้อยแล้ว!";
+                statusEl.className = "text-center text-xs text-emerald-400 mb-6";
+            } catch (e) {
+                statusEl.textContent = "⚠️ ฝึกทำเสร็จสิ้น (ไม่สามารถเชื่อมต่อฐานข้อมูลเพื่อบันทึกสถิติได้)";
+                statusEl.className = "text-center text-xs text-slate-400 mb-6";
+            }
+        }
+
+        function filterReview(mode) {
+            const list = document.getElementById("review-list");
+            const letters = ["A", "B", "C", "D"];
+            list.innerHTML = QUESTIONS.map((q, i) => {
+                const uAns = userAnswers[i];
+                const isRight = (uAns === q.ans);
+                if (mode === "WRONG" && isRight) return "";
+
+                const choicesHtml = q.c.map((cText, cIdx) => {
+                    const l = letters[cIdx];
+                    let cls = "text-slate-400";
+                    let tag = "";
+                    if (l === q.ans) { cls = "text-emerald-300 font-bold"; tag = " ✅ (เฉลย)"; }
+                    else if (l === uAns && !isRight) { cls = "text-rose-400 line-through"; tag = " ❌ (ที่คุณเลือก)"; }
+                    return `<div class="text-xs sm:text-sm ${cls}">${cText}${tag}</div>`;
+                }).join("");
+
+                return `<div class="bg-black/50 border ${isRight ? 'border-emerald-500/35' : 'border-rose-500/45'} rounded-2xl p-4 sm:p-5 space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-purple-300">${q.part} • ${q.unit}</span>
+                        <span class="font-bold ${isRight ? 'text-emerald-400' : 'text-rose-400'}">${isRight ? 'ถูกต้อง ✓' : (uAns ? 'ตอบผิด ✗' : 'ไม่ได้ตอบ ✗')}</span>
+                    </div>
+                    <p class="text-sm sm:text-base text-white font-medium whitespace-pre-line">${q.q}</p>
+                    <div class="pl-3 space-y-1 py-1">${choicesHtml}</div>
+                    <div class="bg-slate-900/90 border-l-4 border-cyan-400 p-3 rounded-r-lg text-xs text-cyan-100">
+                        <b>💡 คำอธิบาย:</b> ${q.exp}
+                    </div>
+                </div>`;
+            }).join("") || `<p class="text-center text-emerald-400 text-sm py-6">สุดยอด! ไม่มีข้อที่ตอบผิดเลย 🎉</p>`;
+        }
+    </script>
+</body>
+</html>
