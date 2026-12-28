@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parallel Dimension M.3 - Khaochakan Wittayakhom School</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@500;700;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Prompt', 'sans-serif'], scifi: ['Orbitron', 'sans-serif'] },
+                    fontFamily: { sans: ['Prompt', 'sans-serif'], scifi: ['Orbitron', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
                     colors: {
                         cosmic: { 950: '#070510', 900: '#0d091d', 800: '#150f2e', 700: '#211844', 600: '#2f2260' },
                         neon: { purple: '#a855f7', light: '#d8b4fe', pink: '#ec4899', cyan: '#38bdf8', green: '#34d399', teal: '#2dd4bf', orange: '#fb923c' }
@@ -89,6 +89,11 @@
             }
         }
         @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+        .code-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: slashed-zero;
+            letter-spacing: 0.08em;
+        }
     </style>
 </head>
 <body class="selection:bg-purple-500 selection:text-white pb-20 lg:pb-0">
@@ -364,20 +369,39 @@
     <div id="mission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
         <div class="cosmic-card cosmic-card-active rounded-3xl max-w-md w-full p-6 sm:p-7 relative">
             <button onclick="closeMissionModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-purple-950/80 border border-purple-500/40 text-purple-200 flex items-center justify-center">✕</button>
-            <div class="flex items-center gap-2 mb-2">
-                <span id="modal-mission-id" class="px-2.5 py-1 rounded-lg bg-purple-900 border border-purple-400 font-scifi text-xs text-purple-200 font-bold">M01</span>
+            <div class="flex items-center gap-2 mb-2 flex-wrap">
+                <span id="modal-mission-id" class="code-mono px-2.5 py-1 rounded-lg bg-purple-900 border border-purple-400 text-xs text-purple-100 font-bold">M01</span>
                 <span class="text-xs text-emerald-300 font-medium">● ปลดล็อกรับ XP</span>
             </div>
             <h3 id="modal-mission-title" class="text-xl sm:text-2xl font-bold text-white mb-1">Mission Title</h3>
-            <form onsubmit="submitMissionPasscode(event)" class="space-y-4 mt-5">
-                <div>
-                    <label class="block text-xs font-medium text-purple-200 mb-2">🔑 กรอกรหัสลับที่ได้จากใบงาน / เว็บภารกิจย่อย</label>
-                    <div class="relative">
-                        <input type="password" id="modal-passcode-input" required placeholder="***-*****" class="w-full px-12 py-3.5 rounded-xl bg-cosmic-950 border-2 border-purple-500/50 text-center font-scifi text-base sm:text-lg tracking-widest text-white uppercase focus:outline-none focus:border-fuchsia-400">
-                        <button type="button" onclick="togglePasswordVisibility('modal-passcode-input', 'eye-icon-mission')" class="absolute inset-y-0 right-0 pr-4 flex items-center text-purple-400 hover:text-purple-200 transition"><span id="eye-icon-mission" class="text-xl">👁️</span></button>
-                    </div>
+            <p id="modal-expected-format" class="text-xs text-cyan-300/90 mb-1">รูปแบบรหัสของด่านนี้: <span class="code-mono font-bold text-amber-300">U11-XXXXX</span></p>
+
+            <!-- Quick-fill banner when student recently copied a passcode -->
+            <div id="modal-recent-code-box" class="hidden mt-3 p-3 rounded-xl bg-cyan-950/75 border border-cyan-400/40 flex items-center justify-between gap-2">
+                <div class="text-xs text-cyan-100 leading-snug">
+                    <div>✨ พบรหัสที่เพิ่งคัดลอก:</div>
+                    <div id="modal-recent-code-val" class="code-mono text-sm font-bold text-amber-300 mt-0.5"></div>
                 </div>
-                <div id="modal-error-msg" class="hidden p-3 rounded-xl bg-rose-950/90 border border-rose-500/50 text-xs text-rose-200 text-center"></div>
+                <button type="button" onclick="applyRecentCopiedCode()" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold whitespace-nowrap transition">📋 กดวางเลย</button>
+            </div>
+
+            <form onsubmit="submitMissionPasscode(event)" class="space-y-4 mt-4">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <label class="block text-xs font-medium text-purple-200">🔑 กรอกรหัสลับที่ได้จากใบงาน / เว็บภารกิจย่อย</label>
+                        <button type="button" onclick="pastePasscodeToModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-purple-800 border border-purple-400/40 text-[11px] font-bold text-purple-100 transition whitespace-nowrap">📋 วางรหัส</button>
+                    </div>
+                    <div class="relative">
+                        <input type="text" id="modal-passcode-input" required autocomplete="off" spellcheck="false" oninput="checkPasscodeMissionMatch()" placeholder="เช่น U11-XXXXX" class="code-mono w-full px-12 py-3.5 rounded-xl bg-cosmic-950 border-2 border-purple-500/50 text-center text-base sm:text-lg font-bold text-white uppercase focus:outline-none focus:border-fuchsia-400">
+                        <button type="button" onclick="togglePasswordVisibility('modal-passcode-input', 'eye-icon-mission')" title="ซ่อน/แสดงรหัส" class="absolute inset-y-0 right-0 pr-4 flex items-center text-purple-400 hover:text-purple-200 transition"><span id="eye-icon-mission" class="text-xl">🙈</span></button>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-1.5 text-center">สังเกตเลข <span class="code-mono text-cyan-300 font-bold">0</span> (มีขีดเฉียง) กับตัว <span class="code-mono text-amber-300 font-bold">D</span> ให้ชัดเจน</p>
+                </div>
+
+                <!-- Auto mismatch alert when passcode belongs to another mission -->
+                <div id="modal-mismatch-box" class="hidden p-3.5 rounded-xl bg-amber-950/90 border border-amber-400/60 text-xs text-amber-100 space-y-2.5"></div>
+
+                <div id="modal-error-msg" class="hidden p-3 rounded-xl bg-rose-950/90 border border-rose-500/50 text-xs text-rose-200 text-center leading-relaxed"></div>
                 <button type="submit" id="modal-submit-btn" class="w-full btn-portal py-3 rounded-xl font-semibold text-sm">⚡ ยืนยันรหัสปลดล็อกมิติ</button>
             </form>
         </div>
@@ -981,23 +1005,233 @@
             setTimeout(() => { toast.classList.add("translate-x-full", "opacity-0"); setTimeout(() => toast.remove(), 300); }, 3800);
         }
 
-        function openMissionModal(mId) {
+        function normalizePasscodeInput(raw) {
+            return String(raw || "").trim().toUpperCase().replace(/[–—−]/g, "-").replace(/\s+/g, "");
+        }
+
+        function getExpectedPrefixForMission(mId) {
+            const id = String(mId || "").toUpperCase().trim();
+            const mMatch = id.match(/^M(\d{1,2})$/);
+            if (mMatch) {
+                const num = parseInt(mMatch[1], 10);
+                if (num >= 1 && num <= 3) return `U1${num}-`;
+                if (num >= 4 && num <= 39) {
+                    const offset = num - 4;
+                    const unit = Math.floor(offset / 4) + 2;
+                    const lesson = (offset % 4) + 1;
+                    return `U${unit}${lesson}-`;
+                }
+            }
+            const vMatch = id.match(/^V(?:_U|0?)(\d{1,2})$/);
+            if (vMatch) {
+                const vNum = parseInt(vMatch[1], 10);
+                return `V${vNum < 10 ? "0" + vNum : vNum}-`;
+            }
+            const exMatch = id.match(/^EXAM_U(\d{1,2})$/);
+            if (exMatch) {
+                return `EX${parseInt(exMatch[1], 10)}-`;
+            }
+            return "";
+        }
+
+        function detectMissionFromPasscode(rawCode) {
+            const code = normalizePasscodeInput(rawCode);
+            const prefix = code.split("-")[0];
+            if (!prefix) return null;
+
+            const uMatch = prefix.match(/^U(10|[1-9])([1-4])$/);
+            if (uMatch) {
+                const unit = parseInt(uMatch[1], 10);
+                const lesson = parseInt(uMatch[2], 10);
+                if (unit === 1 && lesson >= 1 && lesson <= 3) {
+                    return `M0${lesson}`;
+                }
+                if (unit >= 2 && unit <= 10) {
+                    const mNum = (unit - 2) * 4 + lesson + 3;
+                    return `M${String(mNum).padStart(2, "0")}`;
+                }
+            }
+
+            const vMatch = prefix.match(/^V(10|0?[1-9])$/);
+            if (vMatch) {
+                const vNum = parseInt(vMatch[1], 10);
+                const padId = `V${vNum < 10 ? "0" + vNum : vNum}`;
+                const altId = `V_U${vNum}`;
+                const missions = appState.missions || [];
+                if (missions.some(m => m.missionId === padId)) return padId;
+                if (missions.some(m => m.missionId === altId)) return altId;
+                return padId;
+            }
+
+            const exMatch = prefix.match(/^EX(10|[1-9])$/);
+            if (exMatch) {
+                return `EXAM_U${parseInt(exMatch[1], 10)}`;
+            }
+            return null;
+        }
+
+        function isExamUnlockedClient(examId) {
+            const completed = (appState.missions || []).filter(x => x.state === "COMPLETED").map(x => x.missionId);
+            if (examId === "EXAM_U1") return ["M01", "M02", "M03"].every(r => completed.includes(r)) && (completed.includes("V01") || completed.includes("V_U1"));
+            if (examId === "EXAM_U2") return ["M04", "M05", "M06", "M07"].every(r => completed.includes(r)) && (completed.includes("V02") || completed.includes("V_U2"));
+            if (examId === "EXAM_U3") return ["M08", "M09", "M10", "M11"].every(r => completed.includes(r)) && (completed.includes("V03") || completed.includes("V_U3"));
+            if (examId === "EXAM_U4") return ["M12", "M13", "M14", "M15"].every(r => completed.includes(r)) && (completed.includes("V04") || completed.includes("V_U4"));
+            if (examId === "EXAM_U5") return ["M16", "M17", "M18", "M19"].every(r => completed.includes(r)) && (completed.includes("V05") || completed.includes("V_U5"));
+            const mObj = (appState.missions || []).find(m => m.missionId === examId);
+            return mObj ? mObj.state === "UNLOCKED" : false;
+        }
+
+        function getRecentCopiedPasscode() {
+            try {
+                const raw = localStorage.getItem("pd_m3_last_copied_code");
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.code) return null;
+                // แสดงรหัสที่เพิ่งคัดลอกภายใน 15 นาทีล่าสุด
+                if (parsed.ts && (Date.now() - parsed.ts) > 15 * 60 * 1000) return null;
+                return normalizePasscodeInput(parsed.code);
+            } catch (e) { return null; }
+        }
+
+        function renderRecentCopiedBanner() {
+            const box = document.getElementById("modal-recent-code-box");
+            const valEl = document.getElementById("modal-recent-code-val");
+            const recent = getRecentCopiedPasscode();
+            if (!box || !valEl) return;
+            if (recent) {
+                valEl.textContent = recent;
+                box.classList.remove("hidden");
+            } else {
+                box.classList.add("hidden");
+            }
+        }
+
+        function applyRecentCopiedCode() {
+            const recent = getRecentCopiedPasscode();
+            if (!recent) return;
+            const passInput = document.getElementById("modal-passcode-input");
+            passInput.value = recent;
+            checkPasscodeMissionMatch();
+            showToast(`วางรหัส ${recent} เรียบร้อย!`, "info");
+        }
+
+        async function pastePasscodeToModal() {
+            const passInput = document.getElementById("modal-passcode-input");
+            let pasted = "";
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                try { pasted = normalizePasscodeInput(await navigator.clipboard.readText()); } catch (e) {}
+            }
+            if (!pasted) {
+                pasted = getRecentCopiedPasscode() || "";
+            }
+            if (pasted) {
+                passInput.value = pasted;
+                checkPasscodeMissionMatch();
+                showToast(`วางรหัส ${pasted} ลงช่องแล้ว!`, "success");
+            } else {
+                passInput.focus();
+                showToast('กดค้างที่ช่องกรอกรหัสแล้วเลือก "วาง (Paste)" ได้เลยครับ', "info");
+            }
+        }
+
+        function checkPasscodeMissionMatch() {
+            const passInput = document.getElementById("modal-passcode-input");
+            const box = document.getElementById("modal-mismatch-box");
+            const err = document.getElementById("modal-error-msg");
+            if (!passInput || !box) return false;
+
+            const code = normalizePasscodeInput(passInput.value);
+            const currentId = appState.activeModalMissionId;
+            const detectedId = detectMissionFromPasscode(code);
+
+            if (!detectedId || detectedId === currentId) {
+                box.classList.add("hidden");
+                box.innerHTML = "";
+                return false;
+            }
+
+            if (err) err.classList.add("hidden");
+            const targetMission = (appState.missions || []).find(m => m.missionId === detectedId);
+            const targetTitle = targetMission ? targetMission.title : detectedId;
+            const prefix = code.split("-")[0];
+
+            let statusActionHtml = "";
+            if (!targetMission) {
+                statusActionHtml = `<p class="text-[11px] text-amber-200/90">กรุณาปิดหน้าต่างนี้แล้วไปกรอกที่การ์ดด่าน <b>${detectedId}</b> แทนนะครับ</p>`;
+            } else if (targetMission.state === "COMPLETED") {
+                statusActionHtml = `<div class="p-2 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-medium text-center">✅ ด่าน ${detectedId} คุณเคยรับ XP ไปแล้วครับ</div>`;
+            } else if (detectedId.startsWith("EXAM_") ? !isExamUnlockedClient(detectedId) : targetMission.state === "LOCKED") {
+                statusActionHtml = `<div class="p-2 rounded-lg bg-slate-900/90 border border-slate-600 text-slate-300 text-center">🔒 ด่าน <b>${detectedId}</b> ยังถูกล็อกอยู่ (ต้องผ่านด่าน ${targetMission.prerequisite || 'ก่อนหน้า'} ก่อน)</div>`;
+            } else {
+                statusActionHtml = `<button type="button" onclick="switchModalToMission('${detectedId}')" class="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition shadow-md">🔀 สลับไปกรอกที่ด่าน ${detectedId} ทันที</button>`;
+            }
+
+            box.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <span class="text-base leading-none">⚠️</span>
+                    <div class="leading-relaxed">
+                        <div class="font-bold text-amber-300">กรอกผิดด่านครับ!</div>
+                        <div>รหัส <span class="code-mono font-bold text-white">${prefix}-...</span> เป็นของด่าน <b class="text-cyan-300">${detectedId}</b> (${targetTitle}) แต่ตอนนี้คุณกำลังเปิดช่องของด่าน <b class="text-rose-300">${currentId}</b> อยู่</div>
+                    </div>
+                </div>
+                ${statusActionHtml}
+            `;
+            box.classList.remove("hidden");
+            return true;
+        }
+
+        function switchModalToMission(targetMissionId) {
+            const currentCode = normalizePasscodeInput(document.getElementById("modal-passcode-input").value);
+            openMissionModal(targetMissionId, currentCode);
+            showToast(`สลับมาที่ช่องของด่าน ${targetMissionId} ให้แล้ว กดยืนยันได้เลย!`, "info");
+        }
+
+        function openMissionModal(mId, prefillCode = "") {
             appState.activeModalMissionId = mId;
             document.getElementById("modal-mission-id").textContent = mId;
             document.getElementById("modal-mission-title").textContent = appState.missions.find(m=>m.missionId===mId)?.title || mId;
+
+            const expectedPrefix = getExpectedPrefixForMission(mId);
+            const formatEl = document.getElementById("modal-expected-format");
+            if (formatEl) {
+                if (expectedPrefix) {
+                    formatEl.innerHTML = `รูปแบบรหัสของด่านนี้: <span class="code-mono font-bold text-amber-300">${expectedPrefix}XXXXX</span>`;
+                    formatEl.classList.remove("hidden");
+                } else {
+                    formatEl.classList.add("hidden");
+                }
+            }
+
             const passInput = document.getElementById("modal-passcode-input");
-            passInput.value = ""; passInput.type = "password";
-            document.getElementById("eye-icon-mission").innerHTML = "👁️";
+            passInput.value = prefillCode || "";
+            passInput.type = "text";
+            passInput.placeholder = expectedPrefix ? `เช่น ${expectedPrefix}XXXXX` : "***-*****";
+            document.getElementById("eye-icon-mission").innerHTML = "🙈";
             document.getElementById("modal-error-msg").classList.add("hidden");
+            document.getElementById("modal-mismatch-box").classList.add("hidden");
+
+            renderRecentCopiedBanner();
+            if (prefillCode) checkPasscodeMissionMatch();
+
             const modal = document.getElementById("mission-modal");
             modal.classList.remove("hidden"); modal.classList.add("flex");
+            setTimeout(() => passInput.focus(), 80);
         }
 
         function closeMissionModal() { document.getElementById("mission-modal").classList.add("hidden"); document.getElementById("mission-modal").classList.remove("flex"); }
 
         async function submitMissionPasscode(e) {
             e.preventDefault();
-            const code = document.getElementById("modal-passcode-input").value.trim().toUpperCase();
+            const passInput = document.getElementById("modal-passcode-input");
+            const code = normalizePasscodeInput(passInput.value);
+            passInput.value = code;
+
+            // เตือนอัตโนมัติทันทีหากกรอกรหัสของด่านอื่น
+            if (checkPasscodeMissionMatch()) {
+                showToast("⚠️ รหัสนี้เป็นของด่านอื่น กรุณากดปุ่มสลับด่านในกล่องแจ้งเตือนครับ", "error");
+                return;
+            }
+
             const mId = appState.activeModalMissionId;
             const btn = document.getElementById("modal-submit-btn");
             const err = document.getElementById("modal-error-msg");
@@ -1009,12 +1243,22 @@
                     if(res.currentSkin && SKIN_CATALOG[res.currentSkin]) appState.user.currentSkin = res.currentSkin;
                     if(res.unlockedSkins) appState.user.unlockedSkins = res.unlockedSkins;
                     appState.missions = res.missions;
+                    try {
+                        if (getRecentCopiedPasscode() === code) localStorage.removeItem("pd_m3_last_copied_code");
+                    } catch (e) {}
                     saveSession(); renderAllModules(); closeMissionModal();
                     const frameUnlockMissions = ["V01", "V_U1", "V02", "V_U2", "V03", "V_U3", "V04", "V_U4", "V05", "V_U5", "M03", "M07", "M11", "M15", "M19"];
                     if (frameUnlockMissions.includes(mId) || mId.includes("EXAM")) showToast("🎉 ยินดีด้วย! คุณได้รับกรอบโปรไฟล์ใหม่ ไปดูที่ตู้เสื้อผ้าได้เลย!", "success");
                     else showToast(res.message, "success");
                 } else throw new Error(res.message);
-            } catch(error) { err.textContent = error.message; err.classList.remove("hidden"); }
+            } catch(error) {
+                let msgHtml = `<div>${error.message}</div>`;
+                if (/[0OD]/i.test(code) && String(error.message).includes("ไม่ถูกต้อง")) {
+                    msgHtml += `<div class="mt-1.5 text-[11px] text-amber-200">💡 ทริค: ตรวจสอบเลข <span class="code-mono font-bold text-cyan-300">0</span> (มีขีดเฉียง) กับตัว <span class="code-mono font-bold text-amber-300">D</span> หรือตัว <span class="code-mono font-bold text-amber-300">O</span> ให้ดีอีกครั้งนะครับ</div>`;
+                }
+                err.innerHTML = msgHtml;
+                err.classList.remove("hidden");
+            }
             finally { btn.disabled = false; btn.innerHTML = "⚡ ยืนยันรหัสปลดล็อกมิติ"; }
         }
     </script>
