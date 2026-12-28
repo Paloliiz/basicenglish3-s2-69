@@ -133,6 +133,8 @@
             ta.style.position = "fixed";
             ta.style.top = "-9999px";
             ta.style.left = "-9999px";
+            ta.style.userSelect = "text";
+            ta.style.webkitUserSelect = "text";
             document.body.appendChild(ta);
             ta.focus();
             ta.select();

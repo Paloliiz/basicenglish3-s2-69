@@ -127,8 +127,8 @@
         };
         // ==========================================
 
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('contextmenu', e => { if (isExamActive) e.preventDefault(); });
+        document.addEventListener('copy', e => { if (isExamActive) e.preventDefault(); });
         document.addEventListener('keydown', e => {
             if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I')) e.preventDefault();
         });
@@ -406,5 +406,6 @@
             }
         }
     </script>
+    <script src="passcode_helper.js"></script>
 </body>
 </html>
