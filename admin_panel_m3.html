@@ -1525,8 +1525,7 @@
             if (!stu || !stu.latestRemediationLog) return;
             document.getElementById("rm-title").textContent = `${stu.name} (${stu.studentId} • ${stu.className})`;
             document.getElementById("rm-time").textContent = `ส่งล่าสุดเมื่อ: ${stu.latestRemediationLog.timestamp} (สอบซ่อมทั้งหมด ${stu.remediationAttempts} ครั้ง)`;
-            document.getElementById("rm-body").textContent = stu.latestRemediationLog.details.replace(/\s*\|\s*/g, "
-");
+            document.getElementById("rm-body").textContent = stu.latestRemediationLog.details.replace(/\s*\|\s*/g, "\n");
             const modal = document.getElementById("reflection-modal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
@@ -1558,8 +1557,7 @@
                 ];
                 lines.push(row.join(","));
             });
-            const blob = new Blob(["﻿" + lines.join("
-")], { type: "text/csv;charset=utf-8;" });
+            const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
