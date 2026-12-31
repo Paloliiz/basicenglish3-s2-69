@@ -171,18 +171,21 @@
         </header>
 
         <!-- NAVIGATION TABS -->
-        <nav class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <button id="tab-btn-inspector" onclick="switchAdminTab('inspector')" class="tab-btn-active py-3.5 px-4 rounded-2xl border border-purple-500/30 text-sm font-bold transition flex items-center justify-center gap-2">
+        <nav class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <button id="tab-btn-inspector" onclick="switchAdminTab('inspector')" class="tab-btn-active py-3.5 px-3 rounded-2xl border border-purple-500/30 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
                 <span>🔍</span><span>ตรวจนักเรียน &amp; รหัสลับ</span>
             </button>
-            <button id="tab-btn-class" onclick="switchAdminTab('class')" class="py-3.5 px-4 rounded-2xl bg-cosmic-900/80 border border-purple-500/30 text-slate-300 hover:text-white text-sm font-bold transition flex items-center justify-center gap-2">
+            <button id="tab-btn-class" onclick="switchAdminTab('class')" class="py-3.5 px-3 rounded-2xl bg-cosmic-900/80 border border-purple-500/30 text-slate-300 hover:text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
                 <span>📊</span><span>ภาพรวมรายห้อง &amp; CSV</span>
             </button>
-            <button id="tab-btn-logs" onclick="switchAdminTab('logs')" class="py-3.5 px-4 rounded-2xl bg-cosmic-900/80 border border-purple-500/30 text-slate-300 hover:text-white text-sm font-bold transition flex items-center justify-center gap-2">
+            <button id="tab-btn-logs" onclick="switchAdminTab('logs')" class="py-3.5 px-3 rounded-2xl bg-cosmic-900/80 border border-purple-500/30 text-slate-300 hover:text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
                 <span>📡</span><span>ประวัติล่าสุด (Logs)</span>
             </button>
-            <button id="tab-btn-controls" onclick="switchAdminTab('controls')" class="py-3.5 px-4 rounded-2xl bg-cosmic-900/80 border border-rose-500/40 text-rose-200 hover:text-white text-sm font-bold transition flex items-center justify-center gap-2">
+            <button id="tab-btn-controls" onclick="switchAdminTab('controls')" class="py-3.5 px-3 rounded-2xl bg-cosmic-900/80 border border-rose-500/40 text-rose-200 hover:text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
                 <span>🔒</span><span>เปิด/ปิดบทเรียน</span>
+            </button>
+            <button id="tab-btn-midterm" onclick="switchAdminTab('midterm')" class="py-3.5 px-3 rounded-2xl bg-cosmic-900/80 border border-amber-500/50 text-amber-200 hover:text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+                <span>📢</span><span>ประกาศผลกลางภาค</span>
             </button>
         </nav>
 
@@ -413,6 +416,95 @@
             <div id="controls-units-container" class="space-y-4"></div>
         </section>
 
+        <!-- ======================================================= -->
+        <!-- TAB 5: MIDTERM SCORE ANNOUNCEMENT & REMEDIATION MANAGER -->
+        <!-- ======================================================= -->
+        <section id="tab-midterm" class="hidden space-y-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <span>📢</span><span>ระบบกรอกคะแนนและประกาศผลสอบกลางภาค (40 ข้อ ➔ 20 คะแนน)</span>
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">กรอก <b>คะแนนดิบ (เต็ม 40)</b> ได้เลย ระบบจะหาร 2 ปัดทศนิยมขึ้นให้อัตโนมัติ (เกณฑ์ผ่าน 10/20 = ดิบ 19/40 ขึ้นไป) คนที่ไม่ผ่านจะเข้าสอบซ่อม 80% + ด่านตรวจสอบความเข้าใจในระบบได้ทันที</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-toggle-midterm-announce" onclick="toggleMidtermAnnouncement()" class="px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-slate-800 border border-slate-600 text-slate-200 shadow-lg transition">
+                            ⏳ กำลังโหลดสถานะประกาศ...
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters & Action Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-purple-500/20">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <select id="mt-class-filter" onchange="renderMidtermTable()" class="bg-cosmic-950 border border-cyan-500/40 text-cyan-200 text-xs font-bold rounded-xl px-3.5 py-2.5 focus:outline-none">
+                            <option value="ALL">ทุกห้อง (ม.3/1 + ม.3/2)</option>
+                            <option value="ม.3/1">ม.3/1</option>
+                            <option value="ม.3/2">ม.3/2</option>
+                        </select>
+                        <select id="mt-status-filter" onchange="renderMidtermTable()" class="bg-cosmic-950 border border-purple-500/40 text-purple-200 text-xs font-bold rounded-xl px-3.5 py-2.5 focus:outline-none">
+                            <option value="ALL">สถานะทั้งหมด</option>
+                            <option value="PASSED">ผ่านรอบแรก</option>
+                            <option value="NEEDS_REMEDIATION">⚠️ ต้องสอบซ่อม</option>
+                            <option value="REMEDIATED">🏆 ซ่อมผ่านแล้ว</option>
+                            <option value="NO_SCORE">⏳ ยังไม่กรอกคะแนน</option>
+                        </select>
+                        <button onclick="loadMidtermData()" class="px-3.5 py-2.5 rounded-xl bg-cosmic-950 hover:bg-purple-900/60 border border-purple-500/30 text-xs font-bold text-purple-200 transition">🔄 รีเฟรช</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btn-save-midterm" onclick="savePendingMidtermScores()" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold shadow-lg transition">
+                            💾 บันทึกคะแนนที่แก้ไข (0)
+                        </button>
+                        <button onclick="exportMidtermCsv()" class="px-4 py-2.5 rounded-xl bg-amber-700/80 hover:bg-amber-600 text-white text-xs font-bold transition">
+                            📥 Export ผลสอบกลางภาค (CSV)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div id="mt-summary-bar" class="flex flex-wrap gap-2 text-xs"></div>
+            </div>
+
+            <div id="mt-loading" class="glass-card rounded-3xl p-8 text-center text-cyan-300 hidden animate-pulse font-scifi">
+                กำลังโหลดตารางคะแนนสอบกลางภาคและข้อมูลสอบซ่อม...
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+                <div class="overflow-x-auto max-h-[65vh] overflow-y-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="sticky top-0 bg-cosmic-900 z-10">
+                            <tr class="border-b border-purple-500/30 text-purple-200 text-[11px] uppercase">
+                                <th class="py-3 px-3">รหัส</th>
+                                <th class="py-3 px-3">ชื่อ-สกุล (ห้อง)</th>
+                                <th class="py-3 px-3 text-center">คะแนนดิบ (เต็ม 40)</th>
+                                <th class="py-3 px-3 text-center">หาร 2 ปัดขึ้น (/20)</th>
+                                <th class="py-3 px-3 text-center">คะแนนสุทธิ (/20)</th>
+                                <th class="py-3 px-3">สถานะสอบ &amp; สอบซ่อม</th>
+                                <th class="py-3 px-3 text-right">คำตอบด่านสุดท้าย / จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mt-tbody" class="divide-y divide-slate-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODAL: VIEW STUDENT TYPE A REFLECTION -->
+    <div id="reflection-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card rounded-3xl max-w-xl w-full p-6 sm:p-7 relative space-y-4">
+            <button onclick="closeReflectionModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-purple-950 border border-purple-500/40 text-purple-200">✕</button>
+            <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-950 border border-cyan-400/40 text-[10px] font-scifi text-cyan-300">REMEDIATION CHECKPOINT LOG</span>
+                <h3 id="rm-title" class="text-lg font-bold text-white mt-1">-</h3>
+                <p id="rm-time" class="text-xs text-slate-400">-</p>
+            </div>
+            <div id="rm-body" class="p-4 rounded-2xl bg-cosmic-950 border border-purple-500/30 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line max-h-80 overflow-y-auto"></div>
+            <button onclick="closeReflectionModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">ปิดหน้าต่าง</button>
+        </div>
     </div>
 
     <script>
@@ -523,7 +615,7 @@
         }
 
         function switchAdminTab(tab) {
-            ["inspector", "class", "logs", "controls"].forEach(t => {
+            ["inspector", "class", "logs", "controls", "midterm"].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add("hidden");
                 const b = document.getElementById(`tab-btn-${t}`);
                 b.classList.remove("tab-btn-active");
@@ -539,6 +631,9 @@
             }
             if (tab === "controls" && missionControlsList.length === 0) {
                 loadMissionStatuses();
+            }
+            if (tab === "midterm" && midtermStudents.length === 0) {
+                loadMidtermData();
             }
         }
 
@@ -1186,6 +1281,292 @@
             } finally {
                 if (btnEl) btnEl.disabled = false;
             }
+        }
+
+    
+        // =======================================================
+        // TAB 5: MIDTERM SCORE MANAGER & ANNOUNCEMENT TOGGLE
+        // =======================================================
+        let midtermAnnounced = false;
+        let midtermStudents = [];
+        let midtermPendingEdits = {}; // { sid: { rawScore?, remediationStatus? } }
+
+        async function loadMidtermData() {
+            const loading = document.getElementById("mt-loading");
+            loading.classList.remove("hidden");
+            try {
+                const res = await callApi({
+                    action: "adminGetMidtermData",
+                    adminId: adminCreds.adminId,
+                    adminPin: adminCreds.adminPin
+                });
+                if (res.status !== "success") {
+                    showToast(res.message || "โหลดข้อมูลกลางภาคไม่สำเร็จ (กรุณาอัปเดตและ Deploy Code.gs ใหม่ก่อนครับ)", "error");
+                    return;
+                }
+                midtermAnnounced = !!res.announced;
+                midtermStudents = res.students || [];
+                midtermPendingEdits = {};
+                populateMidtermClassFilter();
+                updateMidtermAnnounceButton();
+                updateSaveMidtermBtn();
+                renderMidtermTable();
+            } catch (ex) {
+                showToast("ไม่สามารถเชื่อมต่อฐานข้อมูลได้", "error");
+            } finally {
+                loading.classList.add("hidden");
+            }
+        }
+
+        function populateMidtermClassFilter() {
+            const sel = document.getElementById("mt-class-filter");
+            const curVal = sel.value || "ALL";
+            const classes = Array.from(new Set(midtermStudents.map(s => s.className).filter(Boolean))).sort();
+            sel.innerHTML = `<option value="ALL">ทุกห้อง (${classes.join(" + ") || "ALL"})</option>` +
+                classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+            if ([...sel.options].some(o => o.value === curVal)) sel.value = curVal;
+        }
+
+        function updateMidtermAnnounceButton() {
+            const btn = document.getElementById("btn-toggle-midterm-announce");
+            if (!btn) return;
+            if (midtermAnnounced) {
+                btn.className = "px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white shadow-[0_0_18px_rgba(16,185,129,0.4)] transition";
+                btn.innerHTML = "✅ กำลังเปิดประกาศผลสอบอยู่ (คลิกเพื่อปิด)";
+            } else {
+                btn.className = "px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-gradient-to-r from-amber-600 to-rose-600 hover:brightness-110 text-white shadow-[0_0_18px_rgba(244,63,94,0.35)] transition";
+                btn.innerHTML = "🔒 ปิดประกาศอยู่ — คลิกเพื่อเปิดประกาศผลสอบกลางภาค";
+            }
+        }
+
+        async function toggleMidtermAnnouncement() {
+            const nextState = !midtermAnnounced;
+            const confirmMsg = nextState
+                ? "📢 ยืนยันเปิดประกาศผลสอบกลางภาคและระบบสอบซ่อมให้นักเรียนดูทันทีใช่หรือไม่?"
+                : "🔒 ยืนยันปิดการแสดงผลสอบกลางภาคชั่วคราวใช่หรือไม่?";
+            if (!confirm(confirmMsg)) return;
+
+            try {
+                const res = await callApi({
+                    action: "adminToggleMidtermAnnounce",
+                    adminId: adminCreds.adminId,
+                    adminPin: adminCreds.adminPin,
+                    announced: nextState
+                });
+                if (res.status === "success") {
+                    midtermAnnounced = !!res.announced;
+                    updateMidtermAnnounceButton();
+                    showToast(res.message, "success");
+                } else {
+                    showToast(res.message || "สลับสถานะไม่สำเร็จ", "error");
+                }
+            } catch (ex) {
+                showToast("เชื่อมต่อเซิร์ฟเวอร์ล้มเหลว", "error");
+            }
+        }
+
+        function calcScaledScore(rawVal) {
+            if (rawVal === "" || rawVal === null || typeof rawVal === "undefined") return null;
+            const n = Number(rawVal);
+            if (isNaN(n)) return null;
+            return Math.max(0, Math.min(20, Math.ceil(n / 2)));
+        }
+
+        function onMidtermRawInput(sid, inputEl) {
+            const valStr = inputEl.value.trim();
+            if (!midtermPendingEdits[sid]) midtermPendingEdits[sid] = {};
+            midtermPendingEdits[sid].rawScore = valStr === "" ? "" : Number(valStr);
+            updateSaveMidtermBtn();
+
+            // Live preview update in row
+            const scaled = calcScaledScore(valStr);
+            const scaledCell = document.getElementById(`mt-scaled-${sid}`);
+            const finalCell = document.getElementById(`mt-final-${sid}`);
+            const stu = midtermStudents.find(s => s.studentId === sid);
+            const remStatus = (midtermPendingEdits[sid].remediationStatus !== undefined)
+                ? midtermPendingEdits[sid].remediationStatus
+                : (stu ? stu.remediationStatus : "");
+            const remPassed = String(remStatus || "").toUpperCase().includes("PASS");
+
+            if (scaled === null) {
+                if (scaledCell) scaledCell.innerHTML = `<span class="text-slate-600">-</span>`;
+                if (finalCell) finalCell.innerHTML = `<span class="text-slate-600">-</span>`;
+            } else {
+                const pass = scaled >= 10;
+                const finalS = (!pass && remPassed) ? 10 : scaled;
+                if (scaledCell) scaledCell.innerHTML = `<span class="font-scifi font-bold ${pass ? 'text-emerald-300' : 'text-rose-400'}">${scaled} / 20</span>`;
+                if (finalCell) finalCell.innerHTML = `<span class="font-scifi font-bold ${finalS >= 10 ? 'text-emerald-300' : 'text-rose-400'}">${finalS} / 20</span>`;
+            }
+            inputEl.classList.add("border-amber-400");
+        }
+
+        function onMidtermRemChange(sid, selectEl) {
+            if (!midtermPendingEdits[sid]) midtermPendingEdits[sid] = {};
+            midtermPendingEdits[sid].remediationStatus = selectEl.value;
+            updateSaveMidtermBtn();
+            selectEl.classList.add("border-amber-400");
+        }
+
+        function updateSaveMidtermBtn() {
+            const count = Object.keys(midtermPendingEdits).length;
+            const btn = document.getElementById("btn-save-midterm");
+            if (!btn) return;
+            btn.disabled = count === 0;
+            btn.textContent = `💾 บันทึกคะแนนที่แก้ไข (${count})`;
+        }
+
+        async function savePendingMidtermScores() {
+            const sids = Object.keys(midtermPendingEdits);
+            if (!sids.length) return;
+            const updates = sids.map(sid => ({
+                studentId: sid,
+                ...midtermPendingEdits[sid]
+            }));
+
+            const btn = document.getElementById("btn-save-midterm");
+            btn.disabled = true;
+            btn.textContent = "⏳ กำลังบันทึก...";
+
+            try {
+                const res = await callApi({
+                    action: "adminSaveMidtermScores",
+                    adminId: adminCreds.adminId,
+                    adminPin: adminCreds.adminPin,
+                    updates: updates
+                });
+                if (res.status === "success") {
+                    midtermStudents = res.students || midtermStudents;
+                    midtermPendingEdits = {};
+                    updateSaveMidtermBtn();
+                    renderMidtermTable();
+                    showToast(res.message || "บันทึกคะแนนเรียบร้อย!", "success");
+                } else {
+                    showToast(res.message || "บันทึกไม่สำเร็จ", "error");
+                    updateSaveMidtermBtn();
+                }
+            } catch (ex) {
+                showToast("เกิดข้อผิดพลาดในการบันทึกคะแนน", "error");
+                updateSaveMidtermBtn();
+            }
+        }
+
+        function renderMidtermTable() {
+            const clsFilter = document.getElementById("mt-class-filter").value;
+            const stFilter = document.getElementById("mt-status-filter").value;
+            const tbody = document.getElementById("mt-tbody");
+            const sumBar = document.getElementById("mt-summary-bar");
+
+            const classList = midtermStudents.filter(s => clsFilter === "ALL" || s.className === clsFilter);
+            const graded = classList.filter(s => s.rawScore !== null && s.rawScore !== "");
+            const passedOrig = classList.filter(s => s.statusCode === "PASSED");
+            const needsRem = classList.filter(s => s.statusCode === "NEEDS_REMEDIATION");
+            const remediated = classList.filter(s => s.statusCode === "REMEDIATED");
+
+            sumBar.innerHTML = `
+                <span class="px-3 py-1.5 rounded-xl bg-cosmic-950 border border-purple-500/30 text-slate-200">กรอกคะแนนแล้ว: <b class="text-cyan-300">${graded.length}/${classList.length}</b> คน</span>
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200">ผ่านรอบแรก (≥10/20): <b>${passedOrig.length}</b> คน</span>
+                <span class="px-3 py-1.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200">⚠️ ต้องสอบซ่อม: <b>${needsRem.length}</b> คน</span>
+                <span class="px-3 py-1.5 rounded-xl bg-cyan-950/60 border border-cyan-500/40 text-cyan-200">🏆 ซ่อมผ่านแล้ว: <b>${remediated.length}</b> คน</span>
+            `;
+
+            const filtered = classList.filter(s => stFilter === "ALL" || s.statusCode === stFilter);
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ไม่พบรายชื่อนักเรียนที่ตรงกับตัวกรองนี้</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(s => {
+                const pending = midtermPendingEdits[s.studentId] || {};
+                const rawVal = pending.rawScore !== undefined ? pending.rawScore : (s.rawScore === null ? "" : s.rawScore);
+                const remVal = pending.remediationStatus !== undefined ? pending.remediationStatus : (s.remediationPassed ? "PASSED" : "");
+                const scaled = calcScaledScore(rawVal);
+                const finalS = (scaled !== null && scaled < 10 && remVal === "PASSED") ? 10 : scaled;
+
+                let statusBadge = `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">⏳ ยังไม่กรอก</span>`;
+                if (s.statusCode === "PASSED") statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">✓ ผ่านรอบแรก</span>`;
+                else if (s.statusCode === "REMEDIATED") statusBadge = `<span class="px-2 py-0.5 rounded bg-cyan-950 border border-cyan-400/50 text-cyan-200 text-[10px] font-bold">🏆 ซ่อมผ่านแล้ว</span>`;
+                else if (s.statusCode === "NEEDS_REMEDIATION") statusBadge = `<span class="px-2 py-0.5 rounded bg-rose-950 border border-rose-500/50 text-rose-300 text-[10px] font-bold">⚠️ ต้องสอบซ่อม</span>`;
+
+                const logBtn = s.latestRemediationLog
+                    ? `<button onclick="openReflectionModal('${escapeHtml(s.studentId)}')" class="px-2.5 py-1 rounded-lg bg-cyan-900/80 hover:bg-cyan-700 border border-cyan-400/40 text-[11px] font-bold text-cyan-100 transition">💬 ดูคำตอบซ่อม (${s.remediationAttempts})</button>`
+                    : `<span class="text-[11px] text-slate-600">ยังไม่มีประวัติซ่อม</span>`;
+
+                return `
+                    <tr class="hover:bg-purple-950/25 transition">
+                        <td class="py-2.5 px-3 code-pill font-bold text-cyan-300">${escapeHtml(s.studentId)}</td>
+                        <td class="py-2.5 px-3 text-slate-200 whitespace-nowrap">${escapeHtml(s.name)} <span class="text-[10px] text-slate-400">(${escapeHtml(s.className)})</span></td>
+                        <td class="py-2.5 px-3 text-center">
+                            <input type="number" min="0" max="40" step="1" value="${rawVal}" placeholder="-"
+                                oninput="onMidtermRawInput('${escapeHtml(s.studentId)}', this)"
+                                class="w-20 px-2 py-1.5 rounded-lg bg-cosmic-950 border border-purple-500/40 text-center font-scifi text-amber-300 font-bold text-xs focus:outline-none focus:border-cyan-400">
+                        </td>
+                        <td class="py-2.5 px-3 text-center" id="mt-scaled-${escapeHtml(s.studentId)}">
+                            ${scaled === null ? '<span class="text-slate-600">-</span>' : `<span class="font-scifi font-bold ${scaled >= 10 ? 'text-emerald-300' : 'text-rose-400'}">${scaled} / 20</span>`}
+                        </td>
+                        <td class="py-2.5 px-3 text-center" id="mt-final-${escapeHtml(s.studentId)}">
+                            ${finalS === null ? '<span class="text-slate-600">-</span>' : `<span class="font-scifi font-bold ${finalS >= 10 ? 'text-emerald-300' : 'text-rose-400'}">${finalS} / 20</span>`}
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${statusBadge}
+                                <select onchange="onMidtermRemChange('${escapeHtml(s.studentId)}', this)" class="bg-cosmic-950 border border-slate-700 text-[11px] text-slate-200 rounded-lg px-2 py-1">
+                                    <option value="" ${remVal === "" ? "selected" : ""}>ซ่อม: ยังไม่ผ่าน</option>
+                                    <option value="PASSED" ${remVal === "PASSED" ? "selected" : ""}>ซ่อม: PASSED ✓</option>
+                                </select>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 text-right">${logBtn}</td>
+                    </tr>`;
+            }).join("");
+        }
+
+        function openReflectionModal(sid) {
+            const stu = midtermStudents.find(s => s.studentId === sid);
+            if (!stu || !stu.latestRemediationLog) return;
+            document.getElementById("rm-title").textContent = `${stu.name} (${stu.studentId} • ${stu.className})`;
+            document.getElementById("rm-time").textContent = `ส่งล่าสุดเมื่อ: ${stu.latestRemediationLog.timestamp} (สอบซ่อมทั้งหมด ${stu.remediationAttempts} ครั้ง)`;
+            document.getElementById("rm-body").textContent = stu.latestRemediationLog.details.replace(/\s*\|\s*/g, "
+");
+            const modal = document.getElementById("reflection-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeReflectionModal() {
+            const modal = document.getElementById("reflection-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function exportMidtermCsv() {
+            const clsFilter = document.getElementById("mt-class-filter").value;
+            const list = midtermStudents.filter(s => clsFilter === "ALL" || s.className === clsFilter);
+            if (!list.length) return showToast("ไม่มีข้อมูลสำหรับ Export", "error");
+
+            const headers = ["Student_ID", "Name", "Class", "Raw_Score_40", "Scaled_Score_20", "Remediation_Status", "Final_Score_20", "Remediation_Log"];
+            const lines = [headers.join(",")];
+            list.forEach(s => {
+                const row = [
+                    `"${String(s.studentId).replace(/"/g, '""')}"`,
+                    `"${String(s.name).replace(/"/g, '""')}"`,
+                    `"${String(s.className).replace(/"/g, '""')}"`,
+                    s.rawScore === null ? "" : s.rawScore,
+                    s.scaledScore === null ? "" : s.scaledScore,
+                    `"${String(s.remediationStatus || "").replace(/"/g, '""')}"`,
+                    s.finalScore === null ? "" : s.finalScore,
+                    `"${String((s.latestRemediationLog && s.latestRemediationLog.details) || "").replace(/"/g, '""')}"`
+                ];
+                lines.push(row.join(","));
+            });
+            const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Midterm_Results_M3_${clsFilter}_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("ส่งออกผลสอบกลางภาค CSV เรียบร้อยแล้ว!", "success");
         }
 
     </script>
