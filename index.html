@@ -665,6 +665,11 @@
         }
 
         function openExternalMission(missionId) {
+            const mObj = (appState.missions || []).find(m => m.missionId === missionId);
+            if (mObj && (mObj.state === "CLOSED" || mObj.status === "CLOSED") && mObj.state !== "COMPLETED") {
+                showToast("⛔ ภารกิจนี้ปิดรับคะแนนรอบนี้แล้วครับ", "error");
+                return;
+            }
             const preset = MISSION_META_PRESETS[missionId];
             if(preset && preset.isWebLink && preset.linkUrl) {
                 window.open(preset.linkUrl + '?sid=' + (appState.user ? appState.user.studentId : "GUEST"), '_blank');
@@ -752,7 +757,11 @@
             ];
             webList.innerHTML = webQuests.map(q => {
                 const isCompleted = missions.some(x => q.ids.includes(x.missionId) && x.state === "COMPLETED");
-                return `<div class="flex items-center justify-between bg-cosmic-900 p-3 rounded-xl border ${isCompleted ? 'border-cyan-500/50 shadow-[0_0_10px_rgba(56,189,248,0.1)]' : 'border-slate-700'}"><span class="text-sm ${isCompleted ? 'text-cyan-300 font-medium' : 'text-slate-400'}">${q.name}</span><span class="text-[10px] font-bold px-2 py-1 rounded font-scifi tracking-wider ${isCompleted ? 'bg-cyan-900/50 text-cyan-400' : 'bg-slate-800 text-slate-500'}">${isCompleted ? '✓ CLEARED' : 'PENDING'}</span></div>`;
+                const isClosed = !isCompleted && missions.some(x => q.ids.includes(x.missionId) && (x.state === "CLOSED" || x.status === "CLOSED"));
+                const borderCls = isCompleted ? 'border-cyan-500/50 shadow-[0_0_10px_rgba(56,189,248,0.1)]' : isClosed ? 'border-rose-500/40 bg-rose-950/20' : 'border-slate-700';
+                const badgeCls = isCompleted ? 'bg-cyan-900/50 text-cyan-400' : isClosed ? 'bg-rose-950/80 text-rose-300 border border-rose-500/40' : 'bg-slate-800 text-slate-500';
+                const badgeTxt = isCompleted ? '✓ CLEARED' : isClosed ? '⛔ CLOSED' : 'PENDING';
+                return `<div class="flex items-center justify-between bg-cosmic-900 p-3 rounded-xl border ${borderCls}"><span class="text-sm ${isCompleted ? 'text-cyan-300 font-medium' : isClosed ? 'text-rose-200/70 line-through' : 'text-slate-400'}">${q.name}</span><span class="text-[10px] font-bold px-2 py-1 rounded font-scifi tracking-wider ${badgeCls}">${badgeTxt}</span></div>`;
             }).join("");
 
             const bookQuests = [
@@ -852,9 +861,13 @@
             }
             grid.innerHTML = filtered.map((m) => {
                 const preset = MISSION_META_PRESETS[m.missionId] || { unit: "Unit 1", subtitle: "ภารกิจ ม.3", category: "Mission", difficulty: "Normal", xp: 100 };
-                const isLocked = m.state === "LOCKED", isUnlocked = m.state === "UNLOCKED", isCompleted = m.state === "COMPLETED";
+                const isCompleted = m.state === "COMPLETED";
+                const isClosed = !isCompleted && (m.state === "CLOSED" || m.status === "CLOSED");
+                const isLocked = !isCompleted && !isClosed && m.state === "LOCKED";
+                const isUnlocked = !isCompleted && !isClosed && m.state === "UNLOCKED";
                 let btnHtml = "";
                 if (isCompleted) btnHtml = `<span class="text-emerald-400 text-xs font-bold">ผ่านด่านแล้ว ✓</span>`;
+                else if (isClosed) btnHtml = `<span class="px-2.5 py-1 rounded-lg bg-rose-950/90 border border-rose-500/50 text-rose-300 text-[11px] font-bold">⛔ ปิดรับคะแนนแล้ว</span>`;
                 else if (isUnlocked) {
                     btnHtml = preset.isWebLink
                         ? `<div class="flex flex-col gap-2 w-full sm:w-auto"><button onclick="openExternalMission('${m.missionId}')" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold border border-purple-400 transition shadow-[0_0_10px_rgba(168,85,247,0.4)]">🚀 ทำภารกิจหน้าเว็บ</button><button onclick="openMissionModal('${m.missionId}')" class="btn-portal px-4 py-2 rounded-xl text-xs font-semibold">🔑 ส่งรหัสรับ XP</button></div>`
@@ -863,19 +876,24 @@
 
                 let rewardBadge = "";
                 const isBoss = m.missionId.startsWith("V");
-                if (isBoss) rewardBadge = `<span class="px-2 py-0.5 rounded bg-cyan-900/80 border border-cyan-400/50 text-[9px] text-cyan-200">🖼️ กรอบบอส!</span>`;
+                if (isClosed) rewardBadge = `<span class="px-2 py-0.5 rounded bg-rose-950/90 border border-rose-500/60 text-[9px] text-rose-300 font-bold">CLOSED</span>`;
+                else if (isBoss) rewardBadge = `<span class="px-2 py-0.5 rounded bg-cyan-900/80 border border-cyan-400/50 text-[9px] text-cyan-200">🖼️ กรอบบอส!</span>`;
                 else if (m.rewardSkin && m.rewardSkin.toLowerCase().includes("frame")) rewardBadge = `<span class="px-2 py-0.5 rounded bg-amber-900/80 border border-amber-400/50 text-[9px] text-amber-200">🖼️ กรอบพิเศษ!</span>`;
                 else if (m.rewardSkin && !m.missionId.includes("EXAM")) rewardBadge = `<span class="px-2 py-0.5 rounded bg-pink-900/80 border border-pink-400/50 text-[9px] text-pink-200">🎁 สกิน: ${m.rewardSkin}</span>`;
 
-                return `<article class="${isLocked ? 'locked-card' : 'cosmic-card cosmic-card-active'} rounded-2xl overflow-hidden flex flex-col p-3.5"><div class="h-28 bg-cosmic-900 rounded-xl mb-3 border border-purple-500/30 flex items-center justify-center relative">${isLocked ? '<span class="text-2xl">🔒</span>' : isBoss ? '<span class="text-2xl">⚔️</span>' : '<span class="text-2xl">🪐</span>'}<div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-cosmic-950 border border-purple-400/40 text-[10px] text-purple-200">${m.missionId}</div><div class="absolute top-2 right-2">${rewardBadge}</div></div><div class="space-y-1 mb-3"><h4 class="font-bold text-white text-sm line-clamp-1">${m.title}</h4><p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${preset.subtitle}</p></div><div class="mt-auto pt-3 border-t border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><span class="font-scifi text-xs font-bold text-amber-300">⭐ +${preset.xp} XP</span>${btnHtml}</div></article>`;
+                const cardCls = isClosed ? 'locked-card border-rose-500/35 opacity-75' : isLocked ? 'locked-card' : 'cosmic-card cosmic-card-active';
+                const cardIcon = isClosed ? '<span class="text-2xl">⛔</span>' : isLocked ? '<span class="text-2xl">🔒</span>' : isBoss ? '<span class="text-2xl">⚔️</span>' : '<span class="text-2xl">🪐</span>';
+
+                return `<article class="${cardCls} rounded-2xl overflow-hidden flex flex-col p-3.5"><div class="h-28 bg-cosmic-900 rounded-xl mb-3 border ${isClosed ? 'border-rose-500/30' : 'border-purple-500/30'} flex items-center justify-center relative">${cardIcon}<div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-cosmic-950 border border-purple-400/40 text-[10px] text-purple-200">${m.missionId}</div><div class="absolute top-2 right-2">${rewardBadge}</div></div><div class="space-y-1 mb-3"><h4 class="font-bold text-white text-sm line-clamp-1">${m.title}</h4><p class="text-xs text-slate-300 line-clamp-2 leading-relaxed">${preset.subtitle}</p></div><div class="mt-auto pt-3 border-t border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><span class="font-scifi text-xs font-bold ${isClosed ? 'text-slate-500 line-through' : 'text-amber-300'}">⭐ +${preset.xp} XP</span>${btnHtml}</div></article>`;
             }).join("");
 
             if(examMissions.length > 0) {
                 const examHtml = examMissions.map(m => {
                     const preset = MISSION_META_PRESETS[m.missionId];
                     const isCompleted = m.state === "COMPLETED";
+                    const isClosed = !isCompleted && (m.state === "CLOSED" || m.status === "CLOSED");
                     let isLocked = true;
-                    if (isCompleted) isLocked = false;
+                    if (isCompleted || isClosed) isLocked = false;
                     else if (m.missionId === "EXAM_U1") isLocked = !(["M01", "M02", "M03"].every(r => completedMissions.includes(r)) && (completedMissions.includes("V01") || completedMissions.includes("V_U1")));
                     else if (m.missionId === "EXAM_U2") isLocked = !(["M04", "M05", "M06", "M07"].every(r => completedMissions.includes(r)) && (completedMissions.includes("V02") || completedMissions.includes("V_U2")));
                     else if (m.missionId === "EXAM_U3") isLocked = !(["M08", "M09", "M10", "M11"].every(r => completedMissions.includes(r)) && (completedMissions.includes("V03") || completedMissions.includes("V_U3")));
@@ -884,10 +902,11 @@
                     else isLocked = m.state === "LOCKED";
 
                     let btnHtml = isCompleted ? `<span class="text-emerald-400 text-xs font-bold">สอบผ่านแล้ว ✓</span>`
+                        : isClosed ? `<span class="px-3 py-1.5 rounded-lg bg-rose-950/90 border border-rose-500/60 text-rose-300 text-xs font-bold">⛔ ปิดรับคะแนนแล้ว</span>`
                         : isLocked ? `<span class="text-slate-500 text-[11px]">ต้องผ่านภารกิจย่อยและบอสก่อน</span>`
                         : `<button onclick="openMissionModal('${m.missionId}')" class="btn-portal px-6 py-2 rounded-xl text-xs font-semibold">🔑 ส่งรหัสลับ XP</button>`;
 
-                    return `<article class="col-span-1 sm:col-span-2 xl:col-span-3 ${isLocked ? 'locked-card opacity-60' : 'cosmic-card cosmic-card-active'} rounded-2xl overflow-hidden flex flex-row items-center p-4 border-rose-500/50"><div class="w-16 h-16 bg-rose-950 rounded-xl border border-rose-500/50 flex items-center justify-center relative flex-shrink-0 mr-4"><span class="text-2xl">${isLocked ? '🔒' : '⚠️'}</span></div><div class="flex-grow"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-rose-900 border border-rose-400/40 text-[10px] text-rose-200">${m.missionId}</span><h4 class="font-bold text-rose-300 text-sm">${m.title}</h4><span class="px-2 py-0.5 rounded bg-blue-900/80 border border-blue-400/50 text-[10px] text-blue-200 ml-2">🖼️ กรอบพิเศษ!</span></div><p class="text-xs text-slate-300">${preset.subtitle}</p></div><div class="flex-shrink-0 ml-4">${btnHtml}</div></article>`;
+                    return `<article class="col-span-1 sm:col-span-2 xl:col-span-3 ${(isLocked || isClosed) ? 'locked-card opacity-65' : 'cosmic-card cosmic-card-active'} rounded-2xl overflow-hidden flex flex-row items-center p-4 border-rose-500/50"><div class="w-16 h-16 bg-rose-950 rounded-xl border border-rose-500/50 flex items-center justify-center relative flex-shrink-0 mr-4"><span class="text-2xl">${isClosed ? '⛔' : isLocked ? '🔒' : '⚠️'}</span></div><div class="flex-grow"><div class="flex items-center gap-2 mb-1 flex-wrap"><span class="px-2 py-0.5 rounded bg-rose-900 border border-rose-400/40 text-[10px] text-rose-200">${m.missionId}</span><h4 class="font-bold text-rose-300 text-sm">${m.title}</h4><span class="px-2 py-0.5 rounded bg-blue-900/80 border border-blue-400/50 text-[10px] text-blue-200 ml-2">🖼️ กรอบพิเศษ!</span></div><p class="text-xs text-slate-300">${preset.subtitle}</p></div><div class="flex-shrink-0 ml-4">${btnHtml}</div></article>`;
                 }).join("");
                 grid.innerHTML += `<div class="col-span-1 sm:col-span-2 xl:col-span-3 border-t border-rose-500/30 pt-4 mt-2"><h4 class="text-rose-400 font-bold mb-4 font-scifi">FINAL CHALLENGES</h4></div>` + examHtml;
             }
@@ -1160,6 +1179,8 @@
                 statusActionHtml = `<p class="text-[11px] text-amber-200/90">กรุณาปิดหน้าต่างนี้แล้วไปกรอกที่การ์ดด่าน <b>${detectedId}</b> แทนนะครับ</p>`;
             } else if (targetMission.state === "COMPLETED") {
                 statusActionHtml = `<div class="p-2 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-medium text-center">✅ ด่าน ${detectedId} คุณเคยรับ XP ไปแล้วครับ</div>`;
+            } else if (targetMission.state === "CLOSED" || targetMission.status === "CLOSED") {
+                statusActionHtml = `<div class="p-2 rounded-lg bg-rose-950/80 border border-rose-500/40 text-rose-300 font-medium text-center">⛔ ด่าน <b>${detectedId}</b> ปิดรับคะแนนรอบนี้แล้วครับ</div>`;
             } else if (detectedId.startsWith("EXAM_") ? !isExamUnlockedClient(detectedId) : targetMission.state === "LOCKED") {
                 statusActionHtml = `<div class="p-2 rounded-lg bg-slate-900/90 border border-slate-600 text-slate-300 text-center">🔒 ด่าน <b>${detectedId}</b> ยังถูกล็อกอยู่ (ต้องผ่านด่าน ${targetMission.prerequisite || 'ก่อนหน้า'} ก่อน)</div>`;
             } else {
@@ -1187,6 +1208,11 @@
         }
 
         function openMissionModal(mId, prefillCode = "") {
+            const mObj = (appState.missions || []).find(m => m.missionId === mId);
+            if (mObj && (mObj.state === "CLOSED" || mObj.status === "CLOSED") && mObj.state !== "COMPLETED") {
+                showToast("⛔ ภารกิจนี้ปิดรับส่งรหัสและคะแนนแล้วครับ", "error");
+                return;
+            }
             appState.activeModalMissionId = mId;
             document.getElementById("modal-mission-id").textContent = mId;
             document.getElementById("modal-mission-title").textContent = appState.missions.find(m=>m.missionId===mId)?.title || mId;

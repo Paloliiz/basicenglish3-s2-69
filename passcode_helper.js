@@ -1,14 +1,49 @@
 /**
- * Parallel Dimension M.3 — Passcode Helper (Auto Slashed-Zero Font + 1-Click Copy Button)
- * วิธีใช้: อัปโหลดไฟล์นี้ไว้ที่หน้าหลัก GitHub แล้วเพิ่ม 1 บรรทัดก่อนปิด </body> ในหน้าใบงาน/บอส/ข้อสอบ:
- *   <script src="passcode_helper.js"></script>
+ * Parallel Dimension M.3 — Passcode Helper v2
+ * 1) Auto Slashed-Zero Font + 1-Click Copy Button + LocalStorage Auto-Paste
+ * 2) Auto Mission Gatekeeper: เช็กสถานะ OPEN / CLOSED จาก Google Sheets (Missions) อัตโนมัติ
+ *    หากครูกดปิดด่าน/ปิดบทเรียน จะขึ้นม่านล็อก "⛔ ปิดรับคะแนนแล้ว" ทันที กันการเข้าลิงก์ตรงทุกหน้า!
  */
 (function () {
     "use strict";
 
+    var DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbweNroAFDw4bgPOEp5KCDdtFIBZe5bzX0Xzw8H6tzXCQcZcXFu8qDGTjIdZVhR4xSUw5Q/exec";
     var PASSCODE_EXACT = /^((?:U(?:10|[1-9])[1-4]|V(?:10|0?[1-9])|EX(?:10|[1-9]))-[0-9A-F]{3,10})$/i;
     var PASSCODE_INLINE = /\b((?:U(?:10|[1-9])[1-4]|V(?:10|0?[1-9])|EX(?:10|[1-9]))-[0-9A-F]{3,10})\b/i;
     var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, INPUT: 1, TEXTAREA: 1, BUTTON: 1, SELECT: 1, OPTION: 1, CODE_BTN: 1 };
+
+    var FILENAME_TO_MISSION = {
+        "m3_mission_1_1.html": "M01", "m3_mission_1_2.html": "M02", "m3_mission_1_3.html": "M03",
+        "m3_mission_2_1.html": "M04", "m3_mission_2_2.html": "M05", "m3_mission_2_3.html": "M06", "m3_mission_2_4.html": "M07",
+        "m3_mission_3_1.html": "M08", "m3_mission_3_2.html": "M09", "m3_mission_3_3.html": "M10", "m3_mission_3_4.html": "M11",
+        "m3_mission_4_1.html": "M12", "m3_mission_4_2.html": "M13", "m3_mission_4_3.html": "M14", "m3_mission_4_4.html": "M15",
+        "m3_mission_5_1.html": "M16", "m3_mission_5_2.html": "M17", "m3_mission_5_3.html": "M18", "m3_mission_5_4.html": "M19",
+        "voice_lab_m3_u1.html": "V01", "voice_lab_m3_u2.html": "V02", "voice_lab_m3_u3.html": "V03",
+        "voice_lab_m3_u4.html": "V04", "voice_lab_m3_u5.html": "V05",
+        "unit1_exam.html": "EXAM_U1", "unit2_exam.html": "EXAM_U2", "unit3_exam.html": "EXAM_U3",
+        "unit4_exam.html": "EXAM_U4", "unit5_exam.html": "EXAM_U5"
+    };
+
+    function detectCurrentMissionId() {
+        try {
+            if (typeof THIS_MISSION_ID !== "undefined" && THIS_MISSION_ID) {
+                return String(THIS_MISSION_ID).trim();
+            }
+        } catch (e) {}
+        try {
+            var path = (window.location.pathname || "").toLowerCase();
+            var fname = path.substring(path.lastIndexOf("/") + 1);
+            if (FILENAME_TO_MISSION[fname]) return FILENAME_TO_MISSION[fname];
+        } catch (e) {}
+        return "";
+    }
+
+    function detectApiUrl() {
+        try {
+            if (typeof API_URL !== "undefined" && API_URL) return String(API_URL).trim();
+        } catch (e) {}
+        return DEFAULT_API_URL;
+    }
 
     function injectAssets() {
         if (!document.getElementById("pd-jetbrains-font")) {
@@ -46,7 +81,7 @@
                 "  border: 1px solid rgba(56, 189, 248, 0.55);",
                 "  background: linear-gradient(90deg, #0284c7, #7e22ce);",
                 "  color: #ffffff;",
-                "  font-family: 'Prompt', sans-serif;",
+                "  font-family: 'Prompt', 'Kanit', sans-serif;",
                 "  font-size: 13px;",
                 "  font-weight: 700;",
                 "  cursor: pointer;",
@@ -63,7 +98,7 @@
                 "  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);",
                 "}",
                 ".pd-copy-hint {",
-                "  font-family: 'Prompt', sans-serif;",
+                "  font-family: 'Prompt', 'Kanit', sans-serif;",
                 "  font-size: 11px;",
                 "  color: #94a3b8;",
                 "}",
@@ -78,15 +113,102 @@
                 "  background: rgba(13, 9, 29, 0.96);",
                 "  border: 1px solid rgba(52, 211, 153, 0.7);",
                 "  color: #d1fae5;",
-                "  font-family: 'Prompt', sans-serif;",
+                "  font-family: 'Prompt', 'Kanit', sans-serif;",
                 "  font-size: 13px;",
                 "  font-weight: 600;",
                 "  box-shadow: 0 10px 30px rgba(0,0,0,0.6);",
                 "  pointer-events: none;",
+                "}",
+                "#pd-closed-gate-overlay {",
+                "  position: fixed;",
+                "  inset: 0;",
+                "  z-index: 2147483640;",
+                "  background: rgba(7, 5, 16, 0.97);",
+                "  backdrop-filter: blur(12px);",
+                "  display: flex;",
+                "  align-items: center;",
+                "  justify-content: center;",
+                "  padding: 20px;",
+                "  font-family: 'Prompt', 'Kanit', sans-serif;",
+                "  color: #f8fafc;",
+                "}",
+                ".pd-closed-card {",
+                "  width: 100%;",
+                "  max-width: 460px;",
+                "  background: linear-gradient(145deg, rgba(28, 12, 34, 0.96), rgba(13, 9, 29, 0.98));",
+                "  border: 1.5px solid rgba(244, 63, 94, 0.65);",
+                "  border-radius: 24px;",
+                "  padding: 32px 24px;",
+                "  text-align: center;",
+                "  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(244, 63, 94, 0.2);",
+                "}",
+                ".pd-closed-btn {",
+                "  display: inline-flex;",
+                "  align-items: center;",
+                "  justify-content: center;",
+                "  gap: 8px;",
+                "  width: 100%;",
+                "  margin-top: 20px;",
+                "  padding: 13px 20px;",
+                "  border-radius: 14px;",
+                "  background: linear-gradient(90deg, #9333ea, #0284c7);",
+                "  color: #ffffff !important;",
+                "  text-decoration: none !important;",
+                "  font-weight: 700;",
+                "  font-size: 14px;",
+                "  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.4);",
                 "}"
             ].join("\n");
             document.head.appendChild(style);
         }
+    }
+
+    function showClosedOverlay(missionId, title) {
+        if (document.getElementById("pd-closed-gate-overlay")) return;
+        try {
+            document.querySelectorAll("audio, video").forEach(function (m) {
+                try { m.pause(); } catch (e) {}
+            });
+        } catch (e) {}
+
+        var overlay = document.createElement("div");
+        overlay.id = "pd-closed-gate-overlay";
+        var safeId = String(missionId || "").replace(/</g, "&lt;");
+        var safeTitle = String(title || missionId || "").replace(/</g, "&lt;");
+        overlay.innerHTML = [
+            '<div class="pd-closed-card">',
+            '  <div style="font-size:56px;margin-bottom:12px;">⛔</div>',
+            '  <div style="font-family:Orbitron,sans-serif;font-size:22px;font-weight:900;color:#fb7185;letter-spacing:1.5px;margin-bottom:6px;">MISSION CLOSED</div>',
+            '  <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(244,63,94,0.18);border:1px solid rgba(244,63,94,0.5);color:#fda4af;font-size:12px;font-weight:700;margin-bottom:14px;">' + safeId + (safeTitle && safeTitle !== safeId ? ' : ' + safeTitle : '') + '</div>',
+            '  <p style="font-size:14px;color:#e2e8f0;line-height:1.7;margin:0 0 8px;">หมดเขตเข้าทำและส่งคะแนนในรอบนี้แล้วครับ</p>',
+            '  <p style="font-size:12px;color:#94a3b8;line-height:1.6;margin:0;">หากมีเหตุจำเป็นหรือต้องการขอส่งซ่อม กรุณาติดต่อครูผู้สอนโดยตรง</p>',
+            '  <a href="index.html" class="pd-closed-btn">🏠 กลับหน้าหลัก (Dashboard)</a>',
+            '</div>'
+        ].join("\n");
+        document.body.appendChild(overlay);
+        document.body.style.overflow = "hidden";
+    }
+
+    function checkMissionClosedGate() {
+        var mId = detectCurrentMissionId();
+        if (!mId) return;
+        var apiUrl = detectApiUrl();
+        if (!apiUrl || typeof fetch === "undefined") return;
+
+        fetch(apiUrl, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "checkMissionStatus",
+                missionId: mId
+            })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+            if (res && res.status === "success" && res.isClosed === true) {
+                showClosedOverlay(mId, res.title || mId);
+            }
+        })
+        .catch(function () {});
     }
 
     function showMiniToast(text) {
@@ -150,7 +272,7 @@
     function extractPasscode(el) {
         if (!el || el.nodeType !== 1) return null;
         if (SKIP_TAGS[el.tagName]) return null;
-        if (el.closest && el.closest(".pd-copy-wrap")) return null;
+        if (el.closest && (el.closest(".pd-copy-wrap") || el.closest("#pd-closed-gate-overlay"))) return null;
         if (el.children && el.children.length > 0) return null;
 
         var raw = (el.textContent || "").trim();
@@ -159,7 +281,6 @@
         var exact = raw.match(PASSCODE_EXACT);
         if (exact) return exact[1].toUpperCase();
 
-        // รองรับกรณีมีคำนำหน้าสั้นๆ เช่น "รหัสลับ: V01-2F6B1"
         var inline = raw.match(PASSCODE_INLINE);
         if (inline && raw.length <= 28) return inline[1].toUpperCase();
 
@@ -170,7 +291,6 @@
         el.classList.add("pd-slashed-code");
         el.setAttribute("data-pd-code", code);
 
-        // เก็บรหัสล่าสุดไว้ใน localStorage ทันทีที่รหัสปรากฏ (เผื่อนักเรียนไม่กดคัดลอกก็ยังมีปุ่มกดวางหน้าหลัก)
         saveCodeToSharedStorage(code);
 
         var next = el.nextElementSibling;
@@ -228,6 +348,7 @@
 
     function init() {
         injectAssets();
+        checkMissionClosedGate();
         scanPasscodes();
 
         if (typeof MutationObserver !== "undefined" && document.body) {
@@ -246,7 +367,6 @@
             });
         }
 
-        // เผื่อหน้าเว็บเปลี่ยนแค่ class hidden หลังโหลดข้อมูล API เสร็จ
         setInterval(scanPasscodes, 1200);
     }
 
