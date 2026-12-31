@@ -314,8 +314,8 @@
                         <div class="flex items-center gap-2.5"><span class="text-2xl">📋</span><h3 class="font-scifi text-xl sm:text-2xl font-bold text-white tracking-wide">Quest Log & Deadlines</h3></div>
                         <p class="text-xs sm:text-sm text-purple-200/75 mt-1">สมุดพกภารกิจ ม.3: ตรวจสอบสถานะการส่งงานออนไลน์และแบบฝึกหัดในหนังสือ</p>
                     </div>
-                    <div class="bg-rose-950/80 border border-rose-500/50 px-4 py-2 rounded-xl text-center shadow-[0_0_15px_rgba(244,63,94,0.2)]">
-                        <p class="text-[10px] text-rose-300 font-scifi mb-1">NEXT CHECKPOINT</p>
+                    <div class="bg-rose-950/80 border border-rose-500/50 px-4 py-2.5 rounded-xl text-center shadow-[0_0_15px_rgba(244,63,94,0.2)]">
+                        <p class="text-[10px] text-rose-300 font-scifi mb-0.5">FINAL EXAM (11–16 มี.ค. 2570)</p>
                         <p class="text-lg font-bold text-rose-400 font-scifi" id="quest-countdown">-- : -- : --</p>
                     </div>
                 </div>
@@ -336,12 +336,26 @@
         <aside class="w-full lg:w-80 xl:w-84 p-4 sm:p-6 lg:py-7 lg:pr-7 lg:pl-0 space-y-6 flex-shrink-0">
             <div class="cosmic-card rounded-3xl p-5 space-y-3">
                 <h4 class="font-scifi font-bold text-sm tracking-wider text-white flex items-center gap-2"><span>📢</span> SYSTEM ANNOUNCEMENT</h4>
-                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/90 to-purple-950/80 border border-amber-400/40 flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-lg flex-shrink-0">🔥</div>
+                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/85 to-purple-950/80 border border-emerald-400/40 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg flex-shrink-0">📊</div>
                     <div class="text-xs space-y-1">
-                        <p class="font-semibold text-amber-200">เปิดโหมดติวสอบกลางภาค (Unit 1–5) แล้ว!</p>
-                        <p class="text-slate-300 leading-relaxed">กดปุ่ม <b>🔥 ติวสอบกลางภาค</b> บนแถบเมนูหลัก เพื่อฝึกทำข้อสอบคู่ขนาน 40 ข้อ พร้อมเฉลยละเอียดรายข้อได้เลย!</p>
+                        <p class="font-semibold text-emerald-200">ประกาศผลสอบกลางภาค &amp; สอบซ่อม!</p>
+                        <p class="text-slate-300 leading-relaxed">กด <b>🔄 ซิงค์ข้อมูล</b> เพื่อดูผลสอบกลางภาคด้านบน คนไม่ผ่าน (&lt;10/20) กดเข้าสอบซ่อมได้เลย (เกณฑ์ผ่าน 80% + ด่านความเข้าใจ)</p>
                     </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-rose-950/85 to-cosmic-900 border border-rose-500/40 flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-lg flex-shrink-0">🔒</div>
+                    <div class="text-xs space-y-1">
+                        <p class="font-semibold text-rose-200">ปิดรอบส่งคะแนน Unit 1–5 แล้ว</p>
+                        <p class="text-slate-300 leading-relaxed">ด่านที่ผ่านก่อนปิดยังคงเก็บ XP ครบถ้วน เตรียมตัวลุย <b>Unit 6–10</b> ในครึ่งเทอมหลังกันต่อ!</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-950/85 via-cosmic-950 to-fuchsia-950/75 border border-cyan-400/45 text-center space-y-1 shadow-[0_0_18px_rgba(56,189,248,0.14)]">
+                    <div class="flex items-center justify-center gap-1.5 text-[10px] font-scifi tracking-widest text-cyan-300">
+                        <span>⏳</span><span>FINAL EXAM COUNTDOWN</span>
+                    </div>
+                    <div id="sidebar-final-countdown" class="font-scifi text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-300">--d : --h : --m : --s</div>
+                    <p class="text-[11px] text-slate-300">สอบปลายภาคเรียนที่ 2/2569 • <b class="text-amber-300">11–16 มี.ค. 2570</b></p>
                 </div>
             </div>
             <div class="cosmic-card cosmic-card-active rounded-3xl p-5 space-y-4">
@@ -909,18 +923,30 @@
             }
         }
 
-        setInterval(() => {
-            const el = document.getElementById("quest-countdown");
-            if (!el) return;
-            const deadline = new Date("2026-12-28T23:59:59+07:00").getTime();
-            const distance = deadline - new Date().getTime();
-            if (distance < 0) { el.innerHTML = "EXPIRED"; return; }
-            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const s = Math.floor((distance % (1000 * 60)) / 1000);
-            el.innerHTML = `${d}d : ${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s`;
-        }, 1000);
+        function updateFinalExamCountdowns() {
+            const startExam = new Date("2027-03-11T08:30:00+07:00").getTime();
+            const endExam = new Date("2027-03-16T16:30:00+07:00").getTime();
+            const now = Date.now();
+            let text = "";
+            if (now >= startExam && now <= endExam) {
+                text = "🔥 EXAM WEEK (11–16 มี.ค.)";
+            } else if (now > endExam) {
+                text = "🎉 FINAL EXAM COMPLETED";
+            } else {
+                const distance = startExam - now;
+                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+                text = `${d}d : ${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s`;
+            }
+            const elQuest = document.getElementById("quest-countdown");
+            const elSide = document.getElementById("sidebar-final-countdown");
+            if (elQuest) elQuest.textContent = text;
+            if (elSide) elSide.textContent = text;
+        }
+        updateFinalExamCountdowns();
+        setInterval(updateFinalExamCountdowns, 1000);
 
         function checkExamButtonReady() {
             const btnDesktop = document.getElementById("nav-exam-lobby");
